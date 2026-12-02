@@ -39,7 +39,7 @@ test("the demo is labelled on every page and links to the real evidence", async 
     await page.goto(`./?motion=off#${route}`);
     await expect(page.getByTestId("demo-strip")).toContainText("Browser demo");
   }
-  await page.getByTestId("demo-strip").getByRole("link", { name: "Judge path" }).click();
+  await page.getByTestId("demo-strip").getByRole("link", { name: "Reviewer Path" }).click();
   await expect(page.locator('main[data-route="/judge"] h1')).toHaveText("Verify TravelPass in Three Minutes");
   // The judge page is the real evidence: HSK mainnet is recorded there, not simulated.
   await expect(page.locator("[data-mainnet-status]")).toHaveText("Verified");

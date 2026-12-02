@@ -67,7 +67,7 @@ const en = {
       tone: "refused",
       label: "Refused",
       means:
-        "A check failed, so nothing was signed and nothing was paid. The refusal and its reason code are recorded on-chain.",
+        "A check failed, so the payer signed nothing and nothing was paid. The refusal and its reason code are recorded on-chain.",
       not: "A technical fault. Refusing is the checks doing their job.",
       where: "Control Room",
       path: "/app",
@@ -106,7 +106,8 @@ const en = {
       id: "simulated",
       tone: "simulated",
       label: "Simulated",
-      means: "Fictional data, or the sandbox's simulated payment rail. Every screen that shows it says so.",
+      means:
+        "Fictional data, the sandbox's simulated payment rail, or the public demo site's in-browser replay of it. Every screen that shows it says so.",
       not: "Evidence of a live payment.",
       where: "Proof",
       path: "/proof",
@@ -116,8 +117,8 @@ const en = {
       tone: "real",
       label: "Real",
       means:
-        "A real component, not a mock: the protocol code, the signatures, the contracts, HSP's QA service. Proof lists which live evidence exists.",
-      not: "A production payment. HSP payments run in its QA environment on test networks.",
+        "A real component, not a mock: the protocol code, the signatures, the contracts, HSP's QA service. Proof lists the recorded HSK testnet evidence of 25 Nov 2026; the 2 Dec 2026 mainnet runs are on the Reviewer Path.",
+      not: "A production payment. HSP payments run in its QA environment and move test USDC on Ethereum Sepolia.",
       where: "Proof",
       path: "/proof",
     },
@@ -144,9 +145,9 @@ const en = {
       id: "denied",
       title: "The Cheapest Vendor Is Deny-Listed",
       story:
-        "The ranker prefers the 0.20 USD offer from Shadow Data Trading, but the regulator's deny list holds its wallet. TravelPass refuses before anything is signed, and the refusal is anchored on the chain.",
+        "The ranker prefers the 0.20 USD offer from Shadow Data Trading, but the regulator's deny list holds its wallet. The payment is refused before the payer signs, and the refusal is recorded on HSK Chain.",
       steps: ["refused"],
-      note: "Nothing was signed, so nothing could be paid.",
+      note: "The payer signed nothing, so nothing could be paid.",
       link: "Run It in the Control Room",
       path: "/app",
     },
@@ -214,7 +215,7 @@ const ko: typeof en = {
       tone: "refused",
       label: "거절",
       means:
-        "검사 하나가 실패해서 아무것도 서명하지 않았고 아무것도 결제되지 않았습니다. 거절과 사유 코드는 온체인에 기록됩니다.",
+        "검사 하나가 실패해서 지급인은 아무것도 서명하지 않았고 아무것도 결제되지 않았습니다. 거절과 사유 코드는 온체인에 기록됩니다.",
       not: "기술적 오류가 아닙니다. 거절은 검사가 제 할 일을 한 것입니다.",
       where: "컨트롤 룸",
       path: "/app",
@@ -252,7 +253,8 @@ const ko: typeof en = {
       id: "simulated",
       tone: "simulated",
       label: "모의",
-      means: "가상의 데이터이거나 샌드박스의 모의 결제망입니다. 이를 보여 주는 모든 화면이 그렇게 표시합니다.",
+      means:
+        "가상의 데이터, 샌드박스의 모의 결제망, 또는 이를 브라우저에서 재생하는 공개 데모 사이트입니다. 이를 보여 주는 모든 화면이 그렇게 표시합니다.",
       not: "실제 결제의 증거가 아닙니다.",
       where: "증빙",
       path: "/proof",
@@ -262,8 +264,8 @@ const ko: typeof en = {
       tone: "real",
       label: "실제",
       means:
-        "모의가 아닌 실제 구성 요소입니다. 프로토콜 코드, 서명, 컨트랙트, HSP의 QA 서비스가 그렇습니다. 어떤 실제 증빙이 있는지는 증빙 페이지에 나열됩니다.",
-      not: "운영 환경의 결제가 아닙니다. HSP 결제는 테스트 네트워크의 QA 환경에서 실행됩니다.",
+        "모의가 아닌 실제 구성 요소입니다. 프로토콜 코드, 서명, 컨트랙트, HSP의 QA 서비스가 그렇습니다. 증빙 페이지에는 2026년 11월 25일의 HSK 테스트넷 기록 증빙이, 심사자 경로에는 2026년 12월 2일의 메인넷 실행이 있습니다.",
+      not: "운영 환경의 결제가 아닙니다. HSP 결제는 QA 환경에서 실행되며 Ethereum Sepolia의 테스트 USDC를 옮깁니다.",
       where: "증빙",
       path: "/proof",
     },
@@ -290,9 +292,9 @@ const ko: typeof en = {
       id: "denied",
       title: "최저가 판매자가 거래금지",
       story:
-        "순위를 매기는 기능은 Shadow Data Trading의 0.20 USD 제안을 선호하지만, 감독기관의 거래금지 목록에 그 지갑이 있습니다. TravelPass는 아무것도 서명하기 전에 거절하고, 거절은 체인에 기록됩니다.",
+        "순위를 매기는 기능은 Shadow Data Trading의 0.20 USD 제안을 선호하지만, 감독기관의 거래금지 목록에 그 지갑이 있습니다. 결제는 지급인이 서명하기 전에 거절되고, 거절은 HSK 체인에 기록됩니다.",
       steps: ["refused"],
-      note: "서명한 것이 없으니 결제될 수도 없었습니다.",
+      note: "지급인이 서명한 것이 없으니 결제될 수도 없었습니다.",
       link: "컨트롤 룸에서 실행",
       path: "/app",
     },
@@ -302,7 +304,7 @@ const ko: typeof en = {
       story:
         "Harbourline Securities가 레지스트리에서 Kowloon Data Labs의 에이전트를 동결합니다. 다음 구매는 거절되고, 동결부터 중단까지의 시간이 측정되며, 동결을 풀면 에이전트가 복구됩니다.",
       steps: ["frozen", "refused"],
-      note: "참여 서명 서비스가 다음 서명·제출 단계에서 동결 상태를 확인합니다.",
+      note: "참여 서명 서비스는 다음 서명·제출 단계에서 동결 상태를 확인하고 멈춥니다. 이미 발급한 토큰 서명은 회수할 수 없습니다.",
       link: "컴플라이언스 열기",
       path: "/compliance",
     },

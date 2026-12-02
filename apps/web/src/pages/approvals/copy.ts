@@ -29,7 +29,7 @@ const en = {
   eyebrow: "Queue",
   title: ["Waiting for", "a Person"],
   lead2:
-    "Each request shows exactly what will be signed or submitted, with the checks the node ran. Approve stays disabled while any check is red. Every answer is final and is added to the history below.",
+    "Each request shows exactly what will be signed or submitted, with the checks the node ran. Approve stays disabled while any check fails. Every answer is final and is added to the history below.",
   kindHints: {
     "pre-sign": "The payer's wallet is about to sign the payment. Check the payee, the amount and the network first.",
     "pre-submit": "The signed payment is about to be submitted to HSP. Check it once more.",
@@ -39,13 +39,13 @@ const en = {
   flow: "Flow",
   openReceipt: "Open the Receipt for This Flow",
   tokenPlaceholder: "not needed in the sandbox",
-  redNote: "Approve stays disabled while any check is red.",
+  redNote: "Approve stays disabled while any check fails.",
   emptyTitle: "Nothing is waiting for a human.",
   emptyBody:
     "A request appears here the moment an agent proposes a payment. Start a scenario in the Control Room to see one arrive.",
   emptyCta: "Open the Control Room",
   emptyFiltered: (n: number) =>
-    `No request of the selected kinds is waiting. ${n} of ${n === 1 ? "another kind is" : "other kinds are"} hidden.`,
+    `No request of the selected kinds is waiting. ${n} ${n === 1 ? "request of another kind is" : "requests of other kinds are"} hidden.`,
   clearFilter: "Show Every Kind",
   loadError: "The node did not answer",
   autoNote:
@@ -57,7 +57,7 @@ const en = {
   histNone: "No request has been decided yet.",
   decisions: { approved: "Approved", declined: "Declined", expired: "Expired" } as Record<string, string>,
   by: "by",
-  showAll: (n: number) => `Show all ${n}`,
+  showAll: (n: number) => `Show All ${n}`,
   showFewer: "Show Fewer",
 
   gateEyebrow: "Why Two",
@@ -96,7 +96,7 @@ const ko: typeof en = {
   eyebrow: "대기열",
   title: ["사람을", "기다리는 요청"],
   lead2:
-    "요청마다 서명하거나 제출할 내용을 그대로 보여 주고, 노드가 실행한 검사도 함께 보여 줍니다. 검사가 하나라도 빨간색이면 승인은 비활성입니다. 답은 되돌릴 수 없고 아래 기록에 추가됩니다.",
+    "요청마다 서명하거나 제출할 내용을 그대로 보여 주고, 노드가 실행한 검사도 함께 보여 줍니다. 검사를 하나라도 통과하지 못하면 승인은 비활성입니다. 답은 되돌릴 수 없고 아래 기록에 추가됩니다.",
   kindHints: {
     "pre-sign": "지급인 지갑이 결제에 서명하려는 단계입니다. 수취인, 금액, 네트워크를 먼저 확인하세요.",
     "pre-submit": "서명된 결제를 HSP에 제출하려는 단계입니다. 한 번 더 확인하세요.",
@@ -106,7 +106,7 @@ const ko: typeof en = {
   flow: "흐름",
   openReceipt: "이 흐름의 영수증 열기",
   tokenPlaceholder: "샌드박스에서는 필요하지 않습니다",
-  redNote: "검사가 하나라도 빨간색이면 승인은 비활성입니다.",
+  redNote: "검사를 하나라도 통과하지 못하면 승인은 비활성입니다.",
   emptyTitle: "사람의 결정을 기다리는 요청이 없습니다.",
   emptyBody: "에이전트가 결제를 제안하면 바로 여기에 나타납니다. 컨트롤 룸에서 시나리오를 시작해 보세요.",
   emptyCta: "컨트롤 룸 열기",

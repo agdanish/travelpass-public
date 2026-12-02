@@ -69,7 +69,7 @@ No LLM was executed in this run; every rationale is the deterministic text.
 | Registry pre-screen, Agent Card binding check, offer filtering and scoring, choice of supplier, negotiation bids and acceptance, rationale text (optionally reworded by an LLM under the unvetted-claims guard) | Procurement budget ceiling, signed-mandate policy (no autonomous step-up), registry status/deny list at terms time, payee and HSP order amount equality, Travel Rule clearance, verify-before-sign, authorization guard (withdrawal), both institutions' exact-payment consent under their own policies, separate signer limits and owner approval, on-chain settlement verification, delivery integrity |
 
 The fault-injection cases (`fault-denylisted`, `fault-over-mandate`) and `vendor-reneges` show the right-hand column
-refusing a proposal the left-hand column got wrong, before any signature.
+refusing a proposal the left-hand column got wrong, before the payer signs.
 
 ## Limitations
 

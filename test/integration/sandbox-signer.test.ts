@@ -83,8 +83,11 @@ describe("sandbox payer signer in its own process", () => {
       const second = node.services.runner.start("S1");
       await node.services.runner.done(second.flowId);
       const failed = node.rt.store.getFlow(second.flowId)!;
-      expect(["VOIDED", "FAILED"]).toContain(failed.state);
-      expect((failed.data as FlowData).error).toContain("UNAVAILABLE");
+      // F2: with the signer down its chain audit cannot be read, so the record is not voided on a guess: the flow ends
+      // (VOIDED/FAILED) or stays open, marked interrupted, with its intended void kept for the recovery sweep.
+      const fd = failed.data as FlowData;
+      if (["VOIDED", "FAILED"].includes(failed.state)) expect(fd.error).toContain("UNAVAILABLE");
+      else expect(fd.interrupted && fd.pendingVoid?.detail).toContain("UNAVAILABLE");
       expect(node.rt.store.hspCalls(second.flowId).map((c) => c.tool)).not.toContain("submit_payment");
     } finally {
       await signer.stop();

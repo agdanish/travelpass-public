@@ -6,7 +6,7 @@
 
 **Why two services?** The receiver can refuse under its own policy even when the payer's checks pass. Our sandbox runs two OS processes with separate credential files, databases, policies and signing keys; the coordinator holds neither institutional key. They still share a prototype administrator and host.
 
-**Did you really use HSP?** Historical v1 receipts show 20 smoke payments and six scenario settlements through HSP QA. Seven official tools were exercised; estimate_fee is implemented but not demonstrated live. Current v2 changes are locally tested; a fresh live run remains an owner gate.
+**Did you really use HSP?** Historical v1 receipts show 20 smoke payments and six scenario settlements through HSP QA. Seven official tools were exercised; estimate_fee is implemented but not demonstrated live. On 2 Dec the current design ran live: S1, S2 and S3 on HSK testnet (commit `5d7882c`) and on HSK mainnet (commit `b02322b`), with HSP QA settling test USDC on Sepolia; later commits have not run live.
 
 **Where does money settle?** Historical QA payments use Ethereum Sepolia test USDC. HSK testnet stores compliance records. Since 2 Dec the contracts are on HSK mainnet (chain 177) and the mainnet S1 clearance, countersigned settlement and S2 refusal are recorded there; the payment itself is HSP QA test USDC on Sepolia, which the organizers accept with mainnet contracts (Q25/Q30). HSK anchors records only; no value moves on it.
 
@@ -26,7 +26,7 @@
 
 **Why not native HSP?** HSP supplies requests, mandates, wallet signing and execution. TravelPass adds institutional identity/policy/delegation evidence and a receiving-side veto. Without that need, native HSP may suffice.
 
-**What does AI control?** Optional plan/ranking wording. Deterministic code selects offers and enforces checks. Security verdict wording is deterministic so prompt injection cannot turn a refusal into an approval message. AI never approves or signs.
+**What does AI control?** A model turns the buyer's objective into six bounded request fields and may word explanations. Deterministic code ranks and selects offers and enforces checks; in the 2 Dec mainnet run it picked the same supplier the default weights pick. Security verdict wording is deterministic so prompt injection cannot turn a refusal into an approval message. AI never approves or signs.
 
 **Who pays?** Buyers and pricing are hypotheses. No interviews or customer commitments establish demand. We want to validate the receiving-institution problem before proposing fees.
 

@@ -40,10 +40,29 @@ function flowId(): string {
   return `${t.slice(0, 8)}-${t.slice(8, 12)}-7${r.slice(0, 3)}-${((Number.parseInt(r[3] ?? "0", 16) & 3) | 8).toString(16)}${r.slice(4, 7)}-${r.slice(7, 19)}`;
 }
 
+/**
+ * The captured runs name their chain "HSK Chain": the sandbox node runs the HSK contracts on a local anvil chain. Replayed
+ * on a public page, "Pre-cleared on HSK Chain" or "verified by TravelPass on-chain" would read as a live chain record, so
+ * the replay names it the sandbox chain. The signed proof bundle is never rewritten (its bytes are verified).
+ */
+const SIMULATED_CHAIN: [string, string][] = [
+  ["verified by TravelPass on-chain", "verified by TravelPass on the sandbox chain"],
+  ["on HSK Chain", "on the sandbox chain (simulated HSK)"],
+  ["HSK 체인", "샌드박스 체인(모의 HSK)"],
+];
+const relabel = (v: unknown): unknown =>
+  typeof v === "string"
+    ? SIMULATED_CHAIN.reduce((s, [from, to]) => s.split(from).join(to), v)
+    : Array.isArray(v)
+      ? v.map(relabel)
+      : v && typeof v === "object"
+        ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === "bundle" ? x : relabel(x)]))
+        : v;
+
 function instantiate(name: TemplateName, ids: Record<string, string>): Template {
   let json = JSON.stringify(TEMPLATES[name]);
   for (const [k, v] of Object.entries(ids)) json = json.split(k).join(v);
-  return JSON.parse(json) as Template;
+  return relabel(JSON.parse(json)) as Template;
 }
 
 class Run {

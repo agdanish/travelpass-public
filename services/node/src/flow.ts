@@ -230,6 +230,8 @@ export type FlowData = {
   clearance?: { txHash: Hex; blockTime: string };
   /** Failure handling was itself interrupted; recovery finishes the flow from chain evidence. */
   interrupted?: { at: string; cause: string; handling?: string };
+  /** F2: a void decided while the signed authorization could still execute; the recovery sweep applies it once dead. */
+  pendingVoid?: { code: ReasonCode; detail: string; veto?: InstitutionDecision };
   authorization?: AuthorizationWitness & { submissionBinding?: Hex };
   publicPreparation?: PreparationProof;
   feeEstimate?: {
@@ -558,19 +560,22 @@ export class FlowRunner {
     if (!now || now.state !== state || this.running.has(f.id)) return "skipped-flow-changed";
     if (status === "live") return "waiting-authorization-still-usable";
     if (status === "used") {
-      f.go("FAILED", T("Interrupted after the authorization executed", "승인 실행 후 중단"), {
-        reason: "FAILED",
-        actor: "system",
-        detail:
-          "interrupted; the signed authorization executed on the settlement chain: not voided, owner-gated anchor recovery required",
-      });
+      this.failAuthorizationUsed(f);
       return "failed-authorization-used";
     }
     const detail =
       status === "dead"
         ? "interrupted; quote expired after signing: the authorization is proven expired unused by the settlement chain; no replacement authorization issued"
         : "interrupted before any signature was issued; no authorization exists";
-    await this.voidFlow(f, "EXPIRED", detail);
+    const pending = f.data.pendingVoid;
+    if (pending)
+      await this.voidFlow(
+        f,
+        pending.code,
+        `${pending.detail}; voided once the settlement chain showed the authorization ${status === "dead" ? "expired unused" : "was never issued"}`,
+        pending.veto,
+      );
+    else await this.voidFlow(f, "EXPIRED", detail);
     return status === "dead" ? "voided-authorization-expired-unused" : "voided-no-authorization";
   }
 
@@ -579,7 +584,7 @@ export class FlowRunner {
     f.data.error = msg;
     if (isTerminal(f.snap.state)) return;
     if (e instanceof AuthorizationError) {
-      if (f.data.clearance) await this.voidFlow(f, e.code, e.message, e.veto);
+      if (f.data.clearance) await this.voidAfterEvidence(f, e.code, e.message, e.veto);
       else await this.refuse(f, e.code, e.message, false);
       return;
     }
@@ -702,6 +707,44 @@ export class FlowRunner {
         ...extra,
       },
     });
+  }
+
+  private failAuthorizationUsed(f: Flow) {
+    f.go("FAILED", T("Interrupted after the authorization executed", "승인 실행 후 중단"), {
+      reason: "FAILED",
+      actor: "system",
+      detail:
+        "interrupted; the signed authorization executed on the settlement chain: not voided, owner-gated anchor recovery required",
+    });
+  }
+
+  /**
+   * F2 (independent review, 2 Dec): the live path keeps the recovery sweep's invariant. A cleared record whose payment
+   * may have been signed is voided only when the signer's settlement-chain audit says its authorization can no longer
+   * execute (`never-issued` or `dead`). `used` fails the flow for owner reconciliation. `live`, or an audit that cannot
+   * be read, leaves the flow open and marked, with the intended void kept, and the sweep applies that void once the chain
+   * proves the authorization dead. A signer without chain evidence (the in-process sandbox signer) voids at once.
+   */
+  private async voidAfterEvidence(f: Flow, code: ReasonCode, detail: string, veto?: InstitutionDecision) {
+    const nonce = f.data.prepared?.nonce;
+    if (!nonce || !this.payerSigner.authorizationStatus) return this.voidFlow(f, code, detail, veto);
+    let status: AuthorizationStatus;
+    try {
+      status = await this.payerSigner.authorizationStatus(nonce);
+    } catch (error) {
+      f.data.pendingVoid = { code, detail, ...(veto ? { veto } : {}) };
+      f.persist();
+      this.markInterrupted(f, `${code}: ${detail}`, error);
+      return;
+    }
+    if (status === "never-issued" || status === "dead") return this.voidFlow(f, code, detail, veto);
+    if (status === "used") return this.failAuthorizationUsed(f);
+    f.data.pendingVoid = { code, detail, ...(veto ? { veto } : {}) };
+    f.persist();
+    this.markInterrupted(
+      f,
+      `${code}: ${detail}; the signed authorization could still execute until validBefore, so the record stays open until the settlement chain proves it dead`,
+    );
   }
 
   /**
@@ -1413,7 +1456,7 @@ export class FlowRunner {
         ).paymentMandateJson;
       } catch (e) {
         if (e instanceof HspError && e.code === "30043") {
-          await this.voidFlow(
+          await this.voidAfterEvidence(
             f,
             "EXPIRED",
             "quote expired after signing; authorization retained for reconciliation, never replaced",
@@ -1440,11 +1483,11 @@ export class FlowRunner {
         ),
       );
       if (a2.status === "expired" || prepared.quoteExpiresAt.getTime() <= rt.now().getTime()) {
-        await this.voidFlow(f, "EXPIRED", "quote expired after signing; no replacement authorization issued");
+        await this.voidAfterEvidence(f, "EXPIRED", "quote expired after signing; no replacement authorization issued");
         return;
       }
       if (a2.status !== "approved") {
-        await this.voidFlow(f, "USER_DECLINED", "declined before submitting");
+        await this.voidAfterEvidence(f, "USER_DECLINED", "declined before submitting");
         return;
       }
       if (canonicalHash({ json: JSON.stringify(mandateJson) }) !== submissionBinding)

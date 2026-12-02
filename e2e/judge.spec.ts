@@ -35,10 +35,15 @@ const open = async (page: Page) => {
 test("the reviewer path states the value and labels every evidence class", async ({ page }) => {
   await open(page);
   await expect(page.getByTestId("value-sentence")).toHaveText(
-    "AI agents can initiate payments, but TravelPass's payer signer signs nothing until both institutions approve the exact transaction. HSP settles it; TravelPass produces evidence anyone can re-check.",
+    "An AI agent can pay another agent through HashKey HSP only after both institutions, the payer's and the payee's, approve that exact payment. HSP settles test USDC on Ethereum Sepolia; HSK Chain mainnet records the clearance, the countersigned settlement and any refusal.",
   );
   const legend = page.getByTestId("evidence-legend");
-  for (const label of ["Synthetic demo", "Recorded live evidence (HSP QA + HSK testnet)", "HSK mainnet"])
+  for (const label of [
+    "Synthetic demo",
+    "Recorded live evidence (HSP QA + HSK testnet)",
+    "HSK mainnet",
+    "Local mock experiment",
+  ])
     await expect(legend).toContainText(label);
   // The legend follows the manifest's E09 entry, recorded on 2 Dec 2026.
   await expect(legend).not.toContainText("HSK mainnet: pending");
@@ -262,6 +267,12 @@ test("the opening states the product sentence and the recorded mainnet facts bes
   const facts = page.getByTestId("hero-facts");
   await expect(facts).toContainText(String(e09.settlementAsset?.amountRaw));
   await expect(facts).toContainText(`${e09.proof?.checksPassed}/${e09.proof?.checksTotal}`);
+  // The network split is stated beside the facts: HSP settles on Sepolia, HSK mainnet records.
+  await expect(facts).toContainText("settled by HSP QA on Ethereum Sepolia");
+  await expect(facts).toContainText("Also on HSK Mainnet");
+  // "See the Mainnet Proof" lands on the mainnet card, not on the 28 Nov testnet rehearsal.
+  await expect(page.getByRole("link", { name: "See the Mainnet Proof" })).toHaveAttribute("href", "#/judge#mainnet");
+  await expect(page.locator("#mainnet")).toHaveText("HSK Mainnet Evidence");
   const clearance = e09.transactions.find((t) => t.kind === "clearance");
   await expect(facts.locator(`a[href="${EXPLORERS[177]}/tx/${clearance?.hash}"]`)).toHaveCount(1);
 });
@@ -275,7 +286,7 @@ test("the four decisions are keyboard tabs whose evidence comes from the manifes
   await page.keyboard.press("ArrowRight");
   await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
   await expect(tabs.nth(2)).toBeFocused();
-  await expect(page.getByRole("tabpanel")).toContainText("A separate signer signs only what was approved");
+  await expect(page.getByRole("tabpanel")).toContainText("A Separate Signer Signs Only What Was Approved");
   await page.keyboard.press("End");
   await expect(tabs.nth(3)).toHaveAttribute("aria-selected", "true");
   const settle = entryOf("e09-mainnet-run").transactions.find((t) => t.kind === "countersigned-settlement");

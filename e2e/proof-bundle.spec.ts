@@ -17,7 +17,9 @@ test("portable proof verifies in a browser and rejects altered consent", async (
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(mutated)),
   });
-  await expect(page.getByText("Proof checks failed.")).toBeVisible();
+  await expect(
+    page.getByText(/^Verification FAILED: \d+ of \d+ checks did not pass \(.+\)\. Do not rely on this bundle\.$/),
+  ).toBeVisible();
   const response = await request.get("/proof-bundles/sandbox.json");
   expect(response.ok()).toBe(true);
 });

@@ -3,6 +3,8 @@ import { defineConfig } from "@playwright/test";
 /** E2E against the sandbox (pnpm demo). Uses the system Chrome when available. */
 export default defineConfig({
   testDir: "e2e",
+  // The browser-demo spec runs only against the Pages bundle (playwright.ui.config.ts, project "demo").
+  testIgnore: ["demo.spec.ts"],
   timeout: 120_000,
   fullyParallel: false,
   workers: 1,

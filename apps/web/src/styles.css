@@ -110,6 +110,38 @@
   }
 }
 
+/*
+ * Reviewer path (/judge): the Evidence Register (about 2,900 elements) and the comparison sit several screens below the
+ * fold. Their layout is skipped until they near the viewport, so entering the page is one short task instead of laying
+ * out the whole register at once. Nothing changes visually; the placeholder sizes are the measured heights per breakpoint
+ * and `auto` keeps the real height once a section has rendered. They stay in the accessibility tree and find-in-page.
+ */
+.jg-deferred {
+  content-visibility: auto;
+}
+.jg-deferred-ev {
+  contain-intrinsic-size: auto 20000px;
+}
+.jg-deferred-cmp {
+  contain-intrinsic-size: auto 3000px;
+}
+@media (min-width: 768px) {
+  .jg-deferred-ev {
+    contain-intrinsic-size: auto 11000px;
+  }
+  .jg-deferred-cmp {
+    contain-intrinsic-size: auto 2500px;
+  }
+}
+@media (min-width: 1024px) {
+  .jg-deferred-ev {
+    contain-intrinsic-size: auto 8200px;
+  }
+  .jg-deferred-cmp {
+    contain-intrinsic-size: auto 1850px;
+  }
+}
+
 /* Reviewer path (/judge): the corridor diagram of the four decisions and its panel transition. Theme tokens only. */
 @layer components {
   .tp-corridor .tp-edge {
@@ -261,4 +293,409 @@
   transition:
     color 200ms var(--ease-out),
     background-color 120ms var(--ease-out) 320ms;
+}
+
+/* Reviewer path redesign (3 Dec 2026): shared motion tokens, display type, the sticky section bar, the evidence explorer
+   rows and the Proof Lens. Theme tokens only, so dark and light follow the app's themes; compositor-only motion. */
+@property --lr {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+:root {
+  --jg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --jg-ease-std: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --jg-dur-1: 120ms;
+  --jg-dur-2: 240ms;
+  --jg-dur-3: 420ms;
+}
+@layer components {
+  .jg-display {
+    font-size: clamp(2.35rem, 1.4rem + 3.1vw, 4.35rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  :lang(ko) .jg-display {
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    word-break: keep-all;
+  }
+  .jg-hero {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    overflow-clip-margin: 0;
+  }
+  .jg-hero::before {
+    content: "";
+    position: absolute;
+    inset: -2rem 0 -1rem;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 70% at 72% 40%, color-mix(in oklab, var(--tp-primary) 14%, transparent), transparent 70%),
+      linear-gradient(var(--tp-line) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, var(--tp-line) 1px, transparent 1px) 0 0 / 48px 48px;
+    mask-image: radial-gradient(70% 80% at 60% 45%, #000 20%, transparent 75%);
+    opacity: 0.55;
+  }
+  .jg-feature {
+    border-color: var(--tp-primary-line);
+    background:
+      radial-gradient(80% 120% at 100% 0%, color-mix(in oklab, var(--tp-primary) 9%, transparent), transparent 60%),
+      var(--tp-surface-raised);
+  }
+  .jg-steps {
+    position: sticky;
+    top: calc(var(--tp-stack-h, var(--tp-header-h)) + 8px);
+    z-index: 20;
+    display: flex;
+    gap: 0.375rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0.375rem;
+    border: 1px solid var(--tp-line);
+    border-radius: 0.875rem;
+    background: color-mix(in oklab, var(--tp-bg) 82%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .jg-step {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    color: var(--tp-text-muted);
+    white-space: nowrap;
+    transition:
+      color var(--jg-dur-2) var(--jg-ease-std),
+      background-color var(--jg-dur-2) var(--jg-ease-std);
+  }
+  .jg-step:hover {
+    color: var(--tp-text);
+    background: var(--tp-surface-hover);
+  }
+  .jg-step[aria-current] {
+    color: var(--tp-primary-text);
+    background: var(--tp-primary-subtle);
+  }
+  .jg-step::after {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0.3rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--tp-primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--jg-dur-3) var(--jg-ease);
+  }
+  .jg-step[aria-current]::after {
+    transform: scaleX(1);
+  }
+  .jg-ev-row > details > summary {
+    list-style: none;
+  }
+  .jg-ev-row > details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .jg-ev-sum {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding: 0.875rem 1rem;
+    cursor: pointer;
+    transition: background-color var(--jg-dur-1) var(--jg-ease-std);
+  }
+  .jg-ev-sum:hover {
+    background-color: var(--tp-surface-hover);
+  }
+  .jg-ev-sum:focus-visible {
+    outline: 2px solid var(--tp-focus-ring, var(--tp-primary));
+    outline-offset: -2px;
+  }
+  .jg-ev-meta {
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .jg-ev-chev {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    transition: transform var(--jg-dur-2) var(--jg-ease);
+  }
+  details[open] > .jg-ev-sum .jg-ev-chev {
+    transform: rotate(180deg);
+  }
+  details[open] > .jg-ev-sum {
+    background-color: color-mix(in oklab, var(--tp-primary) 6%, transparent);
+  }
+  .jg-ev-runs {
+    padding: 0.25rem 1rem 1rem;
+    border-top: 1px solid var(--tp-line);
+    padding-top: 1rem;
+  }
+  details[open] > .jg-ev-runs {
+    animation: tp-panel-in 320ms var(--jg-ease) both;
+  }
+  @media (min-width: 64rem) {
+    .jg-ev-sum {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 22rem) auto;
+    }
+    .jg-ev-meta {
+      grid-column: 2;
+      justify-content: flex-end;
+    }
+    .jg-ev-chev {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+  .jg-lens {
+    position: relative;
+    --lx: 50%;
+    --ly: 50%;
+    --lr: 0px;
+    transition: --lr var(--jg-dur-3) var(--jg-ease);
+  }
+  .jg-lens[data-lens] {
+    --lr: 150px;
+  }
+  .jg-lens-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: 0.5rem;
+    background:
+      linear-gradient(color-mix(in oklab, var(--tp-primary) 22%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(90deg, color-mix(in oklab, var(--tp-primary) 22%, transparent) 1px, transparent 1px) 0 0 / 22px
+      22px,
+      color-mix(in oklab, var(--tp-surface) 90%, var(--tp-primary));
+    -webkit-mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 80%, transparent 100%);
+    mask-image: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 80%, transparent 100%);
+  }
+  .jg-lens[data-pinned] .jg-lens-layer {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: tp-panel-in 320ms var(--jg-ease) both;
+  }
+  .jg-lens-tag {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.625rem;
+    font: 600 0.6875rem / 1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tp-primary-text);
+  }
+  .tp-corridor-proof .tp-edge {
+    stroke: var(--tp-primary);
+    stroke-dasharray: none;
+    animation: none;
+  }
+  .tp-corridor-proof .tp-node rect {
+    fill: var(--tp-surface);
+    stroke: var(--tp-primary);
+  }
+  .tp-corridor-proof .tp-node-sub {
+    fill: var(--tp-primary-text);
+    font-family: var(--font-mono);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jg-lens,
+  .jg-step,
+  .jg-step::after,
+  .jg-ev-chev {
+    transition: none;
+  }
+  details[open] > .jg-ev-runs,
+  .jg-lens[data-pinned] .jg-lens-layer {
+    animation: none;
+  }
+}
+:root[data-motion="off"] .jg-lens,
+:root[data-motion="off"] .jg-step::after {
+  transition: none;
+}
+/* the sticky step bar sits under the header: anchored sections land below it */
+#live,
+#evidence,
+#comparison,
+#tamper,
+#assurance {
+  scroll-margin-top: 4.25rem;
+}
+/* Hero stat strip (real values from the manifest), grain, and ghost section numerals behind the section openings. */
+@layer components {
+  .jg-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, auto));
+    justify-content: start;
+    gap: 0.75rem 1.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--tp-line);
+  }
+  .jg-stat-n {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: var(--tp-text);
+  }
+  .jg-stat-l {
+    display: block;
+    margin-top: 0.35rem;
+    max-width: 9rem;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    color: var(--tp-text-muted);
+  }
+  @media (max-width: 40rem) {
+    .jg-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .jg-hero::after {
+    content: "";
+    position: absolute;
+    inset: -2rem 0 -1rem;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+}
+
+/* Phones: the step bar scrolls with the page (the header already takes the top of a small screen). */
+@media (max-width: 40rem) {
+  .jg-steps {
+    position: static;
+  }
+}
+/* Card spotlight: a soft light follows the pointer across evidence rows and the mainnet card (one delegated handler). */
+@layer components {
+  .jg-glow {
+    background-image: radial-gradient(
+      420px circle at var(--gx, -999px) var(--gy, -999px),
+      color-mix(in oklab, var(--tp-primary) 9%, transparent),
+      transparent 45%
+    );
+  }
+  .jg-feature.jg-glow {
+    background-image:
+      radial-gradient(
+        420px circle at var(--gx, -999px) var(--gy, -999px),
+        color-mix(in oklab, var(--tp-primary) 9%, transparent),
+        transparent 45%
+      ),
+      radial-gradient(80% 120% at 100% 0%, color-mix(in oklab, var(--tp-primary) 9%, transparent), transparent 60%);
+  }
+}
+/* the app's Korean text rhythm (line-height 1.6) is right for reading text, not for the display headline */
+html:lang(ko) h1.jg-display {
+  line-height: 1.08;
+}
+/* Hover text roll, press feedback, scroll-linked reading progress and hero drift (CSS only, compositor-only). */
+@layer components {
+  .jg-roll {
+    display: inline-grid;
+    overflow: hidden;
+    vertical-align: top;
+  }
+  .jg-roll > span,
+  .jg-roll::after {
+    grid-area: 1 / 1;
+    transition: transform var(--jg-dur-3) var(--jg-ease);
+  }
+  .jg-roll::after {
+    content: attr(data-label) / "";
+    transform: translateY(110%);
+  }
+  :is(a, button):is(:hover, :focus-visible) .jg-roll > span {
+    transform: translateY(-110%);
+  }
+  :is(a, button):is(:hover, :focus-visible) .jg-roll::after {
+    transform: none;
+  }
+  .jg-press {
+    transition:
+      transform var(--jg-dur-1) var(--jg-ease-std),
+      background-color var(--jg-dur-2) var(--jg-ease-std),
+      color var(--jg-dur-2) var(--jg-ease-std);
+  }
+  .jg-press:active {
+    transform: scale(0.97);
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .jg-steps::before {
+    content: "";
+    position: absolute;
+    left: 0.875rem;
+    right: 0.875rem;
+    bottom: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: linear-gradient(90deg, var(--tp-primary), color-mix(in oklab, var(--tp-primary) 40%, transparent));
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: jg-progress linear both;
+    animation-timeline: scroll(root block);
+    pointer-events: none;
+  }
+  .jg-hero::before {
+    animation: jg-drift linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+@keyframes jg-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes jg-drift {
+  to {
+    transform: translateY(14%);
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jg-roll > span,
+  .jg-roll::after,
+  .jg-press,
+  .jg-hero::before {
+    transition: none;
+    animation: none;
+  }
+  :is(a, button):is(:hover, :focus-visible) .jg-roll > span {
+    transform: none;
+  }
+  .jg-roll::after {
+    visibility: hidden;
+  }
+}
+:root[data-motion="off"] .jg-hero::before {
+  animation: none;
+}
+:root[data-motion="off"] .jg-roll::after {
+  visibility: hidden;
+}
+:root[data-motion="off"] :is(a, button):is(:hover, :focus-visible) .jg-roll > span {
+  transform: none;
 }

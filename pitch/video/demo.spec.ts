@@ -166,8 +166,8 @@ test("sandbox demo video", async ({ page }) => {
   await waitFollowing(page, "Pre-cleared on HSK Chain (co-signed attestation)");
   await caption(
     page,
-    "Both institutions screen, then co-sign a pre-clearance anchored on HSK Chain. Only hashes go on-chain.",
-    "두 기관이 심사한 뒤 사전 승인에 공동 서명하고 HSK 체인에 기록합니다. 체인에는 해시만 올라갑니다.",
+    "Both institutions screen, then co-sign a pre-clearance recorded on the sandbox chain (simulated HSK). Only hashes go on-chain.",
+    "두 기관이 심사한 뒤 사전 승인에 공동 서명하고 샌드박스 체인(모의 HSK)에 기록합니다. 체인에는 해시만 올라갑니다.",
   );
   await hold(page, 3_000);
   await expect(page.getByText("Before Signing", { exact: true })).toBeVisible({ timeout: 90_000 });
@@ -193,8 +193,8 @@ test("sandbox demo video", async ({ page }) => {
   await waitFollowing(page, "delivered the dataset");
   await caption(
     page,
-    "Settlement is anchored on HSK, then the vendor delivers the dataset over A2A.",
-    "HSK에 결제를 기록한 뒤 판매자가 A2A로 데이터셋을 전달합니다.",
+    "Settlement is recorded on the sandbox chain (simulated HSK), then the vendor delivers the dataset over A2A.",
+    "샌드박스 체인(모의 HSK)에 정산을 기록한 뒤 판매자가 A2A로 데이터셋을 전달합니다.",
   );
   await hold(page, 5_000);
 
@@ -209,8 +209,8 @@ test("sandbox demo video", async ({ page }) => {
   await waitFollowing(page, "Refused - Beneficiary wallet is on the regulator's deny list");
   await caption(
     page,
-    "Refused before anything is signed, and the refusal itself is anchored on HSK.",
-    "서명 전에 거절합니다. 거절 기록도 HSK에 남습니다.",
+    "Refused before the payer signs, and the refusal itself is recorded on the sandbox chain (simulated HSK).",
+    "지급인 서명 전에 거절합니다. 거절 기록도 샌드박스 체인(모의 HSK)에 남습니다.",
   );
   await hold(page, 5_500);
 
@@ -219,8 +219,8 @@ test("sandbox demo video", async ({ page }) => {
   await nav(page, "Compliance");
   await caption(
     page,
-    "S4 · Harbourline (Hong Kong) freezes Kowloon's agent with one transaction on HSK Chain.",
-    "S4 · 하버라인(홍콩)이 HSK 체인 트랜잭션 한 건으로 카오룽의 에이전트를 동결합니다.",
+    "S4 · Harbourline (Hong Kong) freezes Kowloon's agent with one registry transaction on the sandbox chain (simulated HSK).",
+    "S4 · 하버라인(홍콩)이 샌드박스 체인(모의 HSK)의 레지스트리 트랜잭션 한 건으로 카오룽의 에이전트를 동결합니다.",
   );
   await click(page, page.getByRole("button", { name: "Harbourline Securities (HK)" }));
   const kowloon = page.locator("li", { hasText: "Kowloon Data Labs agent" });
@@ -237,8 +237,8 @@ test("sandbox demo video", async ({ page }) => {
   await waitFollowing(page, /stopped [\d.]+ s after/);
   await caption(
     page,
-    "Mirae's side reads the same HSK registry and refuses. Time-to-stop is measured from the freeze transaction.",
-    "미래 쪽도 같은 HSK 레지스트리를 읽고 거절합니다. 동결 트랜잭션부터 차단까지 걸린 시간을 측정합니다.",
+    "Mirae's side reads the same registry and refuses. Time-to-stop is measured from the freeze transaction.",
+    "미래 쪽도 같은 레지스트리를 읽고 거절합니다. 동결 트랜잭션부터 차단까지 걸린 시간을 측정합니다.",
   );
   await hold(page, 6_000);
   await scrollToTop(page);
@@ -289,8 +289,8 @@ test("sandbox demo video", async ({ page }) => {
   await expect(page.getByText("ALL CHECKS PASS")).toBeVisible({ timeout: 60_000 });
   await caption(
     page,
-    "Hashes match HSK, both co-signatures and the principal's mandate verify. Only this record is decrypted, and the access is logged.",
-    "해시가 HSK와 일치하고 두 공동 서명과 위임인의 위임장이 검증됩니다. 이 기록만 복호화되고 열람 내역은 기록됩니다.",
+    "Hashes match the ledger, both co-signatures and the principal's mandate verify. Only this record is decrypted, and the access is logged.",
+    "해시가 원장과 일치하고 두 공동 서명과 위임인의 위임장이 검증됩니다. 이 기록만 복호화되고 열람 내역은 기록됩니다.",
   );
   await hold(page, 4_000);
   await page.getByText("ALL CHECKS PASS").scrollIntoViewIfNeeded();
@@ -302,8 +302,8 @@ test("sandbox demo video", async ({ page }) => {
   await expect(page.getByText("HSP Agentic Payment - QA Result").first()).toBeVisible({ timeout: 60_000 });
   await caption(
     page,
-    "Proof: each payment's HSP result report and its HSK transactions. Live HSP QA runs are recorded separately from the team's allowlisted server.",
-    "증빙: 결제별 HSP 결과 보고서와 HSK 트랜잭션. 실제 HSP QA 실행은 팀의 허용 목록 서버에서 따로 기록합니다.",
+    "Proof: each payment's result report (here from the mock HSP) and its ledger transactions on the sandbox chain. Live HSP QA runs are recorded separately from the team's allowlisted server.",
+    "증빙: 결제별 결과 보고서(여기서는 모의 HSP)와 샌드박스 체인의 원장 트랜잭션. 실제 HSP QA 실행은 팀의 허용 목록 서버에서 따로 기록합니다.",
   );
   await hold(page, 7_000);
 

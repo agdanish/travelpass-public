@@ -75,7 +75,8 @@ const en = {
   cTitleFetch: "Fetch a card",
   cTitleClient: "Discover with the client",
   cTitleJson: "Agent Card: Kowloon Data Labs agent (fictional)",
-  cNote: "Values in <angle brackets> differ per deployment. 31337 is the local anvil chain; HSK mainnet is 177.",
+  cNote:
+    "Values in <angle brackets> differ per deployment. 31337 is the local anvil chain; HSK testnet is 133 and HSK mainnet is 177.",
 
   // Messages
   mEyebrow: "A2A Messages",
@@ -137,7 +138,7 @@ const en = {
   tEyebrow: "MCP Tools",
   tTitle: ["Eight Tools,", "One Rule: Do Not Guess"],
   tLead:
-    "TravelPass pays through the HashKey HSP Agentic Payment MCP (Streamable HTTP) and calls eight tools. The argument names are the ones TravelPass sends; the live input schema decides, and `pnpm hsp:discover` prints it. Nothing here builds payment JSON, a token or a payment script.",
+    "TravelPass pays through the HashKey HSP Agentic Payment MCP (Streamable HTTP) and implements all eight tools; seven have been exercised live (`estimate_fee` not yet). The argument names are the ones TravelPass sends; the live input schema decides, and `pnpm hsp:discover` prints it. Nothing here builds payment JSON, a token or a payment script.",
   tHead: ["Tool", "Arguments", "What to know"],
   tools: [
     ["`get_chain_config`", "none", "Networks and tokens. Confirm the settlement chain and token before anything else."],
@@ -184,7 +185,7 @@ const en = {
   dEyebrow: "Mandate",
   dTitle: ["The Authority Travels", "with the Payment"],
   dLead:
-    "A mandate says what the principal lets an agent do: purposes, limits, assets, jurisdictions and an expiry, signed with EIP-712 by the principal's own key. It travels inside the Travel Rule envelope, and both institutions verify it before anything is signed.",
+    "A mandate says what the principal lets an agent do: purposes, limits, assets, jurisdictions and an expiry, signed with EIP-712 by the principal's own key. It travels inside the Travel Rule envelope, and both institutions verify it before the payer signs.",
   dTitleTypes: "Mandate types",
   dTitleJson: "A signed mandate (the demo's, fictional)",
   dTitleUse: "Sign and check",
@@ -333,7 +334,7 @@ const ko: typeof en = {
   cTitleFetch: "카드 가져오기",
   cTitleClient: "클라이언트로 찾아보기",
   cTitleJson: "에이전트 카드: Kowloon Data Labs agent (가상)",
-  cNote: "<꺾쇠> 안의 값은 배포마다 다릅니다. 31337은 로컬 anvil 체인이고, HSK 메인넷은 177입니다.",
+  cNote: "<꺾쇠> 안의 값은 배포마다 다릅니다. 31337은 로컬 anvil 체인이고, HSK 테스트넷은 133, HSK 메인넷은 177입니다.",
 
   mEyebrow: "A2A 메시지",
   mTitle: ["대화는 두 가지,", "결제마다 하나씩"],
@@ -389,7 +390,7 @@ const ko: typeof en = {
   tEyebrow: "MCP 도구",
   tTitle: ["도구는 여덟 개,", "규칙은 하나: 추측하지 않기"],
   tLead:
-    "TravelPass는 HashKey HSP 에이전트 결제 MCP(Streamable HTTP)로 결제하며 도구 여덟 개를 호출합니다. 인자 이름은 TravelPass가 보내는 그대로이고, 최종 기준은 실제 입력 스키마이며 `pnpm hsp:discover`가 출력합니다. 여기서는 결제 JSON, 토큰, 결제 스크립트를 직접 만들지 않습니다.",
+    "TravelPass는 HashKey HSP 에이전트 결제 MCP(Streamable HTTP)로 결제하며 도구 여덟 개를 모두 구현했고, 그중 일곱 개를 실제로 사용했습니다(`estimate_fee`는 아직 없음). 인자 이름은 TravelPass가 보내는 그대로이고, 최종 기준은 실제 입력 스키마이며 `pnpm hsp:discover`가 출력합니다. 여기서는 결제 JSON, 토큰, 결제 스크립트를 직접 만들지 않습니다.",
   tHead: ["도구", "인자", "알아둘 점"],
   tools: [
     ["`get_chain_config`", "없음", "네트워크와 토큰입니다. 무엇보다 먼저 정산 체인과 토큰을 확인하세요."],
@@ -492,7 +493,7 @@ const ko: typeof en = {
     ["`GET /api/proof`", "증빙 페이지가 보여 주는 증빙 요약입니다."],
     [
       "`GET /api/proof/bundles/:flowId`",
-      "끝난 흐름의 이동 가능한 증빙 파일로, `#/verify`나 독립 검증기에서 씁니다. 동의에 묶인 증빙을 만들 수 없으면 409로 답합니다.",
+      "끝난 흐름의 이동 가능한 증빙 번들로, `#/verify`나 독립 검증기에서 씁니다. 동의에 묶인 증빙을 만들 수 없으면 409로 답합니다.",
     ],
     [
       "`POST /api/authorities/current/withdraw`",

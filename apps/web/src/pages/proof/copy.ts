@@ -4,10 +4,10 @@ const en = {
   eyebrow: "Evidence, Not Claims",
   h1: ["Proof, not", "promises."],
   sub: [
-    "Every clearance, refusal",
-    "and settlement is a transaction",
-    "on HSK Chain. TravelPass checks",
-    "each payment on-chain itself.",
+    "Clearance, refusal and settlement",
+    "records are written to HSK Chain.",
+    "HSP moves test USDC on Sepolia;",
+    "TravelPass re-reads each transfer.",
   ],
   cta: "Open the Ledger",
   terms: "Read the Terms",
@@ -69,7 +69,8 @@ const en = {
   deployBlock: "Deploy Block · Commit",
   team: "Team (merchant_name)",
   smoke: "hsp:smoke Receipts",
-  smokeHint: "Receipts written by the live smoke test on the allowlisted server.",
+  smokeHint:
+    "Receipts written by the hsp:smoke test: HSP QA payments between two fictional agents, run from the IP-allowlisted server. They are not scenario flows and have no ledger record.",
   verifiedOnChain: "verified on-chain by TravelPass",
   notVerified: "not verified on-chain",
   onchainCheck: "On-Chain Check",
@@ -78,16 +79,16 @@ const en = {
     '"payment-safe" means on-chain with half of the required confirmations: not finalized. Authorization amounts are raw units, not "funds received".',
   realTitle: "What Is Real and What Is Simulated",
   realHint:
-    "The honest split, so a claim never outruns its evidence. It describes the live testnet evidence; a sandbox node runs a local anvil chain and a simulated payment rail, and the mode chip in the header says which one a page shows.",
+    "What each component is and whether it ran for real. The recorded snapshot on this page is the HSK testnet (chain 133) evidence of 25 Nov 2026; the HSK mainnet (chain 177) runs of 2 Dec 2026 are recorded in the repository under docs/proof/live-2026-12-02. A sandbox node runs a local anvil chain and a simulated payment rail instead, and the mode chip in the header says which one a page shows.",
   real: [
     [
       "TravelPassRegistry + ComplianceLedger",
-      "HSK Chain testnet contracts (chain 133); every clearance, settlement, refusal and freeze is a transaction",
+      "HSK Chain contracts: testnet (chain 133) in this snapshot, deployed to mainnet (chain 177) on 2 Dec 2026 at different addresses (deployments/177.json); every clearance, countersigned settlement, ledger refusal and freeze is a transaction. They record payments; they do not move the money",
       "real",
     ],
     [
       "Payments",
-      "HashKey HSP Agentic Payment MCP (QA): 7 of its 8 tools used live (estimate_fee is implemented, not yet seen live); settlement in test USDC on a test network (organizer Q&A Q25)",
+      "HashKey HSP Agentic Payment MCP (QA): 7 of its 8 tools used live (estimate_fee is implemented, not yet seen live); settlement in test USDC on Ethereum Sepolia (organizer Q&A Q25)",
       "real (QA)",
     ],
     [
@@ -117,10 +118,10 @@ const ko: typeof en = {
   eyebrow: "주장이 아닌 증빙",
   h1: ["약속이 아닌", "증빙입니다."],
   sub: [
-    "모든 승인, 거절, 정산은",
-    "HSK 체인의 트랜잭션입니다.",
-    "TravelPass는 결제마다",
-    "온체인에서 직접 확인합니다.",
+    "사전 승인·거절·정산 기록은",
+    "HSK 체인에 남습니다. 테스트 USDC",
+    "이체는 HSP가 Sepolia에서 처리하고,",
+    "TravelPass가 이체마다 다시 확인합니다.",
   ],
   cta: "원장 열기",
   terms: "용어 읽기",
@@ -181,7 +182,8 @@ const ko: typeof en = {
   deployBlock: "배포 블록 · 커밋",
   team: "팀 (merchant_name)",
   smoke: "hsp:smoke 영수증",
-  smokeHint: "허용 목록 서버에서 실행한 라이브 스모크 테스트가 남긴 영수증입니다.",
+  smokeHint:
+    "hsp:smoke 테스트가 남긴 영수증입니다. IP 허용 목록 서버에서 가상 에이전트 둘 사이에 실행한 HSP QA 결제이며, 시나리오 흐름이 아니어서 원장 기록이 없습니다.",
   verifiedOnChain: "TravelPass가 온체인에서 검증함",
   notVerified: "온체인 검증 안 됨",
   onchainCheck: "온체인 검증",
@@ -190,16 +192,16 @@ const ko: typeof en = {
     '"payment-safe"는 필요 확인 수의 절반이 온체인에서 확인된 상태이며 최종 확정이 아닙니다. 승인 금액은 원시 단위이며 "받은 자금"이 아닙니다.',
   realTitle: "무엇이 실제이고 무엇이 모의인가",
   realHint:
-    "주장이 증빙을 앞지르지 않도록 정직하게 구분합니다. 라이브 테스트넷 증빙에 대한 설명이며, 샌드박스 노드는 로컬 anvil 체인과 모의 결제망을 쓰고 어느 쪽인지는 헤더의 모드 표시가 알려 줍니다.",
+    "구성 요소별로 무엇인지, 실제로 실행되었는지를 구분합니다. 이 페이지의 기록된 스냅샷은 2026년 11월 25일의 HSK 테스트넷(체인 133) 증빙이며, 2026년 12월 2일의 HSK 메인넷(체인 177) 실행은 저장소의 docs/proof/live-2026-12-02에 기록되어 있습니다. 샌드박스 노드는 대신 로컬 anvil 체인과 모의 결제망을 쓰며, 어느 쪽인지는 헤더의 모드 표시가 알려 줍니다.",
   real: [
     [
       "TravelPassRegistry + ComplianceLedger",
-      "HSK 체인 테스트넷(체인 133) 컨트랙트입니다. 승인, 정산, 거절, 동결이 모두 트랜잭션으로 남습니다.",
+      "HSK 체인 컨트랙트입니다. 이 스냅샷은 테스트넷(체인 133) 기준이며, 2026년 12월 2일 다른 주소로 메인넷(체인 177)에도 배포했습니다(deployments/177.json). 사전 승인, 연서 정산, 원장 거절, 동결이 모두 트랜잭션으로 남습니다. 결제를 기록할 뿐 자금을 옮기지는 않습니다.",
       "real",
     ],
     [
       "결제",
-      "HashKey HSP Agentic Payment MCP(QA)의 8개 도구 중 7개를 실제로 사용했으며(estimate_fee는 구현되어 있으나 아직 실사용 기록이 없습니다), 테스트 네트워크의 테스트 USDC로 정산합니다(주최 측 Q&A Q25).",
+      "HashKey HSP Agentic Payment MCP(QA)의 8개 도구 중 7개를 실제로 사용했으며(estimate_fee는 구현되어 있으나 아직 실사용 기록이 없습니다), Ethereum Sepolia의 테스트 USDC로 정산합니다(주최 측 Q&A Q25).",
       "real (QA)",
     ],
     [
@@ -207,11 +209,7 @@ const ko: typeof en = {
       "HTTP 위의 A2A v1.0(@a2a-js/sdk)이며, Agent Card에 TravelPass 확장이 들어 있습니다.",
       "real",
     ],
-    [
-      "암호화, 서명, EIP-712 증명",
-      "X25519 + XChaCha20-Poly1305 봉투, 위임인이 서명한 위임장, 공동 서명 증명입니다.",
-      "real",
-    ],
+    ["암호화, 서명, EIP-712 증명", "X25519 + XChaCha20-Poly1305 봉투, 본인 서명 위임, 공동 서명 증명입니다.", "real"],
     ["기관, 회사, 인물, KYC 데이터, 감시 목록", "데모용 가상 모의 데이터입니다.", "simulated"],
     [
       "샌드박스 결제망",

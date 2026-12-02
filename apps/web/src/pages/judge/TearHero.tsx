@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "../../i18n";
 import { claimScene, useInView, useMedia, useMotion, usePageVisible, webglAvailable } from "../../scene/motion";
 import { useTheme } from "../../theme-provider";
+import { useAfterBuild } from "./defer";
 import { ST } from "./story-copy";
 
 /**
@@ -13,6 +14,8 @@ import { ST } from "./story-copy";
  * field (opening base hole + up to 18 bounded cursor tears, smooth union, three octaves of edge noise), a fibrous paper
  * rim, a lifted lip and a shadow into the opening. It renders only while on screen, the tab visible and motion allowed,
  * and idles when nothing moves. Reduced motion, no accelerated WebGL or a lost context: a static 2D torn composition.
+ * Start-up (painting both layers, compiling the shaders, uploading the textures) waits until the page is built and its
+ * transition has ended (`useAfterBuild`); until then the frame shows its themed surface.
  */
 export type HeroFacts = { pairs: [string, string][]; anchor: string };
 
@@ -79,10 +82,17 @@ function drawLayers(w: number, h: number, dark: boolean, copy: (typeof ST)["en"]
   const [paper, p] = mk();
   p.fillStyle = dark ? token("--tp-surface-raised") : "#fbfbfa";
   p.fillRect(0, 0, w, h);
-  for (let i = 0; i < 9000 * (w / 1200); i++) {
-    p.fillStyle = dark ? `rgba(255,255,255,${Math.random() * 0.025})` : `rgba(20,20,30,${Math.random() * 0.03})`;
-    p.fillRect(Math.random() * w, Math.random() * h, 1.2 * s, 1.2 * s);
-  }
+  // Paper grain: random specks at random faint alphas. The alphas are drawn in 8 levels with one fill per level (one
+  // colour parse and one fill call each instead of one per speck); below 3% opacity the steps are invisible.
+  const LEVELS = 8;
+  const grain = Array.from({ length: LEVELS }, () => new Path2D());
+  for (let i = 0; i < 9000 * (w / 1200); i++)
+    grain[Math.floor(Math.random() * LEVELS)]?.rect(Math.random() * w, Math.random() * h, 1.2 * s, 1.2 * s);
+  grain.forEach((g, k) => {
+    const a = ((k + 0.5) / LEVELS) * (dark ? 0.025 : 0.03);
+    p.fillStyle = dark ? `rgba(255,255,255,${a})` : `rgba(20,20,30,${a})`;
+    p.fill(g);
+  });
   p.strokeStyle = dark ? "rgba(255,255,255,0.06)" : "rgba(20,20,40,0.07)";
   p.lineWidth = 1;
   for (let y = 30 * s; y < h; y += 34 * s) {
@@ -208,7 +218,9 @@ export function TearHero({ facts }: { facts: HeroFacts }) {
   const visible = usePageVisible();
   const inView = useInView(box, "80px");
   const coarse = useMedia("(pointer: coarse)");
-  const [mode, setMode] = useState<"gl" | "still">("still");
+  // null until the renderer is chosen, after the page transition: nothing is painted twice.
+  const [mode, setMode] = useState<"gl" | "still" | null>(null);
+  const booted = useAfterBuild();
   const [touched, setTouched] = useState(false);
   const st = useRef({
     tears: [] as Tear[],
@@ -220,10 +232,10 @@ export function TearHero({ facts }: { facts: HeroFacts }) {
     dirty: true,
   });
 
-  // Choose the renderer once motion preferences are known.
+  // Choose the renderer once motion preferences are known and the page transition has ended.
   useEffect(() => {
-    setMode(allowed && webglAvailable() ? "gl" : "still");
-  }, [allowed]);
+    if (booted) setMode(allowed && webglAvailable() ? "gl" : "still");
+  }, [allowed, booted]);
 
   // Static composition (also the reduced-motion and no-WebGL path).
   useEffect(() => {
@@ -444,18 +456,19 @@ export function TearHero({ facts }: { facts: HeroFacts }) {
     };
   }, [mode, allowed, visible, inView, dark, copy, facts]);
 
+  const shown = mode ?? "still";
   return (
     <div
       ref={box}
       className="tp-tear relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-line bg-surface-raised shadow-sm max-sm:aspect-[5/4]"
       data-testid="tear-hero"
-      data-renderer={mode}
+      data-renderer={shown}
     >
       <div aria-hidden="true" className="absolute inset-0">
         <canvas
-          key={mode}
+          key={shown}
           ref={canvas}
-          className={`absolute inset-0 size-full ${mode === "gl" ? "cursor-crosshair touch-pan-y" : ""}`}
+          className={`absolute inset-0 size-full ${shown === "gl" ? "cursor-crosshair touch-pan-y" : ""}`}
         />
       </div>
       <p className="sr-only">{copy.canvasAlt}</p>
@@ -465,7 +478,7 @@ export function TearHero({ facts }: { facts: HeroFacts }) {
       <span className="pointer-events-none absolute right-3 top-3 rounded-md bg-primary-subtle/90 px-2 py-1 text-caption font-medium text-primary-text backdrop-blur-sm">
         {copy.revealLabel}
       </span>
-      {mode === "gl" ? (
+      {shown === "gl" ? (
         <span
           className={`pointer-events-none absolute inset-x-3 bottom-3 mx-auto w-fit max-w-[calc(100%-1.5rem)] text-balance text-center rounded-full bg-surface/85 px-3 py-1 text-overline uppercase text-fg-muted backdrop-blur-sm transition-opacity duration-500 ${touched ? "opacity-0" : "opacity-100"}`}
         >

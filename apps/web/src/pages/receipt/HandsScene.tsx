@@ -19,6 +19,8 @@ type Props = {
   flowLine?: string;
   /** Route to scroll to / open for the CTA. */
   routePath: string;
+  /** Where this receipt's records live. Sandbox receipts (local anvil or the browser replay) never claim HSK. */
+  anchoredOn?: "hsk" | "sandbox";
 };
 
 /**
@@ -26,7 +28,7 @@ type Props = {
  * canvas from a self-hosted photo sheet. Reduced motion or `?motion=off` draws one still frame instead; the loop pauses when
  * the tab is hidden or the scene is off screen.
  */
-export function HandsScene({ flowLine, routePath }: Props) {
+export function HandsScene({ flowLine, routePath, anchoredOn = "hsk" }: Props) {
   const { lang, t } = useI18n();
   const c = RC[lang];
   const { theme } = useTheme();
@@ -96,7 +98,7 @@ export function HandsScene({ flowLine, routePath }: Props) {
   const trust: [LucideIcon, string][] = [
     [ScanSearch, t("trustScreened")],
     [FileSignature, t("trustCosigned")],
-    [Anchor, t("trustAnchored")],
+    [Anchor, t(anchoredOn === "sandbox" ? "trustAnchoredSandbox" : "trustAnchored")],
   ];
   const go = (e: MouseEvent) => {
     e.preventDefault();

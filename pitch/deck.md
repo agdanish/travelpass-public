@@ -63,7 +63,7 @@ The wire slip **plus** the signatory list - exchanged in seconds, before money m
 
 - **Historical v1:** 20 smoke payments + six scenario settlements through HSP QA; HSK testnet records, Sepolia settlement
 - **Current v2 sandbox:** separate institution processes, exact-payment signatures and receiving-side policy veto before wallet signing
-- **S2** deny-listed cheapest vendor → refused before anything is signed
+- **S2** deny-listed cheapest vendor → refused before the payer signs; refusal recorded on HSK mainnet (2 Dec)
 - **S3/security tests:** recipient substitution, payer freeze/revocation and tampered consent are refused
 - **Portable proof:** browser signature checks plus independent RPC verification; a modified bundle fails
 

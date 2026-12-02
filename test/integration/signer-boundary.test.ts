@@ -255,8 +255,13 @@ describe("separately provisioned payer signer (coordinator holds no payer key)",
     sb = await startIsolatedSandbox();
     await sb.stopSigner();
     const f = await run();
-    expect(["VOIDED", "FAILED"]).toContain(f.state);
-    expect(f.data.error).toContain("UNAVAILABLE");
+    // F2: the signer's chain audit cannot be read while it is down, so the record is not voided on a guess; the flow is
+    // either ended (VOIDED/FAILED) or left open, marked interrupted with its intended void kept for the recovery sweep.
+    const held = !["VOIDED", "FAILED"].includes(f.state);
+    if (held) {
+      expect(f.data.interrupted).toBeDefined();
+      expect(f.data.pendingVoid?.detail).toContain("UNAVAILABLE");
+    } else expect(f.data.error).toContain("UNAVAILABLE");
     expect(sb.rt.store.events(f.id).some((e) => e.state === "SIGNED")).toBe(false);
     const tools = sb.rt.store.hspCalls(f.id).map((c) => c.tool);
     expect(tools).not.toContain("finalize_payment");

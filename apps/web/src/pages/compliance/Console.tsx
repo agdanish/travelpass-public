@@ -13,6 +13,7 @@ import {
 } from "../../api";
 import { useI18n } from "../../i18n";
 import { Badge, Button, Card, Hash, Ic, Inline, inputClass, Panel, stateTone, TableWrap, TD, TH, Tick } from "../../ui";
+import { AP } from "../approvals/copy";
 import { CF } from "./copy";
 
 type Report = {
@@ -62,7 +63,9 @@ function ScreeningReport({ r }: { r: Report }) {
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
         <div className="text-body-sm">
           <span className="font-semibold">{r.screeningInstitutionId}</span>{" "}
-          <span className="text-fg-muted">screened the {r.subjectRole}</span>
+          <span className="text-fg-muted">
+            {lang === "ko" ? `${r.subjectRole} 심사` : `screened the ${r.subjectRole}`}
+          </span>
         </div>
         <Badge tone={stateTone(r.verdict)}>
           {r.verdict}
@@ -94,16 +97,18 @@ function RecordsTable({
   action?: string;
   label: string;
 }) {
+  const { lang } = useI18n();
+  const ko = lang === "ko";
   return (
     <TableWrap label={label}>
       <table className="w-full min-w-[44rem] text-left text-body-sm">
         <thead>
           <tr className="border-b border-line">
-            <th className={TH}>record</th>
-            <th className={TH}>status</th>
-            <th className={TH}>route</th>
+            <th className={TH}>{ko ? "기록" : "record"}</th>
+            <th className={TH}>{ko ? "상태" : "status"}</th>
+            <th className={TH}>{ko ? "경로" : "route"}</th>
             <th className={`${TH} text-right`}>USD</th>
-            <th className={TH}>HSK txs</th>
+            <th className={TH}>{ko ? "HSK 트랜잭션" : "HSK txs"}</th>
             {action && (
               <th className={TH}>
                 <span className="sr-only">{action}</span>
@@ -236,7 +241,7 @@ function InstitutionTab({ id, world, records }: { id: string; world: World; reco
             className={`mt-1 md:w-80 ${inputClass}`}
             type="password"
             value={token}
-            placeholder="not needed in the sandbox"
+            placeholder={AP[lang].tokenPlaceholder}
             onChange={(e) => setToken(e.target.value)}
           />
         </label>
@@ -256,7 +261,11 @@ function InstitutionTab({ id, world, records }: { id: string; world: World; reco
               ))}
             </div>
           ) : (
-            <p className="text-body-sm text-fg-muted">No screening for this record in this node's history.</p>
+            <p className="text-body-sm text-fg-muted">
+              {lang === "ko"
+                ? "이 노드의 기록에는 이 기록에 대한 심사 결과가 없습니다."
+                : "No screening for this record in this node's history."}
+            </p>
           )}
         </Card>
       )}
@@ -297,7 +306,7 @@ function RegulatorTab({ records }: { records: LedgerRecord[] }) {
       <Card title={`${t("regulator")} - Demo Supervisory Authority (fictional)`}>
         <p className="mb-3 text-body-sm text-fg-muted">
           {lang === "ko"
-            ? "API는 무결성 확인 후 선택한 기록을 반환하고 접근을 기록합니다. 공유 키는 다른 기록도 복호화할 수 있습니다."
+            ? "API는 무결성 확인 후 선택한 기록을 반환하고 접근을 기록합니다. 공유 감독기관 키는 다른 기록도 복호화할 수 있어, 기록별 암호학적 권한 제한은 아닙니다."
             : "The API checks a selected record before disclosure and logs access. The shared regulator key can decrypt other available records; this is not per-record cryptographic authorization."}
         </p>
         <label className="mb-3 block text-body-sm font-medium text-fg-muted">
@@ -306,7 +315,7 @@ function RegulatorTab({ records }: { records: LedgerRecord[] }) {
             className={`mt-1 md:w-80 ${inputClass}`}
             type="password"
             value={token}
-            placeholder="not needed in the sandbox"
+            placeholder={AP[lang].tokenPlaceholder}
             onChange={(e) => setToken(e.target.value)}
           />
         </label>
@@ -315,7 +324,7 @@ function RegulatorTab({ records }: { records: LedgerRecord[] }) {
       </Card>
       {opened && (
         <Card
-          title="Integrity checks + decrypted view"
+          title={lang === "ko" ? "무결성 검사와 복호화된 내용" : "Integrity checks + decrypted view"}
           right={
             <Badge tone={opened.allChecksPass ? "verified" : "refused"}>
               {opened.allChecksPass ? "ALL CHECKS PASS" : "CHECK FAILED"}

@@ -205,3 +205,71 @@ describe("interrupted flows are finished from chain evidence", () => {
     expect(t.calls.emits).toBe(after1);
   });
 });
+
+/**
+ * F2 (independent review, 2 Dec): the live failure path must keep the same invariant as the recovery sweep. A cleared
+ * record is voided only when the settlement chain shows its authorization can no longer execute.
+ */
+describe("F2: a failure after signing never voids while the signed authorization could still execute", () => {
+  type Run = { failSafely: (f: unknown, e: unknown) => Promise<void>; loadFlow: (r: unknown) => unknown };
+  const failAfterSigning = async (t: ReturnType<typeof setup>) => {
+    const r = t.runner as unknown as Run;
+    await r.failSafely.call(
+      t.runner,
+      r.loadFlow.call(t.runner, t.flow()),
+      new AuthorizationError("TRAVEL_RULE_INVALID", "payer signer refused (UNAVAILABLE): request timed out"),
+    );
+  };
+  const setStatus = (t: ReturnType<typeof setup>, s: AuthorizationStatus) => {
+    (
+      t.runner as unknown as { payerSigner: { authorizationStatus: () => Promise<AuthorizationStatus> } }
+    ).payerSigner.authorizationStatus = async () => s;
+  };
+
+  it("live: no void, the flow stays open and marked, and the sweep voids it with the original reason once the chain proves it dead", async () => {
+    const t = setup({ status: "live" });
+    await failAfterSigning(t);
+    expect(t.calls.voids).toBe(0);
+    expect(t.flow()?.state).toBe("AWAITING_SUBMIT_APPROVAL");
+    const data = t.flow()?.data as FlowData & { pendingVoid?: { code: string } };
+    expect(data.interrupted?.cause).toMatch(/still execute/);
+    expect(data.pendingVoid?.code).toBe("TRAVEL_RULE_INVALID");
+    expect((await t.runner.recoverInterrupted())[0]?.action).toBe("waiting-authorization-still-usable");
+    expect(t.calls.voids).toBe(0);
+    setStatus(t, "dead");
+    expect((await t.runner.recoverInterrupted())[0]?.action).toBe("voided-authorization-expired-unused");
+    expect(t.flow()?.state).toBe("VOIDED");
+    expect(t.flow()?.reason).toBe("TRAVEL_RULE_INVALID");
+    expect(t.calls.voids).toBe(1);
+  });
+
+  it("used: never voided; FAILED for the owner-gated anchor recovery", async () => {
+    const t = setup({ status: "used" });
+    await failAfterSigning(t);
+    expect(t.calls.voids).toBe(0);
+    expect(t.flow()?.state).toBe("FAILED");
+  });
+
+  it("evidence read fails: nothing is decided, the flow stays open for the sweep", async () => {
+    const t = setup({ status: "throws" });
+    await failAfterSigning(t);
+    expect(t.calls.voids).toBe(0);
+    expect(t.flow()?.state).toBe("AWAITING_SUBMIT_APPROVAL");
+  });
+
+  it("never-issued or dead: voided at once, as before", async () => {
+    for (const status of ["never-issued", "dead"] as const) {
+      const t = setup({ status });
+      await failAfterSigning(t);
+      expect(t.calls.voids).toBe(1);
+      expect(t.flow()?.state).toBe("VOIDED");
+    }
+  });
+
+  it("a signer without chain evidence (the in-process sandbox signer) voids at once, as before", async () => {
+    const t = setup({ status: "unsupported" });
+    await failAfterSigning(t);
+    expect(t.calls.voids).toBe(1);
+    expect(t.flow()?.state).toBe("VOIDED");
+  });
+});

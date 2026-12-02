@@ -115,7 +115,7 @@ const en = {
     ],
     [
       "Personal data leaking",
-      "Only hashes go on-chain, each recipient gets its own encrypted envelope, and a regulator opens one record at a time with the access logged.",
+      "Only hashes go on-chain and each recipient gets its own encrypted envelope. The regulator API opens one record at a time and logs the access; this is a policy control, not per-record encryption, since the regulator's key can decrypt other records.",
     ],
     [
       "HSP reports an ambiguous success",
@@ -135,8 +135,9 @@ const en = {
   limits: [
     "A prototype and a reference design. It is not legal compliance, not audited and not a licensed service.",
     "Institutions, companies, people, KYC records and the watch-list are fictional mocks.",
-    "Payments run in HSP's QA environment on test networks. The sandbox uses a simulated payment rail and says so on every screen.",
-    "Registry and ledger state lives on HSK Chain. Which chain a given run used (a local test chain, a testnet or mainnet) is shown on Proof.",
+    "Both institutions run as separate processes with their own keys, under one prototype administrator. They are not independent organizations.",
+    "Payments run in HSP's QA environment and settle in test USDC on Ethereum Sepolia. The sandbox uses a simulated payment rail and says so on every screen. The public website replays the sandbox engine's recorded responses in the browser: no wallet, chain, HSP call or model runs there.",
+    "Registry and ledger records are written to HSK Chain. HSK mainnet (chain 177) records clearances, countersigned settlements and refusals; it does not move the money, and reading two chains is not atomic settlement. Proof shows the recorded HSK testnet snapshot of 25 Nov 2026 (or, on a sandbox node, its local chain); the 2 Dec 2026 mainnet runs are on the Reviewer Path.",
     "It holds no user funds, issues no token and does no KRW stablecoin settlement. KRW amounts are indicative display only.",
     "Korea's zero-threshold Travel Rule is approved and expected from February 2027; it is not yet enforced.",
     "AI may draft and explain. It cannot approve, sign, submit, freeze, deny-list, pick a payee or an amount, or change a verdict.",
@@ -210,7 +211,7 @@ const ko: typeof en = {
     ],
     [
       "서명된 위임장",
-      "에이전트가 할 수 있는 일을 위임인이 서명한 것입니다(EIP-712). 해시만 권한 해시로 온체인에 기록됩니다.",
+      "에이전트가 할 수 있는 일을 본인이 서명한 것입니다(EIP-712). 해시만 권한 해시로 온체인에 기록됩니다.",
     ],
     ["심사와 승인", "모든 검사와 결과, 사람의 승인은 노드가 보관하고 해시만 온체인에 기록됩니다."],
     [
@@ -227,8 +228,8 @@ const ko: typeof en = {
   colStops: "막는 방법",
   threats: [
     [
-      "탈취된 판매 에이전트가 수취인을 바꿈",
-      "서명 전과 제출 전에 두 번, 레지스트리와 기관의 서명된 승인서에 대해 조건을 검증합니다(시나리오 S3).",
+      "탈취된 공급자 에이전트가 수취인을 바꿈",
+      "서명 전과 제출 전에 두 번, 레지스트리와 기관이 서명한 사전 승인에 대해 조건을 검증합니다(시나리오 S3).",
     ],
     [
       "에이전트 카드나 상품을 통한 프롬프트 주입",
@@ -240,13 +241,13 @@ const ko: typeof en = {
     ],
     ["규칙을 피하려는 결제 분할", "STRUCTURING 검사가 수취인별 빈도와 누적 금액을 감시합니다."],
     [
-      "승인서나 결제 승인의 재사용",
-      "승인서는 고유한 기록 ID와 만료, 결제는 EIP-3009 논스, 로컬 저장소, 온체인 승인 상태로 막습니다.",
+      "사전 승인이나 결제 승인의 재사용",
+      "사전 승인은 고유한 기록 ID와 만료, 결제는 EIP-3009 논스, 로컬 저장소, 온체인 승인 상태로 막습니다.",
     ],
-    ["위조된 기관 데이터", "승인서의 EIP-712 공동 서명을 원장이 레지스트리의 서명자와 온체인에서 대조합니다."],
+    ["위조된 기관 데이터", "사전 승인의 EIP-712 공동 서명을 원장이 레지스트리의 서명자와 온체인에서 대조합니다."],
     [
       "개인정보 유출",
-      "해시만 온체인에 기록하고, 수신자마다 암호화 봉투를 따로 만들며, 감독기관은 기록을 한 번에 하나씩 열고 열람은 기록됩니다.",
+      "해시만 온체인에 기록하고 수신자마다 암호화 봉투를 따로 만듭니다. 감독기관 API는 기록을 한 번에 하나씩 열고 열람을 기록하지만, 이는 정책상 통제이며 기록별 암호화가 아닙니다. 감독기관 키로 다른 기록도 복호화할 수 있습니다.",
     ],
     ["HSP의 모호한 성공 보고", "가이드의 상태 규칙을 따르고 결제를 온체인에서 직접 검증합니다."],
     ["전달 중 HSP 객체가 바뀜", "HSP 객체는 바이트 그대로 전달하며, 테스트가 원본과 대조합니다."],
@@ -260,8 +261,9 @@ const ko: typeof en = {
   limits: [
     "프로토타입이자 참조 설계입니다. 법적 준수가 아니고, 감사를 받지 않았으며, 인가된 서비스가 아닙니다.",
     "기관, 회사, 인물, KYC 기록, 감시 목록은 가상의 모의 데이터입니다.",
-    "결제는 테스트 네트워크의 HSP QA 환경에서 실행됩니다. 샌드박스는 모의 결제망을 쓰며 모든 화면에 그렇게 표시합니다.",
-    "레지스트리와 원장 상태는 HSK 체인에 있습니다. 어떤 체인(로컬 테스트 체인, 테스트넷, 메인넷)을 썼는지는 증빙 페이지에 표시됩니다.",
+    "두 기관은 각자의 키를 가진 별도 프로세스로 실행되지만, 한 명의 프로토타입 관리자가 운영합니다. 독립된 조직이 아닙니다.",
+    "결제는 HSP QA 환경에서 실행되며 Ethereum Sepolia의 테스트 USDC로 정산됩니다. 샌드박스는 모의 결제망을 쓰며 모든 화면에 그렇게 표시합니다. 공개 웹사이트는 샌드박스 엔진의 기록된 응답을 브라우저에서 재생할 뿐이며, 지갑, 체인, HSP 호출, 모델은 실행되지 않습니다.",
+    "레지스트리와 원장 기록은 HSK 체인에 남습니다. HSK 메인넷(체인 177)은 사전 승인, 연서 정산, 거절을 기록할 뿐 자금을 옮기지 않으며, 두 체인을 읽는 것은 원자적 정산이 아닙니다. 증빙 페이지는 2026년 11월 25일의 HSK 테스트넷 기록 스냅샷(샌드박스 노드에서는 그 로컬 체인)을 보여 주며, 2026년 12월 2일의 메인넷 실행은 심사자 경로에 있습니다.",
     "사용자 자금을 보관하지 않고, 토큰을 발행하지 않으며, 원화 스테이블코인 결제도 하지 않습니다. 원화 금액은 참고용 표시일 뿐입니다.",
     "한국의 건당 기준 없는 트래블룰은 승인되었고 2027년 2월부터 시행될 예정이며, 아직 시행 전입니다.",
     "AI는 초안을 쓰고 설명할 수 있습니다. 승인, 서명, 제출, 동결, 거래금지 등록, 수취인·금액 선택, 판정 변경은 할 수 없습니다.",

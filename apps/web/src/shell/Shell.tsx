@@ -50,10 +50,10 @@ function DemoStrip() {
       data-testid="demo-strip"
     >
       {ko
-        ? "브라우저 데모: 실제 샌드박스 엔진 기록을 브라우저에서 재생합니다 (모의 결제, 실제 자금·체인 없음). 실제 메인넷 증빙: "
+        ? "브라우저 데모: 실제 샌드박스 엔진 기록을 브라우저에서 재생합니다 (모의 결제, 실제 자금·체인 없음). 실제 HSK 메인넷 증빙: "
         : "Browser demo: payments replay the real sandbox engine in your browser (simulated rail, no real money or chain). Real HSK mainnet evidence: "}
       <a className="underline underline-offset-2 hover:text-fg" href={href("/judge")}>
-        {ko ? "심사 경로" : "Judge path"}
+        {ko ? "심사자 경로" : "Reviewer Path"}
       </a>
     </div>
   );

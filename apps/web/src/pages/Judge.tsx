@@ -1,11 +1,12 @@
-import { ArrowRight, Download, RotateCcw } from "lucide-react";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronDown, ChevronsDownUp, ChevronsUpDown, Download, RotateCcw } from "lucide-react";
+import { type CSSProperties, type RefObject, useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { href } from "../router";
 import { useMotion } from "../scene/motion";
 import { Badge, Button, Card, Hash, Ic, Inline, LinkButton, Panel, TableWrap, TD, TH, Tick, type Tone } from "../ui";
 import { type ArmResult, type Capability, type Category, categoryOf, REPORT, refused } from "./judge/compare";
 import { JG, SCENARIO_NAMES } from "./judge/copy";
+import { useAfterBuild, useStagedCount } from "./judge/defer";
 import {
   addressUrl,
   CLASS_TONE,
@@ -58,34 +59,43 @@ function MainnetCard() {
   const pending = status === "pending";
   return (
     <Card
-      title={l.mainnetTitle}
+      className="jg-feature jg-glow"
+      title={
+        <span id="mainnet" className="scroll-mt-24">
+          {l.mainnetTitle}
+        </span>
+      }
       right={
         <span data-evidence="mainnet">
           <Badge tone={pending ? "pending" : "verified"}>{pending ? c.labels.mainnet : c.labels.mainnetRecorded}</Badge>
         </span>
       }
     >
-      <dl>
-        <dt className="sr-only">{l.mainnetTitle}</dt>
-        <dd className="font-display text-title text-fg" data-mainnet-status={status}>
-          {pending ? l.mainnetStatus : c.ev.statuses[status]}
-        </dd>
-      </dl>
-      <p className="mt-2 text-body-sm text-fg-muted [overflow-wrap:anywhere]">
-        {pending ? l.mainnetBody : l.mainnetRecordedBody}
-      </p>
-      {!pending && e && (
-        <ul className="mt-3 space-y-1">
-          {mainnetEntries()
-            .filter((x) => x.status !== "pending")
-            .flatMap((x) => x.transactions)
-            .map((t) => (
-              <li key={t.hash} className="text-caption text-fg-muted">
-                {t.label}: <Hash value={t.hash} url={txUrl(t.chainId, t.hash)} n={8} />
-              </li>
-            ))}
-        </ul>
-      )}
+      <div className="grid gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="min-w-0">
+          <dl>
+            <dt className="sr-only">{l.mainnetTitle}</dt>
+            <dd className="font-display text-h3 text-fg" data-mainnet-status={status}>
+              {pending ? l.mainnetStatus : c.ev.statuses[status]}
+            </dd>
+          </dl>
+          <p className="mt-2 text-body-sm text-fg-muted [overflow-wrap:anywhere]">
+            {pending ? l.mainnetBody : l.mainnetRecordedBody}
+          </p>
+        </div>
+        {!pending && e && (
+          <ul className="min-w-0 space-y-2 lg:border-l lg:border-line lg:pl-8">
+            {mainnetEntries()
+              .filter((x) => x.status !== "pending")
+              .flatMap((x) => x.transactions)
+              .map((t) => (
+                <li key={t.hash} className="text-caption text-fg-muted">
+                  {t.label}: <Hash value={t.hash} url={txUrl(t.chainId, t.hash)} n={8} />
+                </li>
+              ))}
+          </ul>
+        )}
+      </div>
     </Card>
   );
 }
@@ -110,9 +120,9 @@ function LiveEvidence() {
     .flatMap((i) => i.entries)
     .find((e) => run && e.flowId === run.flowId && e.class === run.class && e.proof && e.proofVersion);
   return (
-    <section id="live" aria-labelledby="jg-live-h" className="grid gap-4 lg:grid-cols-3">
+    <section id="live" aria-labelledby="jg-live-h" className="grid gap-4">
+      <MainnetCard />
       <Card
-        className="lg:col-span-2"
         title={<span id="jg-live-h">{l.title}</span>}
         right={
           <span data-evidence="live">
@@ -121,7 +131,7 @@ function LiveEvidence() {
         }
       >
         <p className="text-body-sm text-fg-muted">{l.lead}</p>
-        <dl className="mt-4 space-y-3">
+        <dl className="mt-4 grid gap-x-8 gap-y-3 lg:grid-cols-2">
           {rows.map(([term, value, url, note]) => (
             <div key={term} className="grid gap-1 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-3">
               <dt className="text-body-sm font-semibold text-fg">{term}</dt>
@@ -131,7 +141,7 @@ function LiveEvidence() {
               </dd>
             </div>
           ))}
-          <div className="grid gap-1 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-3">
+          <div className="grid gap-1 sm:grid-cols-[minmax(0,15rem)_1fr] sm:gap-3 lg:col-span-2">
             <dt className="text-body-sm font-semibold text-fg">{l.bundle}</dt>
             <dd className="text-caption text-fg-muted">
               {proof?.proof && proof.proofVersion
@@ -142,7 +152,6 @@ function LiveEvidence() {
           </div>
         </dl>
       </Card>
-      <MainnetCard />
     </section>
   );
 }
@@ -172,85 +181,100 @@ function EntryRow({ entry: e }: { entry: EvidenceEntry }) {
   const artifacts = e.links.filter((x) => !/^https?:/i.test(x.href));
   return (
     <li
-      className="border-t border-line pt-3 first:border-0 first:pt-0"
+      className="jg-run grid gap-x-8 border-t border-line pt-3 first:border-0 first:pt-0 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]"
       data-entry={e.key}
       data-class={e.class}
       data-status={e.status}
     >
-      <p className="flex flex-wrap items-center gap-2">
-        <span data-class-badge={e.class}>
-          <Badge tone={CLASS_TONE[e.class]}>{v.classes[e.class]}</Badge>
-        </span>
-        <span data-status-badge={e.status}>
-          <Badge tone={STATUS_TONE[e.status]}>{v.statuses[e.status]}</Badge>
-        </span>
-        <span className="text-body-sm font-semibold text-fg">{e.label}</span>
-      </p>
-      {meta.length > 0 && (
-        <p className="mt-1 font-mono text-caption text-fg-subtle [overflow-wrap:anywhere]">{meta.join(" · ")}</p>
-      )}
-      {e.status === "pending" && <p className="mt-1 text-caption text-fg-muted">{v.nothing}</p>}
-      {(e.transactions.length > 0 || e.contracts.length > 0) && (
-        <ul className="mt-2 space-y-1">
-          {e.transactions.map((t) => (
-            <li key={t.hash} className="text-caption text-fg-muted" data-tx={t.hash}>
-              {t.label}: <Hash value={t.hash} url={txUrl(t.chainId, t.hash)} n={8} />
-            </li>
-          ))}
-          {e.contracts.map((x) => (
-            <li key={x.address} className="text-caption text-fg-muted">
-              {x.name}: <Hash value={x.address} url={addressUrl(x.chainId, x.address)} n={8} />
-            </li>
-          ))}
-        </ul>
-      )}
-      {facts.length > 0 && (
-        <p
-          className="mt-1 text-caption text-fg-muted [overflow-wrap:anywhere]"
-          data-assurance={e.proof?.assurance ?? undefined}
-        >
-          {facts.join(" · ")}
+      <div className="min-w-0">
+        <p className="flex flex-wrap items-center gap-2">
+          <span data-class-badge={e.class}>
+            <Badge tone={CLASS_TONE[e.class]}>{v.classes[e.class]}</Badge>
+          </span>
+          <span data-status-badge={e.status}>
+            <Badge tone={STATUS_TONE[e.status]}>{v.statuses[e.status]}</Badge>
+          </span>
+          <span className="text-body-sm font-semibold text-fg">{e.label}</span>
         </p>
-      )}
-      {e.modelRun && <ModelRunOutcomes entry={e} />}
-      {e.integritySha256 && (
-        <p className="mt-1 font-mono text-caption text-fg-subtle [overflow-wrap:anywhere]">
-          SHA-256 {e.integritySha256}
-        </p>
-      )}
-      <details className="mt-2">
-        <summary className="cursor-pointer text-caption font-semibold text-fg">{v.details}</summary>
-        <div className="mt-1 space-y-1 text-caption text-fg-muted">
-          <p>
-            <strong>{v.scope}:</strong> {e.verificationScope}
+        {meta.length > 0 && (
+          <p className="mt-1 font-mono text-caption text-fg-subtle [overflow-wrap:anywhere]">{meta.join(" · ")}</p>
+        )}
+        {e.status === "pending" && <p className="mt-1 text-caption text-fg-muted">{v.nothing}</p>}
+      </div>
+      <div className="min-w-0">
+        {(e.transactions.length > 0 || e.contracts.length > 0) && (
+          <ul className="mt-2 space-y-1 lg:mt-0">
+            {e.transactions.map((t) => (
+              <li key={t.hash} className="text-caption text-fg-muted" data-tx={t.hash}>
+                {t.label}: <Hash value={t.hash} url={txUrl(t.chainId, t.hash)} n={8} />
+              </li>
+            ))}
+            {e.contracts.map((x) => (
+              <li key={x.address} className="text-caption text-fg-muted">
+                {x.name}: <Hash value={x.address} url={addressUrl(x.chainId, x.address)} n={8} />
+              </li>
+            ))}
+          </ul>
+        )}
+        {facts.length > 0 && (
+          <p
+            className="mt-1 text-caption text-fg-muted [overflow-wrap:anywhere]"
+            data-assurance={e.proof?.assurance ?? undefined}
+          >
+            {facts.join(" · ")}
           </p>
-          {e.limitations.length > 0 && (
-            <>
-              <p>
-                <strong>{v.limitations}:</strong>
-              </p>
-              <ul className="list-disc space-y-1 pl-5">
-                {e.limitations.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </>
-          )}
-          {artifacts.length > 0 && (
-            <p className="[overflow-wrap:anywhere]">
-              <strong>{v.artifacts}:</strong>{" "}
-              {artifacts.map((x, k) => (
-                <span key={x.href}>
-                  {k > 0 && ", "}
-                  {x.label} (<code className="font-mono">{x.href}</code>)
-                </span>
-              ))}
+        )}
+        {e.modelRun && <ModelRunOutcomes entry={e} />}
+        {e.integritySha256 && (
+          <p className="mt-1 font-mono text-caption text-fg-subtle [overflow-wrap:anywhere]">
+            SHA-256 {e.integritySha256}
+          </p>
+        )}
+        <details className="mt-2">
+          <summary className="cursor-pointer text-caption font-semibold text-fg">{v.details}</summary>
+          <div className="mt-1 space-y-1 text-caption text-fg-muted">
+            <p>
+              <strong>{v.scope}:</strong> {e.verificationScope}
             </p>
-          )}
-        </div>
-      </details>
+            {e.limitations.length > 0 && (
+              <>
+                <p>
+                  <strong>{v.limitations}:</strong>
+                </p>
+                <ul className="list-disc space-y-1 pl-5">
+                  {e.limitations.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {artifacts.length > 0 && (
+              <p className="[overflow-wrap:anywhere]">
+                <strong>{v.artifacts}:</strong>{" "}
+                {artifacts.map((x, k) => (
+                  <span key={x.href}>
+                    {k > 0 && ", "}
+                    {x.label} (<code className="font-mono">{x.href}</code>)
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
+        </details>
+      </div>
     </li>
   );
+}
+
+/** One date formatter per locale: constructing an Intl.DateTimeFormat per entry is the costly part of rendering a list. */
+const RUN_DATE = new Map<string, Intl.DateTimeFormat>();
+function runDate(locale: string): Intl.DateTimeFormat {
+  let f = RUN_DATE.get(locale);
+  if (!f) {
+    f = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    RUN_DATE.set(locale, f);
+  }
+  return f;
 }
 
 /** The recorded AI scenarios: what the model prioritised, which offer the engine selected, what the mandate policy decided. */
@@ -259,14 +283,7 @@ function ModelRunOutcomes({ entry: e }: { entry: EvidenceEntry }) {
   const v = JG[lang].ev;
   const m = e.modelRun;
   if (!m) return null;
-  const date = e.executedAt
-    ? new Intl.DateTimeFormat(v.dateLocale, {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC",
-      }).format(new Date(e.executedAt))
-    : "";
+  const date = e.executedAt ? runDate(v.dateLocale).format(new Date(e.executedAt)) : "";
   // Name the model after the provider unless the label already spells it out (the local model's label does).
   const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9.]/g, "");
   const model = m.model && !norm(m.providerLabel).includes(norm(m.model)) ? ` ${m.model}` : "";
@@ -310,21 +327,42 @@ function ModelRunOutcomes({ entry: e }: { entry: EvidenceEntry }) {
   );
 }
 
-function ItemCard({ item }: { item: EvidenceItem }) {
+/**
+ * One claim of the register as an explorer row: identity, claim and the classes of its recorded entries stay on the row;
+ * the entries (transactions, contracts, hashes, scope) open under it. Every entry stays in the document either way, so
+ * search, deep links and machine checks see the whole register; rows never sit side by side, so no row waits for a taller
+ * neighbour.
+ */
+function ItemRow({ item }: { item: EvidenceItem }) {
   const { lang } = useI18n();
+  const v = JG[lang].ev;
+  const classes = [...new Set(item.entries.map((e) => e.class))];
   return (
-    <li data-item={item.id}>
-      <Panel>
-        <h4 className="text-body-sm font-semibold text-fg">
-          {item.id} · {lang === "ko" ? item.titleKo : item.title}
-        </h4>
-        <p className="mt-1 text-caption text-fg-muted">{lang === "ko" ? item.claimKo : item.claim}</p>
-        <ul className="mt-3 space-y-3">
+    <li data-item={item.id} className="jg-ev-row">
+      <details className="group">
+        <summary className="jg-ev-sum jg-glow">
+          <span className="min-w-0">
+            <h4 className="text-body font-semibold text-fg">
+              {item.id} · {lang === "ko" ? item.titleKo : item.title}
+            </h4>
+            <span className="mt-0.5 block text-body-sm text-fg-muted">{lang === "ko" ? item.claimKo : item.claim}</span>
+          </span>
+          <span className="jg-ev-meta">
+            {classes.map((k) => (
+              <Badge key={k} tone={CLASS_TONE[k]}>
+                {v.classes[k]}
+              </Badge>
+            ))}
+            <span className="font-mono text-caption text-fg-subtle tabular-nums">{v.entries(item.entries.length)}</span>
+          </span>
+          <Ic icon={ChevronDown} size={20} className="jg-ev-chev text-fg-subtle" />
+        </summary>
+        <ul className="jg-ev-runs space-y-3">
           {item.entries.map((e) => (
             <EntryRow key={e.key} entry={e} />
           ))}
         </ul>
-      </Panel>
+      </details>
     </li>
   );
 }
@@ -333,8 +371,19 @@ function ItemCard({ item }: { item: EvidenceItem }) {
 function EvidenceRegister() {
   const { lang } = useI18n();
   const v = JG[lang].ev;
+  // About four fifths of the page's elements: built one group per task once the page is up (its section is skipped by
+  // layout until it is near the viewport, so the anchors and sections below it do not move while it fills in).
+  const shown = useStagedCount(GROUPS.length);
+  const reg = useRef<HTMLDivElement>(null);
+  const [all, setAll] = useState(false);
+  const runs = MANIFEST.items.reduce((n, i) => n + i.entries.length, 0);
+  const toggleAll = () => {
+    const open = !all;
+    setAll(open);
+    for (const d of reg.current?.querySelectorAll("details.group") ?? []) (d as HTMLDetailsElement).open = open;
+  };
   return (
-    <section id="evidence" aria-labelledby="jg-ev-h">
+    <section id="evidence" aria-labelledby="jg-ev-h" className="jg-deferred jg-deferred-ev">
       <Card
         title={<span id="jg-ev-h">{v.title}</span>}
         right={
@@ -347,13 +396,30 @@ function EvidenceRegister() {
         <p className="mt-2 text-body text-fg" data-testid="product-sentence">
           {v.product}
         </p>
-        <div className="mt-4 space-y-5" data-testid="evidence-register">
-          {GROUPS.map((g) => (
-            <div key={g} data-group={g}>
-              <h3 className="text-body font-semibold text-fg">{v.groups[g]}</h3>
-              <ul className="mt-2 grid gap-3 lg:grid-cols-2">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-y border-line py-2.5">
+          <p className="font-mono text-caption text-fg-subtle tabular-nums">{v.records(MANIFEST.items.length, runs)}</p>
+          <button
+            type="button"
+            onClick={toggleAll}
+            aria-expanded={all}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-line px-3 text-caption font-semibold text-fg transition-colors hover:bg-hover"
+          >
+            <Ic icon={all ? ChevronsDownUp : ChevronsUpDown} size={14} />
+            {all ? v.collapseAll : v.expandAll}
+          </button>
+        </div>
+        <div ref={reg} className="mt-5 space-y-7" data-testid="evidence-register">
+          {GROUPS.slice(0, shown).map((g, gi) => (
+            <div key={g} data-group={g} className="jg-ev-group">
+              <div className="flex items-baseline gap-3">
+                <span className="font-mono text-caption text-primary-text tabular-nums" aria-hidden="true">
+                  0{gi + 1}
+                </span>
+                <h3 className="font-display text-h3 text-fg">{v.groups[g]}</h3>
+              </div>
+              <ul className="mt-3 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
                 {itemsOf(g).map((item) => (
-                  <ItemCard key={item.id} item={item} />
+                  <ItemRow key={item.id} item={item} />
                 ))}
               </ul>
             </div>
@@ -403,7 +469,7 @@ function Comparison() {
     </td>
   );
   return (
-    <section id="comparison" aria-labelledby="jg-cmp-h">
+    <section id="comparison" aria-labelledby="jg-cmp-h" className="jg-deferred jg-deferred-cmp">
       <Card
         title={<span id="jg-cmp-h">{c.title}</span>}
         right={
@@ -524,8 +590,12 @@ function TamperDemo() {
   const [kind, setKind] = useState<Tamper | null>(null);
   const [result, setResult] = useState<Verdict | null>(null);
   const [busy, setBusy] = useState(false);
+  // The bundle is verified after the page is built and the transition has ended: the verifier's hashing and signature
+  // recovery never land in the task that builds the page or under the scan.
+  const booted = useAfterBuild();
 
   useEffect(() => {
+    if (!booted) return;
     let live = true;
     fetch(BUNDLE)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -539,7 +609,7 @@ function TamperDemo() {
     return () => {
       live = false;
     };
-  }, []);
+  }, [booted]);
 
   useEffect(() => {
     if (!original || !kind) {
@@ -682,6 +752,18 @@ function Levels() {
 /** The mainnet payment run (E09) the opening illustration and its facts are drawn from. */
 const E09 = entryByKey("e09-mainnet-run");
 const CLEARANCE = E09?.transactions.find((t) => t.kind === "clearance") ?? null;
+/** The other HSK mainnet records of that day (countersigned settlement, S2 refusal), named only when the manifest holds them. */
+const MAINNET_ALSO =
+  Boolean(E09?.transactions.some((t) => t.kind === "countersigned-settlement")) &&
+  entryByKey("e04-mainnet-s2-refusal")?.status === "verified";
+/** Distinct HSK mainnet (chain 177) transactions recorded in the manifest's mainnet entries: counted, never typed in. */
+const MAINNET_RECORDS = new Set(
+  mainnetEntries()
+    .filter((x) => x.status !== "pending")
+    .flatMap((x) => x.transactions)
+    .filter((t) => t.chainId === 177)
+    .map((t) => t.hash),
+).size;
 const HERO_FACTS: HeroFacts = {
   // The payee of the recorded mainnet payment (Kowloon's registered address); the anchor is its HSK clearance.
   pairs: [["pay_to", "0x0653…BEC7"]],
@@ -696,12 +778,12 @@ function Hero() {
   return (
     <section
       aria-labelledby="jg-title"
-      className="grid items-center gap-8 pt-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:pt-8"
+      className="jg-hero grid items-center gap-8 pt-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:pt-10"
     >
       <div className="min-w-0 space-y-4">
         <p className="tp-eyebrow">{c.eyebrow}</p>
         {/* masked reveal: each word rises out of its own line mask as the paper opens (instant without motion) */}
-        <h1 id="jg-title" className="font-display text-h1 text-fg">
+        <h1 id="jg-title" className="jg-display font-display text-fg">
           {c.title.split(" ").map((w, i, all) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: a title's words are fixed and may repeat; position is identity
             <span key={`${w}-${i}`}>
@@ -741,13 +823,31 @@ function Hero() {
           ))}
         </ol>
         <div className="tp-rise flex flex-wrap gap-3 pt-1" style={{ "--i": 5 } as CSSProperties}>
-          <LinkButton variant="primary" href={href("/app#console")} icon={ArrowRight}>
-            {h.tryIt}
+          <LinkButton variant="primary" href={href("/app#console")} icon={ArrowRight} className="jg-press">
+            <Roll>{h.tryIt}</Roll>
           </LinkButton>
-          <LinkButton variant="outline" href="#/judge#live">
-            {h.seeProof}
+          <LinkButton variant="outline" href="#/judge#mainnet" className="jg-press">
+            <Roll>{h.seeProof}</Roll>
           </LinkButton>
         </div>
+        {E09?.proof ? (
+          <dl className="jg-stats tp-rise" style={{ "--i": 5.5 } as CSSProperties} data-testid="hero-stats">
+            {[
+              [`${E09.proof.checksPassed}/${E09.proof.checksTotal}`, h.stats.checks],
+              [String(MAINNET_RECORDS), h.stats.mainnet],
+              ["2/2", h.stats.approvals],
+              [String(MANIFEST.items.length), h.stats.claims],
+            ].map(([n, label]) => (
+              <div key={label}>
+                <dt className="sr-only">{label}</dt>
+                <dd>
+                  <span className="jg-stat-n">{n}</span>
+                  <span className="jg-stat-l">{label}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
       </div>
       <figure className="min-w-0 space-y-3">
         <TearHero facts={HERO_FACTS} />
@@ -769,6 +869,12 @@ function Hero() {
                   <dd className="min-w-0">
                     <Hash value={CLEARANCE.hash} url={txUrl(CLEARANCE.chainId, CLEARANCE.hash)} n={10} />
                   </dd>
+                </>
+              ) : null}
+              {MAINNET_ALSO ? (
+                <>
+                  <dt className="text-fg-muted">{h.facts.ledger}</dt>
+                  <dd className="text-fg">{h.facts.ledgerValue}</dd>
                 </>
               ) : null}
               {E09.proof ? (
@@ -820,11 +926,86 @@ function useSectionReveal() {
   return root;
 }
 
+/**
+ * The header's hover language carried into the page: the label slides up out of its own mask and an identical copy
+ * rises in its place. The copy is CSS generated content with empty alternative text, so names and tests read one label.
+ */
+function Roll({ children }: { children: string }) {
+  return (
+    <span className="jg-roll" data-label={children}>
+      <span>{children}</span>
+    </span>
+  );
+}
+
+/** The section a reader is in, for the sticky step bar: one IntersectionObserver over the five sections. */
+/** One pointer handler for every .jg-glow surface: writes the pointer position into the surface it is over (rAF-coalesced). */
+function useGlow(root: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let raf = 0;
+    let target: HTMLElement | null = null;
+    let x = 0;
+    let y = 0;
+    const move = (e: PointerEvent) => {
+      const t = (e.target as Element | null)?.closest?.(".jg-glow") as HTMLElement | null;
+      if (!t) return;
+      const r = t.getBoundingClientRect();
+      target = t;
+      x = e.clientX - r.left;
+      y = e.clientY - r.top;
+      if (!raf)
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          target?.style.setProperty("--gx", `${Math.round(x)}px`);
+          target?.style.setProperty("--gy", `${Math.round(y)}px`);
+        });
+    };
+    const out = (e: PointerEvent) => {
+      const t = (e.target as Element | null)?.closest?.(".jg-glow") as HTMLElement | null;
+      if (t && !t.contains(e.relatedTarget as Node | null)) {
+        t.style.removeProperty("--gx");
+        t.style.removeProperty("--gy");
+      }
+    };
+    el.addEventListener("pointermove", move, { passive: true });
+    el.addEventListener("pointerout", out, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerout", out);
+    };
+  }, [root]);
+}
+
+function useCurrentSection(ids: string[]): string | null {
+  const [cur, setCur] = useState<string | null>(null);
+  const key = ids.join(",");
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      (es) => {
+        for (const e of es) if (e.isIntersecting) setCur(e.target.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    for (const id of key.split(",")) {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    }
+    return () => io.disconnect();
+  }, [key]);
+  return cur;
+}
+
 export default function JudgePage() {
   const { lang } = useI18n();
   const c = JG[lang];
-  const ids = ["live", "evidence", "comparison", "tamper"];
+  const ids = ["decisions", "live", "evidence", "comparison", "tamper"];
   const root = useSectionReveal();
+  const current = useCurrentSection(ids);
+  useGlow(root);
   return (
     <div ref={root} className="space-y-10">
       <Hero />
@@ -839,19 +1020,21 @@ export default function JudgePage() {
           ) : (
             <Badge tone="pending">{c.labels.mainnet}</Badge>
           )}
+          <Badge tone="simulated">{c.labels.local}</Badge>
         </div>
-        <nav aria-label={c.eyebrow} className="flex flex-wrap gap-2">
-          {c.steps.map((s, k) => (
-            <a
-              key={s}
-              href={`#/judge#${ids[k]}`}
-              className="inline-flex min-h-11 items-center gap-1 rounded-md border border-line px-3 text-body-sm text-fg hover:bg-hover"
-            >
-              {k + 1}. {s}
-            </a>
-          ))}
-        </nav>
       </div>
+      <nav aria-label={c.eyebrow} className="jg-steps">
+        {c.steps.map((s, k) => (
+          <a
+            key={s}
+            href={`#/judge#${ids[k]}`}
+            aria-current={current === ids[k] ? "location" : undefined}
+            className="jg-step"
+          >
+            <Roll>{`${k + 1}. ${s}`}</Roll>
+          </a>
+        ))}
+      </nav>
       <FeatureTabs />
       <LiveEvidence />
       <EvidenceRegister />

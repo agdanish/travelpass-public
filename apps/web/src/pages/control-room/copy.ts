@@ -2,7 +2,7 @@
 const en = {
   sceneLabel: "Control Room introduction",
   h1: ["Compliance Built into", "Every Agent Payment"],
-  sub: ["Both institutions screen. A human approves twice.", "Every decision is anchored on HSK Chain."],
+  sub: ["Both institutions screen. A human approves twice.", "Live runs record every decision on HSK Chain."],
   run: "Run the Sandbox Trip",
   runLive: "Run the HSP QA Trip",
   running: "Starting...",
@@ -24,7 +24,7 @@ const en = {
   staticEyebrow: "Static Site",
   staticCounters: "Counters in the Recording",
   staticLead:
-    "This is the static site, so the live console is not running here and nothing can be run. The numbers below are the run recorded earlier in proof.json; the badge beside them says whether that run used the sandbox rail or live HSP QA. Start the node service (pnpm demo) to run the scenarios yourself.",
+    "This is the static site, so the console is not running here and nothing can be run. The numbers below are the run recorded earlier in proof.json; the badge beside them says whether that run used the sandbox rail or live HSP QA. Start the node service (pnpm demo) to run the scenarios yourself.",
   staticPayments: "Payments in the recording",
   staticNone: "No payments were recorded.",
   staticMissing: "No recorded snapshot is published with this site yet.",
@@ -34,7 +34,7 @@ const en = {
 const ko: typeof en = {
   sceneLabel: "컨트롤 룸 소개",
   h1: ["모든 에이전트 결제에", "컴플라이언스를 내장"],
-  sub: ["두 기관이 심사하고, 사람이 두 번 승인합니다.", "모든 결정은 HSK 체인에 기록됩니다."],
+  sub: ["두 기관이 심사하고, 사람이 두 번 승인합니다.", "실제 실행에서는 모든 결정이 HSK 체인에 기록됩니다."],
   run: "샌드박스 여정 실행",
   runLive: "HSP QA 여정 실행",
   running: "시작하는 중...",
@@ -56,7 +56,7 @@ const ko: typeof en = {
   staticEyebrow: "정적 사이트",
   staticCounters: "기록된 집계",
   staticLead:
-    "정적 사이트라서 실시간 콘솔은 여기서 실행되지 않으며 아무것도 실행할 수 없습니다. 아래 수치는 이전에 proof.json에 기록한 실행 결과이며, 옆의 표시가 그 실행이 샌드박스 결제망인지 라이브 HSP QA인지 알려 줍니다. 시나리오를 직접 실행하려면 노드 서비스(pnpm demo)를 시작하세요.",
+    "정적 사이트라서 콘솔이 여기서 실행되지 않으며 아무것도 실행할 수 없습니다. 아래 수치는 이전에 proof.json에 기록한 실행 결과이며, 옆의 표시가 그 실행이 샌드박스 결제망인지 라이브 HSP QA인지 알려 줍니다. 시나리오를 직접 실행하려면 노드 서비스(pnpm demo)를 시작하세요.",
   staticPayments: "기록에 포함된 결제",
   staticNone: "기록된 결제가 없습니다.",
   staticMissing: "이 사이트에는 아직 기록된 스냅샷이 게시되지 않았습니다.",

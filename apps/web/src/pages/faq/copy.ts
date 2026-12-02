@@ -17,7 +17,7 @@ const en = {
   basics: [
     {
       q: "What is TravelPass?",
-      a: "TravelPass is a Know-Your-Agent Travel Rule for agent payments. When an AI agent acting for a client of one licensed institution pays an agent acting for a client of another, TravelPass carries the principal's signed mandate together with the Travel Rule data between the two institutions, screens both sides, asks a human to approve, pays through HashKey HSP and anchors every decision on HSK Chain. HSP moves the money; TravelPass records delegated authority and institutional consent.",
+      a: "TravelPass is a Know-Your-Agent Travel Rule for agent payments. When an AI agent acting for a client of one licensed institution pays an agent acting for a client of another, TravelPass carries the principal's signed mandate together with the Travel Rule data between the two institutions, screens both sides, asks a human to approve twice, pays through HashKey HSP (test USDC on Ethereum Sepolia) and anchors every decision on HSK Chain. HSP moves the money; TravelPass records delegated authority and institutional consent.",
     },
     {
       q: "Is TravelPass an official HashKey product?",
@@ -25,12 +25,12 @@ const en = {
     },
     {
       q: "What is real and what is simulated?",
-      a: 'The protocol pieces are real code: the A2A messages, the encryption, the signatures and EIP-712 attestations, the contracts and the HSP client. The institutions, companies, people, KYC records and watch-lists are fictional. In the sandbox a guide-faithful mock of HSP settles on a local chain, and every screen says "Sandbox - simulated payment rail". Proof shows which live evidence exists; anything missing is shown as "unavailable", never invented.',
+      a: 'The protocol pieces are real code: the A2A messages, the encryption, the signatures and EIP-712 attestations, the contracts and the HSP client. The institutions, companies, people, KYC records and watch-lists are fictional, and one prototype operator runs both institutions. In the sandbox a guide-faithful mock of HSP settles on a local chain, and every screen says "Sandbox - simulated payment rail". The public demo site replays recorded responses of the sandbox engine in your browser, with no wallet, chain, HSP call or model. The live evidence is the recorded runs: HSP settled test USDC on Ethereum Sepolia, and HSK Chain mainnet and testnet recorded the clearances, settlements and refusals. Proof shows the recorded HSK testnet snapshot of 25 Nov 2026 and the Reviewer Path the 2 Dec 2026 mainnet runs; anything missing is shown as "unavailable", never invented.',
       link: { label: "Open Proof", path: "/proof" },
     },
     {
       q: "How can I try it?",
-      a: "Clone the repository and run `pnpm demo` (it needs Node, pnpm and Foundry). It starts a local chain, deploys and seeds the contracts and serves the app at localhost:4000 with a simulated payment rail. In the Control Room, run S1 and approve twice; the other scenarios show a refusal, a payee swap, a step-up and structuring, and Compliance has the freeze and the regulator view.",
+      a: "On the public demo site, open the Control Room: the scenarios replay in your browser. To run the sandbox yourself, clone the repository and run `pnpm demo` (it needs Node, pnpm and Foundry). It starts a local chain, deploys and seeds the contracts and serves the app at localhost:4000 with a simulated payment rail. In the Control Room, run S1 and approve twice; the other scenarios show a refusal, a payee swap, a step-up and structuring, and Compliance has the freeze and the regulator view.",
       link: { label: "Open the Control Room", path: "/app" },
     },
   ] as QA[],
@@ -51,7 +51,7 @@ const en = {
       items: [
         {
           q: "What is the Know-Your-Agent Travel Rule?",
-          a: "The Travel Rule makes institutions exchange originator and beneficiary data with a transfer. TravelPass adds the agent's authority to it: a mandate signed by the principal (purposes, limits, assets, jurisdictions, expiry) travels inside the Travel Rule envelope, and both institutions verify it before anything is signed.",
+          a: "The Travel Rule makes institutions exchange originator and beneficiary data with a transfer. TravelPass adds the agent's authority to it: a mandate signed by the principal (purposes, limits, assets, jurisdictions, expiry) travels inside the Travel Rule envelope, and both institutions verify it before the payer signs.",
         },
         {
           q: "Why does this matter for agent payments in Korea?",
@@ -59,7 +59,7 @@ const en = {
         },
         {
           q: "Who can read the Travel Rule data?",
-          a: "It is encrypted (X25519 with XChaCha20-Poly1305) for the counterparty institution, the regulator and the sender only. A regulator decrypts one record at a time after the app checks it against HSK Chain, and every access is logged.",
+          a: "It is encrypted (X25519 with XChaCha20-Poly1305) for the counterparty institution, the regulator and the sender only. The regulator view opens one record at a time after the app checks it against HSK Chain, and every access is logged. The regulator key is shared in this prototype, so whoever holds it can decrypt every envelope addressed to the regulator.",
           link: { label: "Open Compliance", path: "/compliance" },
         },
       ],
@@ -76,7 +76,7 @@ const en = {
         },
         {
           q: "Can the AI approve or sign a payment?",
-          a: "No. The AI proposes: it plans, ranks offers and explains. Deterministic code decides, and a human approves twice, before signing and before submitting. The AI can never approve, sign, submit, freeze or change a verdict.",
+          a: "No. The AI proposes: a model turns an objective into bounded request fields and can word explanations. Deterministic code ranks the offers and decides, and a human approves twice, before signing and before submitting. The AI can never approve, sign, submit, freeze or change a verdict.",
           link: { label: "Trust and Limits", path: "/trust" },
         },
         {
@@ -93,12 +93,12 @@ const en = {
       items: [
         {
           q: "What does TravelPass record on HSK Chain?",
-          a: "A registry of institutions and agents, and a ledger where every clearance, settlement, refusal and freeze is a transaction. Only hashes are stored, never personal data. Proof lists the contract addresses and transaction links that exist.",
+          a: "A registry of institutions and agents, and a ledger where every clearance, settlement, refusal and freeze is a transaction. Only hashes are stored, never personal data. The contracts run on HSK Chain mainnet (chain 177) and testnet (chain 133). Proof lists the testnet addresses and transaction links; the recorded mainnet runs are on the Reviewer Path.",
           link: { label: "Open Proof", path: "/proof" },
         },
         {
           q: "How do you take an agent's authority back?",
-          a: "Participating controlled signers recheck registry freezes before signing and submission, and the time from the freeze to the stopped payment is measured (scenario S4).",
+          a: "Participating controlled signers recheck registry freezes before signing and submission, and the time from the freeze to the stopped payment is measured (scenario S4). A signature already issued cannot be recalled by this layer.",
         },
         {
           q: "What does STRUCTURING mean?",
@@ -122,20 +122,20 @@ const ko: typeof en = {
   basics: [
     {
       q: "TravelPass란 무엇인가요?",
-      a: "TravelPass는 에이전트 결제를 위한 에이전트 신원 확인(Know-Your-Agent) 트래블룰입니다. 한 인가 기관 고객을 대신하는 AI 에이전트가 다른 기관 고객을 대신하는 에이전트에게 결제할 때, TravelPass는 위임인이 서명한 위임장을 트래블룰 데이터와 함께 두 기관 사이에 전달하고, 양쪽을 심사하며, 사람의 승인을 받고, HashKey HSP로 결제한 뒤 모든 결정을 HSK 체인에 기록합니다. HSP는 돈을 옮기고, TravelPass는 그 결제가 인정받을 수 있게 합니다.",
+      a: "TravelPass는 에이전트 결제를 위한 에이전트 신원 확인(Know-Your-Agent) 트래블룰입니다. 한 인가 기관 고객을 대신하는 AI 에이전트가 다른 기관 고객을 대신하는 에이전트에게 결제할 때, TravelPass는 위임인이 서명한 위임장을 트래블룰 데이터와 함께 두 기관 사이에 전달하고, 양쪽을 심사하며, 사람의 승인을 두 번 받고, HashKey HSP로 결제(Ethereum Sepolia의 테스트 USDC)한 뒤 모든 결정을 HSK 체인에 기록합니다. HSP는 돈을 옮기고, TravelPass는 위임된 권한과 기관의 동의를 기록합니다.",
     },
     {
       q: "TravelPass는 HashKey의 공식 제품인가요?",
-      a: "아닙니다. 서울에서 열린 HSK Chain Horizon 해커톤(트랙 2, 에이전트 결제 및 A2A 정산)을 위해 만든 독립 프로젝트입니다. HashKey, HSP, HSK 체인은 글자로만 표기하며 HashKey 로고나 자산은 쓰지 않습니다.",
+      a: "아닙니다. 서울에서 열린 HSK Chain Horizon 해커톤(트랙 2, 에이전트 결제 및 A2A 정산)을 위해 만든 독립 프로젝트입니다. HashKey, HSP, HSK 체인은 글자로만 표기하며 HashKey 로고나 브랜드 자산은 쓰지 않습니다.",
     },
     {
       q: "무엇이 실제이고 무엇이 모의인가요?",
-      a: '프로토콜 부분은 실제 코드입니다. A2A 메시지, 암호화, 서명과 EIP-712 승인서, 컨트랙트, HSP 클라이언트가 그렇습니다. 기관, 회사, 인물, KYC 기록, 감시 목록은 가상입니다. 샌드박스에서는 가이드를 충실히 따른 HSP 모의 환경이 로컬 체인에서 정산하며, 모든 화면에 "샌드박스 - 모의 결제망"이라고 표시합니다. 어떤 실제 증빙이 있는지는 증빙 페이지에서 확인할 수 있고, 없는 것은 지어내지 않고 "확인 불가"로 표시합니다.',
+      a: '프로토콜 부분은 실제 코드입니다. A2A 메시지, 암호화, 서명과 EIP-712 사전 승인, 컨트랙트, HSP 클라이언트가 그렇습니다. 기관, 회사, 인물, KYC 기록, 감시 목록은 가상이며, 한 프로토타입 운영자가 두 기관을 모두 운영합니다. 샌드박스에서는 가이드를 충실히 따른 HSP 모의 환경이 로컬 체인에서 정산하며, 모든 화면에 "샌드박스 - 모의 결제망"이라고 표시합니다. 공개 데모 사이트는 샌드박스 엔진의 기록된 응답을 브라우저에서 재생하며, 지갑, 체인, HSP 호출, 모델을 쓰지 않습니다. 실제 증빙은 기록된 실행입니다. HSP가 Ethereum Sepolia에서 테스트 USDC를 정산했고, HSK 체인 메인넷과 테스트넷이 사전 승인, 정산, 거절을 기록했습니다. 증빙 페이지는 2026년 11월 25일의 HSK 테스트넷 기록 스냅샷을, 심사자 경로는 2026년 12월 2일의 메인넷 실행을 보여 주며, 없는 것은 지어내지 않고 "확인 불가"로 표시합니다.',
       link: { label: "증빙 보기", path: "/proof" },
     },
     {
       q: "어떻게 써 볼 수 있나요?",
-      a: "저장소를 받아 `pnpm demo`를 실행하세요(Node, pnpm, Foundry 필요). 로컬 체인을 띄우고 컨트랙트를 배포·초기화한 뒤, 모의 결제망이 있는 앱을 localhost:4000에서 제공합니다. 컨트롤 룸에서 S1을 실행하고 두 번 승인해 보세요. 나머지 시나리오는 거절, 수취인 변경, 추가 승인, 분할 결제를 보여 주며, 컴플라이언스에서 동결과 감독기관 열람을 볼 수 있습니다.",
+      a: "공개 데모 사이트에서는 컨트롤 룸을 열면 시나리오가 브라우저에서 재생됩니다. 샌드박스를 직접 실행하려면 저장소를 받아 `pnpm demo`를 실행하세요(Node, pnpm, Foundry 필요). 로컬 체인을 띄우고 컨트랙트를 배포·초기화한 뒤, 모의 결제망이 있는 앱을 localhost:4000에서 제공합니다. 컨트롤 룸에서 S1을 실행하고 두 번 승인해 보세요. 나머지 시나리오는 거절, 수취인 변경, 추가 승인, 분할 결제를 보여 주며, 컴플라이언스에서 동결과 감독기관 열람을 볼 수 있습니다.",
       link: { label: "컨트롤 룸 열기", path: "/app" },
     },
   ],
@@ -156,15 +156,15 @@ const ko: typeof en = {
       items: [
         {
           q: "에이전트 신원 확인 트래블룰이란 무엇인가요?",
-          a: "트래블룰은 금융기관이 이체와 함께 송금인과 수취인 정보를 주고받게 하는 규칙입니다. TravelPass는 여기에 에이전트의 권한을 더합니다. 위임인이 서명한 위임장(목적, 한도, 자산, 관할, 만료)이 트래블룰 봉투 안에 담겨 전달되고, 두 기관은 서명하기 전에 이를 검증합니다.",
+          a: "트래블룰은 금융기관이 이체와 함께 송신인과 수취인 정보를 주고받게 하는 규칙입니다. TravelPass는 여기에 에이전트의 권한을 더합니다. 위임인이 서명한 위임장(목적, 한도, 자산, 관할, 만료)이 트래블룰 봉투 안에 담겨 전달되고, 두 기관은 서명하기 전에 이를 검증합니다.",
         },
         {
           q: "한국의 에이전트 결제에 왜 중요한가요?",
-          a: "한국은 2027년 2월부터 등록된 거래소 간의 모든 이체에 최소 금액 없이 트래블룰을 적용할 예정입니다(승인됨, 시행 대기). 그러면 에이전트의 소액 결제도 모두 송금인과 수취인 정보가 필요해집니다. 트래블룰 메시지 형식(IVMS101)에는 누군가를 대신해 움직이는 소프트웨어를 나타내는 항목이 없는데, TravelPass가 그것도 함께 전달합니다.",
+          a: "한국은 2027년 2월부터 등록된 거래소 간의 모든 이체에 최소 금액 없이 트래블룰을 적용할 예정입니다(승인됨, 시행 대기). 그러면 에이전트의 소액 결제도 모두 송신인과 수취인 정보가 필요해집니다. 트래블룰 메시지 형식(IVMS101)에는 누군가를 대신해 움직이는 소프트웨어를 나타내는 항목이 없는데, TravelPass가 그것도 함께 전달합니다.",
         },
         {
           q: "트래블룰 데이터는 누가 읽을 수 있나요?",
-          a: "상대 기관, 감독기관, 보내는 쪽만 읽을 수 있도록 암호화됩니다(X25519, XChaCha20-Poly1305). 감독기관은 앱이 HSK 체인과 대조해 확인한 뒤에 기록을 한 번에 하나씩 복호화하며, 모든 열람은 기록됩니다.",
+          a: "상대 기관, 감독기관, 보내는 쪽만 읽을 수 있도록 암호화됩니다(X25519, XChaCha20-Poly1305). 감독기관 화면은 앱이 HSK 체인과 대조해 확인한 뒤에 기록을 한 번에 하나씩 열며, 모든 열람은 기록됩니다. 이 프로토타입에서는 감독기관 키가 공유되므로, 키를 가진 쪽은 감독기관 앞으로 암호화된 모든 봉투를 복호화할 수 있습니다.",
           link: { label: "컴플라이언스 열기", path: "/compliance" },
         },
       ],
@@ -181,7 +181,7 @@ const ko: typeof en = {
         },
         {
           q: "AI가 결제를 승인하거나 서명할 수 있나요?",
-          a: "아니요. AI는 계획하고, 제안을 순위 매기고, 설명할 뿐입니다. 판정은 결정적 코드가 하고, 사람이 서명 전과 제출 전, 두 번 승인합니다. AI는 승인, 서명, 제출, 동결을 하거나 판정을 바꿀 수 없습니다.",
+          a: "아니요. AI는 제안할 뿐입니다. 모델은 목표를 제한된 요청 필드로 바꾸고 설명 문구를 다듬을 수 있습니다. 제안의 순위와 판정은 결정론적 코드가 정하고, 사람이 서명 전과 제출 전, 두 번 승인합니다. AI는 승인, 서명, 제출, 동결을 하거나 판정을 바꿀 수 없습니다.",
           link: { label: "신뢰와 한계", path: "/trust" },
         },
         {
@@ -198,12 +198,12 @@ const ko: typeof en = {
       items: [
         {
           q: "TravelPass는 HSK 체인에 무엇을 기록하나요?",
-          a: "기관과 에이전트의 레지스트리, 그리고 승인·정산·거절·동결이 모두 트랜잭션으로 남는 원장입니다. 저장되는 것은 해시뿐이며 개인정보는 저장하지 않습니다. 증빙 페이지에 존재하는 컨트랙트 주소와 트랜잭션 링크가 나열되어 있습니다.",
+          a: "기관과 에이전트의 레지스트리, 그리고 승인·정산·거절·동결이 모두 트랜잭션으로 남는 원장입니다. 저장되는 것은 해시뿐이며 개인정보는 저장하지 않습니다. 컨트랙트는 HSK 체인 메인넷(체인 177)과 테스트넷(체인 133)에서 운영됩니다. 증빙 페이지에는 테스트넷 주소와 트랜잭션 링크가, 심사자 경로에는 기록된 메인넷 실행이 있습니다.",
           link: { label: "증빙 보기", path: "/proof" },
         },
         {
           q: "에이전트의 권한은 어떻게 거두나요?",
-          a: "참여 서명 서비스가 서명·제출 전에 레지스트리 동결 상태를 확인합니다(시나리오 S4). 이미 발급한 토큰 서명은 이 계층에서 회수할 수 없습니다.",
+          a: "참여 서명 서비스가 서명·제출 전에 레지스트리 동결 상태를 확인하고, 동결부터 결제 중단까지의 시간을 측정합니다(시나리오 S4). 이미 발급한 토큰 서명은 이 계층에서 회수할 수 없습니다.",
         },
         {
           q: "STRUCTURING은 무슨 뜻인가요?",

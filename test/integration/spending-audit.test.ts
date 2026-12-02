@@ -69,7 +69,14 @@ describe("independent cumulative spending audit from the settlement chain", () =
     sb = await startIsolatedSandbox({}, { dailyBudgetRaw: 1_000_000n });
     vi.spyOn(sb.rt.hsp, "finalizePayment").mockRejectedValueOnce(new HspError("30043", "quote expired"));
     const first = await run();
-    expect(first.state).toBe("VOIDED");
+    // F2: the signed authorization can still execute until validBefore, so the record is NOT voided yet: it stays open,
+    // marked interrupted, with the intended void kept for the recovery sweep.
+    expect(first.state).not.toBe("VOIDED");
+    expect(["DONE", "FAILED", "REFUSED"]).not.toContain(first.state);
+    const held = first.data as { interrupted?: unknown; pendingVoid?: { code: string; detail: string } };
+    expect(held.interrupted).toBeDefined();
+    expect(held.pendingVoid?.code).toBe("EXPIRED");
+    expect(held.pendingVoid?.detail).toContain("quote expired after signing");
     expect(sb.rt.store.events(first.id).some((e) => e.state === "SIGNED")).toBe(true);
     const raw = first.data.prepared?.tokenTotalRaw as string;
     let h = await get<{ spentTodayRaw: string }>("/health");
@@ -81,6 +88,10 @@ describe("independent cumulative spending audit from the settlement chain", () =
     let audit = await get<SpendingAudit>("/audit");
     expect(audit.outstanding).toHaveLength(1);
     expect(audit.outstanding[0].releasable).toBe(false);
+    // While the authorization is live, the sweep must leave the held record untouched.
+    const early = await sb.services.runner.recoverInterrupted();
+    expect(early.find((r) => r.id === first.id)?.action).toBe("waiting-authorization-still-usable");
+    expect(sb.rt.store.getFlow(first.id)?.state).toBe(first.state);
     // Advance the settlement chain's clock past validBefore; the authorization can now never execute.
     const test = createTestClient({ mode: "anvil", chain: foundry, transport: http(rpc()) });
     await test.increaseTime({ seconds: 4_000 });
@@ -90,6 +101,14 @@ describe("independent cumulative spending audit from the settlement chain", () =
     expect(audit.outstanding[0].usedOnChain).toBe(false);
     h = await get<{ spentTodayRaw: string }>("/health");
     expect(h.spentTodayRaw).toBe("0");
+    // Now the chain proves it dead: the sweep applies the kept void with its original reason.
+    const late = await sb.services.runner.recoverInterrupted();
+    expect(late.find((r) => r.id === first.id)?.action).toBe("voided-authorization-expired-unused");
+    const voided = sb.rt.store.getFlow(first.id);
+    expect(voided?.state).toBe("VOIDED");
+    expect(sb.rt.store.events(first.id).some((e) => (e.detail ?? "").includes("quote expired after signing"))).toBe(
+      true,
+    );
   }, 180_000);
 
   it("keeps issued history, budget and audit window across a signer process restart", async () => {

@@ -29,6 +29,7 @@ import {
   stateTone,
   TONE_DOT,
 } from "../../ui";
+import { AP } from "../approvals/copy";
 import { ApprovalChecks, ApprovalFacts, Countdown, decideApproval } from "../approvals/parts";
 import { RC } from "../receipt/copy";
 import { CR } from "./copy";
@@ -41,8 +42,8 @@ export const SCENARIOS = [
   },
   {
     id: "S2",
-    en: "Cheapest vendor is deny-listed - refused before anything is signed",
-    ko: "최저가 판매자가 거래금지 - 서명 전에 거절",
+    en: "Cheapest vendor is deny-listed - refused before the payer signs",
+    ko: "최저가 판매자가 거래금지 - 지급인 서명 전에 거절",
   },
   {
     id: "S3",
@@ -78,7 +79,7 @@ const RUNNABLE = SCENARIOS.filter((s) =>
 
 /** The human gate: a non-modal sheet with exactly what will be signed or submitted. Its body is shared with /approvals. */
 function ApprovalDrawer({ approval, onDone }: { approval: Approval; onDone: () => void }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [token, setToken] = useState(tokens.get("approver"));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -134,14 +135,14 @@ function ApprovalDrawer({ approval, onDone }: { approval: Approval; onDone: () =
             className={`mt-1 ${inputClass}`}
             type="password"
             value={token}
-            placeholder="not needed in the sandbox"
+            placeholder={AP[lang].tokenPlaceholder}
             onChange={(e) => setToken(e.target.value)}
           />
         </label>
         {error && <Inline tone="refused">{error}</Inline>}
         {/* The decision stays in view on a small screen: the sheet scrolls, this bar does not. */}
         <div className="sticky bottom-0 -mx-5 -mb-5 space-y-2 border-t border-line bg-overlay px-5 py-4">
-          {!allOk && <p className="text-caption text-danger">Approve stays disabled while any check is red.</p>}
+          {!allOk && <p className="text-caption text-danger">{AP[lang].redNote}</p>}
           <div className="flex gap-2">
             <Button
               variant="primary"
@@ -327,7 +328,9 @@ export function ConsoleView({ c }: { c: ConsoleState }) {
   if (world.error)
     return (
       <Card title="API">
-        The node service is not reachable ({world.error}). Start it with <code>pnpm demo</code>.
+        {lang === "ko" ? "노드 서비스에 연결할 수 없습니다" : "The node service is not reachable"} ({world.error}).{" "}
+        {lang === "ko" ? "다음 명령으로 시작하세요:" : "Start it with"} <code>pnpm demo</code>
+        {lang === "ko" ? "" : "."}
       </Card>
     );
   if (!world.data) return <Loading rows={4} />;
@@ -352,11 +355,13 @@ export function ConsoleView({ c }: { c: ConsoleState }) {
                 </li>
               ))}
               <li className="text-caption text-fg-muted">
-                S4 - freeze the Kowloon agent in{" "}
+                {lang === "ko" ? "S4: " : "S4: freeze the Kowloon agent in "}
                 <a className="text-link underline underline-offset-2 hover:text-link-hover" href="#/compliance">
-                  Compliance
+                  {lang === "ko" ? "컴플라이언스" : "Compliance"}
                 </a>
-                , then run S1 (time-to-stop). S6 - open a record as the Regulator.
+                {lang === "ko"
+                  ? "에서 카오룽 에이전트를 동결한 뒤 S1을 실행합니다(차단까지 걸린 시간). S6: 감독기관으로 기록 하나를 엽니다."
+                  : ", then run S1 (time-to-stop). S6: open a record as the Regulator."}
               </li>
             </ul>
           </Card>

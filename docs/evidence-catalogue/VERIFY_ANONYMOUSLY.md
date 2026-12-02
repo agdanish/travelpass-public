@@ -126,4 +126,3 @@ pnpm install --frozen-lockfile
 | 30/30 v4 proof (28 Nov) and 21/21 v2 proof (26 Nov) | the bundles are owner-held (the 2 Dec bundles are published; step 10) | owner review, then publication; then `pnpm proof:verify --file <bundle> --network hsk-testnet --principal-signer <address> --owner-approver <address>` |
 | HSP `payment-safe` status | reported by the HSP QA gateway, not on chain | nothing on chain; the explorer shows the transfer, not the gateway status |
 | A live receiving-institution veto | not executed live; shown by tests only (live S2 is the paying side's deny-list refusal) | a live run of that scenario |
-| ComplianceLedger source on HSK mainnet | Blockscout returned HTTP 413 for the 191 KB upload | a successful source verification |

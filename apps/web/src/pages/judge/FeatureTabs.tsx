@@ -1,7 +1,8 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff } from "lucide-react";
 import {
   type CSSProperties,
   type KeyboardEvent,
+  type ReactNode,
   type RefObject,
   useEffect,
   useId,
@@ -39,11 +40,11 @@ const KO_LABEL: Record<string, string> = {
   vendor: "카오룽 에이전트",
   signer: "지급 서명자",
   hsp: "HSP",
-  hsk: "HSK 체인",
+  hsk: "HSK Chain",
 };
 const KO_SUB: Record<string, string> = {
   agent: "한국 · 지급",
-  hangang: "지급 기관",
+  hangang: "송신 기관",
   harbour: "수취 기관",
   vendor: "홍콩 · 수취",
   signer: "독립 프로세스",
@@ -110,20 +111,30 @@ const EDGES: [string, string][] = [
   ["harbour", "hsk"],
 ];
 
-function Corridor({ tab, lang, narrow }: { tab: TabId; lang: "en" | "ko"; narrow: boolean }) {
+function Corridor({
+  tab,
+  lang,
+  narrow,
+  proof = false,
+}: {
+  tab: TabId;
+  lang: "en" | "ko";
+  narrow: boolean;
+  proof?: boolean;
+}) {
   const L = narrow ? NARROW : WIDE;
   const lit = LIT[tab];
   const pos = L.pos as unknown as Record<string, [number, number]>;
   const isLit = (a: string, b: string) => lit.edges.includes(`${a}-${b}`) || lit.edges.includes(`${b}-${a}`);
   return (
+    // biome-ignore lint/a11y/noSvgWithoutTitle: the proof layer is decorative (aria-hidden); the visible corridor has its title
     <svg
       viewBox={L.vb}
-      className="tp-corridor mx-auto h-auto w-full max-w-[720px]"
+      className={`tp-corridor mx-auto h-auto w-full max-w-[720px] ${proof ? "tp-corridor-proof" : ""}`}
       data-layout={narrow ? "narrow" : "wide"}
-      role="img"
-      aria-labelledby="jg-corridor-t"
+      {...(proof ? { "aria-hidden": true } : { role: "img", "aria-labelledby": "jg-corridor-t" })}
     >
-      <title id="jg-corridor-t">{ST[lang].story.tabs.find((t) => t.id === tab)?.heading}</title>
+      {proof ? null : <title id="jg-corridor-t">{ST[lang].story.tabs.find((t) => t.id === tab)?.heading}</title>}
       {EDGES.map(([a, b]) => {
         const [x1, y1] = pos[a] as [number, number];
         const [x2, y2] = pos[b] as [number, number];
@@ -159,7 +170,7 @@ function Corridor({ tab, lang, narrow }: { tab: TabId; lang: "en" | "ko"; narrow
               {lang === "ko" ? KO_LABEL[n.id] : n.label}
             </text>
             <text x={L.w / 2} y={37} textAnchor="middle" className="tp-node-sub">
-              {lang === "ko" ? KO_SUB[n.id] : n.sub}
+              {proof ? PROOF_SUB[lang][n.id] : lang === "ko" ? KO_SUB[n.id] : n.sub}
             </text>
           </g>
         );
@@ -186,6 +197,32 @@ const ACTION: Record<TabId, string> = {
   authorize: href("/app#console"),
   sign: href("/app#console"),
   prove: href("/judge#tamper"),
+};
+
+/**
+ * The proof layer under the Proof Lens: what each part signs or records, from the implementation (EIP-712 institution
+ * consents, the payer signer's EIP-3009 authorization, HSP's settlement transaction on Sepolia, the clearance records on
+ * HSK Chain). Illustrative labels only: the recorded transactions are the evidence list beside it.
+ */
+const PROOF_SUB: Record<"en" | "ko", Record<string, string>> = {
+  en: {
+    agent: "proposes only",
+    hangang: "EIP-712 consent",
+    harbour: "EIP-712 consent",
+    vendor: "signed order",
+    signer: "EIP-3009 sig",
+    hsp: "Sepolia tx",
+    hsk: "clearance record",
+  },
+  ko: {
+    agent: "제안만",
+    hangang: "EIP-712 동의",
+    harbour: "EIP-712 동의",
+    vendor: "서명된 주문",
+    signer: "EIP-3009 서명",
+    hsp: "Sepolia 거래",
+    hsk: "승인 기록",
+  },
 };
 
 function EvidenceList({ tab, c }: { tab: TabId; c: (typeof ST)["en"]["story"] }) {
@@ -219,6 +256,70 @@ function EvidenceList({ tab, c }: { tab: TabId; c: (typeof ST)["en"]["story"] })
           </li>
         ) : null}
       </ul>
+    </div>
+  );
+}
+
+/**
+ * Proof Lens: a soft spotlight that shows the proof layer of the corridor under the pointer. One rAF-coalesced pointer
+ * handler writes the spot as percentages (correct inside any scaled container); the radius is a registered custom
+ * property, so it eases in and out in CSS. The button pins the whole layer (keyboard and touch); nothing is hover-only.
+ */
+function ProofLens({ base, proof, c }: { base: ReactNode; proof: ReactNode; c: (typeof ST)["en"]["story"] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pinned, setPinned] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let raf = 0;
+    let x = 50;
+    let y = 50;
+    const move = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      x = ((e.clientX - r.left) / r.width) * 100;
+      y = ((e.clientY - r.top) / r.height) * 100;
+      el.dataset.lens = "on";
+      if (!raf)
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          el.style.setProperty("--lx", `${x.toFixed(2)}%`);
+          el.style.setProperty("--ly", `${y.toFixed(2)}%`);
+        });
+    };
+    const leave = () => {
+      delete el.dataset.lens;
+    };
+    el.addEventListener("pointermove", move, { passive: true });
+    el.addEventListener("pointerleave", leave, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+  return (
+    <div className="space-y-2">
+      <div ref={ref} className="jg-lens" data-pinned={pinned || undefined} data-testid="proof-lens">
+        {base}
+        <div className="jg-lens-layer" aria-hidden="true">
+          <span className="jg-lens-tag">{c.lensTag}</span>
+          {proof}
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <button
+          type="button"
+          aria-pressed={pinned}
+          onClick={() => setPinned((p) => !p)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-primary-line px-2.5 text-caption font-semibold text-primary-text transition-colors hover:bg-primary-subtle"
+        >
+          <Ic icon={pinned ? EyeOff : Eye} size={14} />
+          {pinned ? c.lensOff : c.lensOn}
+        </button>
+        <p className="min-w-0 flex-1 text-caption text-fg-subtle">{c.lensNote}</p>
+      </div>
     </div>
   );
 }
@@ -337,7 +438,11 @@ export function FeatureTabs() {
         </div>
         <div className="min-w-0 space-y-4">
           <div ref={diagram} className="rounded-lg border border-line bg-surface p-2 sm:p-3">
-            <Corridor tab={active} lang={lang} narrow={narrow} />
+            <ProofLens
+              c={c}
+              base={<Corridor tab={active} lang={lang} narrow={narrow} />}
+              proof={<Corridor tab={active} lang={lang} narrow={narrow} proof />}
+            />
           </div>
           <EvidenceList key={`${active}-${lang}`} tab={active} c={c} />
         </div>

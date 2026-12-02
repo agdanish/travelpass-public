@@ -62,7 +62,7 @@ The form asks: "Please provide a demo video and a Git link so we can better unde
 | G1 live S1 on the current release (`s1-testnet` → `audit` → `proof`) | **DONE** (2 Dec): testnet S1 settled, proof 31/31 full; mainnet S1 settled, proof 31/31 full | None ([live evidence](../proof/live-2026-12-02/README.md)) |
 | G2 mainnet | **DONE** (hard gate above) | None. Both mainnet contracts source-verified on Blockscout (2 Dec) |
 | G3 live S2 (payer institution's deny-list refusal) and S3 (coordinator cancellation) | **DONE** (2 Dec) on mainnet and testnet: S2 refused `DENYLIST_BENEFICIARY` with a refusal record on each ledger; S3 refused `PAYEE_MISMATCH`, no ledger record. Neither is the receiving-institution veto, which is shown by tests only | None |
-| G4 AI-driven live payment | **DONE** (2 Dec): mainnet S1 and `ai-procure-testnet`, each `payment-safe`, proof 31/31 full. Gemini chose the same supplier the default weights pick | None |
+| G4 AI-driven live payment | **DONE** (2 Dec): mainnet S1 and `ai-procure-testnet`, each `payment-safe`, proof 31/31 full. Gemini turned the objective into six bounded fields and the deterministic ranker picked the same supplier from them that the default weights pick | None |
 | G5 published full-assurance bundle | **DONE** in the repository: [`mainnet-s1-ai-bundle.json`](../proof/live-2026-12-02/mainnet-s1-ai-bundle.json), v4, 31/31 full, verified with the CLI on the VM, from a clean clone and by a 2 Dec audit run on another machine | Anonymously reachable in the public repository (B3) |
 
 ## E. Cannot be verified by any agent (owner must check)

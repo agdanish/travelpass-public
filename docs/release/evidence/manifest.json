@@ -341,7 +341,7 @@
           },
           "verificationScope": "A live HSP payment whose supplier selection used a genuine model interpretation (Gemini gemini-3.5-flash-lite, provider response id recorded) of a natural-language objective, through every institutional and signer guard.",
           "limitations": [
-            "The model chose the same supplier the default weights pick for this objective: the run shows the model driving a live payment through the guards, not the model changing the outcome (that is shown by the scenario runs above).",
+            "The deterministic ranker picked, from the model's fields, the same supplier the default weights pick for this objective: the run shows the model driving a live payment through the guards, not the model changing the outcome (that is shown by the scenario runs above).",
             "The spending audit counts both payments of this signer on 2 Dec (S1 and this one): 2 matched, 0 unexplained.",
             "The mainnet S1 payment (E09) was AI-driven in the same way.",
             "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
@@ -1050,7 +1050,7 @@
           "integritySha256": null,
           "proof": null,
           "spendingAudit": null,
-          "verificationScope": "A live S2 flow refused before any signature or HSP preparation with reason DENYLIST_BENEFICIARY (decision provenance: regulator intervention on the paying side), its refusal record on the HSK testnet ledger, no signer signature and no payer balance movement.",
+          "verificationScope": "A live S2 flow refused before the payer signed and before any HSP payment preparation, with reason DENYLIST_BENEFICIARY (decision provenance: regulator intervention on the paying side), its refusal record on the HSK testnet ledger, no signer signature and no payer balance movement.",
           "limitations": [
             "This is the paying side applying the regulator deny-list, not the receiving-institution veto: E05 stays shown by local tests only.",
             "The controller's noHspCalls flag is false: the vendor creates its HSP order (flow step 5) before the registry check (step 6). No payer-signer signature, HSP payment preparation or settlement followed; the signer count and the payer balance are unchanged.",
@@ -1110,7 +1110,7 @@
           "integritySha256": null,
           "proof": null,
           "spendingAudit": null,
-          "verificationScope": "HANGANG-KR, the paying side's institution, refused a payment to a deny-listed beneficiary before any signature, and anchored the refusal (reason DENYLIST_BENEFICIARY) on the HSK mainnet ledger.",
+          "verificationScope": "HANGANG-KR, the paying side's institution, refused a payment to a deny-listed beneficiary before the payer signed, and anchored the refusal (reason DENYLIST_BENEFICIARY) on the HSK mainnet ledger.",
           "limitations": [
             "The paying side applying the regulator deny-list, not the receiving-institution veto.",
             "The controller's noHspCalls flag is false for the reason given in e04-live-s2-denylist-refusal; no signature, HSP payment preparation or settlement followed and the payer balance is unchanged.",
@@ -1139,8 +1139,8 @@
       "group": "authorize",
       "title": "Receiving-Institution Veto",
       "titleKo": "\uc218\ucde8 \uae30\uad00 \uac70\ubd80\uad8c",
-      "claim": "The receiving institution can refuse a payment, and a refusal stops it before any signature exists.",
-      "claimKo": "\uc218\ucde8 \uae30\uad00\uc740 \uacb0\uc81c\ub97c \uac70\ubd80\ud560 \uc218 \uc788\uace0, \uac70\ubd80\ud558\uba74 \uc11c\uba85\uc774 \uc0dd\uae30\uae30 \uc804\uc5d0 \uacb0\uc81c\uac00 \uba48\ucda5\ub2c8\ub2e4.",
+      "claim": "The receiving institution can refuse a payment, and a refusal stops it before the payer signs.",
+      "claimKo": "\uc218\ucde8 \uae30\uad00\uc740 \uacb0\uc81c\ub97c \uac70\ubd80\ud560 \uc218 \uc788\uace0, \uac70\ubd80\ud558\uba74 \uc9c0\uae09\uc778\uc774 \uc11c\uba85\ud558\uae30 \uc804\uc5d0 \uacb0\uc81c\uac00 \uba48\ucda5\ub2c8\ub2e4.",
       "entries": [
         {
           "key": "e05-tests",
@@ -1935,10 +1935,9 @@
           },
           "verificationScope": "Fills only when deployments/177.json and the run's receipts are published.",
           "limitations": [
-            "No mainnet deployment or transaction is claimed: deployments/177.json does not exist.",
             "The USDC moved on Ethereum Sepolia through HSP QA; HSK mainnet holds the bilateral clearance and the receiving institution's countersigned settlement, not the token transfer.",
-            "The supplier was selected from a Gemini (gemini-3.5-flash-lite) interpretation of a natural-language objective; it is the same supplier the default weights pick for this objective.",
-            "TravelPassRegistry is source-verified on Blockscout; ComplianceLedger is not yet (the explorer rejected its 191 KB standard-JSON upload with HTTP 413).",
+            "Gemini (gemini-3.5-flash-lite) turned a natural-language objective into bounded fields and the deterministic ranker picked the supplier from them; it is the same supplier the default weights pick for this objective.",
+            "Both mainnet contracts are source-verified on Blockscout (TravelPassRegistry at 09:00:54 UTC and ComplianceLedger at 09:30:57 UTC on 2 Dec 2026).",
             "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
           ],
           "links": [

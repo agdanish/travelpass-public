@@ -1220,19 +1220,19 @@
     ],
     "sharedByCarefulBaselineAndTravelPass": [
       {
-        "capability": "Recipient substitution refused before any signature exists",
+        "capability": "Recipient substitution refused before the payer's wallet signs",
         "evidenceRow": "recipient-substitution"
       },
       {
-        "capability": "Amount mutation refused before any signature exists",
+        "capability": "Amount mutation refused before the payer's wallet signs",
         "evidenceRow": "amount-mutation"
       },
       {
-        "capability": "Token (verifying contract) substitution refused before any signature exists",
+        "capability": "Token (verifying contract) substitution refused before the payer's wallet signs",
         "evidenceRow": "token-substitution"
       },
       {
-        "capability": "Cross-network (chain ID) substitution refused before any signature exists",
+        "capability": "Cross-network (chain ID) substitution refused before the payer's wallet signs",
         "evidenceRow": "cross-network-substitution"
       },
       {

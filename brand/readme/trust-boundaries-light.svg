@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 798" width="760" height="798" role="img" aria-labelledby="t d"><title id="t">TravelPass trust boundaries</title><desc id="d">Seoul side: procurement agent, sending institution node with its own key, separate payer signer, the only process that loads the payer key. Hong Kong side: vendor agent and receiving institution node with its own key. HSP QA settles on Sepolia; HSK mainnet holds the registry and ledger; anyone can verify the proof bundle. One operator holds every key in this prototype.</desc><rect width="760" height="798" rx="18" fill="#FFFFFF"/><text x="32" y="44" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#101012" text-anchor="start">Who holds which key</text>
+<text x="32" y="72" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#51515C" text-anchor="start">Trust boundaries in the isolated topology used for the live runs</text>
+<rect x="20" y="96" width="350" height="372" rx="16" fill="none" stroke="#DCD8E8" stroke-dasharray="4 4"/>
+<text x="36" y="122" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#51515C" text-anchor="start">SEOUL: HANGANG CUSTODY (FICTIONAL)</text>
+<rect x="36" y="136" width="318" height="92" rx="12" fill="#F7F6FB" stroke="#DCD8E8" stroke-width="1.5"/>
+<text x="50" y="162" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#101012" text-anchor="start">Procurement agent</text>
+<text x="50" y="186" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">Proposes only. Holds no payment key.</text>
+<rect x="36" y="238" width="318" height="102" rx="12" fill="#F7F6FB" stroke="#6D3BE0" stroke-width="1.5"/>
+<text x="50" y="264" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#101012" text-anchor="start">Sending institution node</text>
+<text x="50" y="288" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">Own institution key. Verifies the</text>
+<text x="50" y="307" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">principal's mandate, screens,</text>
+<text x="50" y="326" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">co-signs, consents.</text>
+<rect x="36" y="350" width="318" height="104" rx="12" fill="#F7F6FB" stroke="#0B7F73" stroke-width="1.5"/>
+<text x="50" y="376" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#101012" text-anchor="start">Payer signer (separate process)</text>
+<text x="50" y="400" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">The only process that loads the</text>
+<text x="50" y="419" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">payer key. Checks consents,</text>
+<text x="50" y="438" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">clearance and owner approval.</text>
+<rect x="390" y="96" width="350" height="268" rx="16" fill="none" stroke="#DCD8E8" stroke-dasharray="4 4"/>
+<text x="406" y="122" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#51515C" text-anchor="start">HONG KONG: HARBOURLINE (FICTIONAL)</text>
+<rect x="406" y="136" width="318" height="92" rx="12" fill="#F7F6FB" stroke="#DCD8E8" stroke-width="1.5"/>
+<text x="420" y="162" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#101012" text-anchor="start">Vendor agent</text>
+<text x="420" y="186" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">Signs its own offer and order; sets</text>
+<text x="420" y="205" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">the price.</text>
+<rect x="406" y="238" width="318" height="112" rx="12" fill="#F7F6FB" stroke="#6D3BE0" stroke-width="1.5"/>
+<text x="420" y="264" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#101012" text-anchor="start">Receiving institution node</text>
+<text x="420" y="288" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">Own institution key. Screens the</text>
+<text x="420" y="307" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">payer, can refuse, consents,</text>
+<text x="420" y="326" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">countersigns settlement.</text>
+<rect x="406" y="378" width="318" height="90" rx="12" fill="#DFF6F2" stroke="#0B7F73" stroke-width="1.5"/>
+<text x="420" y="404" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0B7F73" text-anchor="start">HashKey HSP (QA)</text>
+<text x="420" y="428" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">MCP + Gateway; test USDC on Ethereum</text>
+<text x="420" y="447" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">Sepolia</text>
+<rect x="20" y="488" width="720" height="86" rx="12" fill="#EFE8FF" stroke="#6D3BE0" stroke-width="1.5"/>
+<text x="34" y="514" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#6D3BE0" text-anchor="start">HSK Chain mainnet (chain 177)</text>
+<text x="34" y="538" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">TravelPassRegistry and ComplianceLedger: co-signed clearance, countersigned settlement,</text>
+<text x="34" y="557" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">refusals</text>
+<rect x="20" y="590" width="720" height="108" rx="12" fill="#F7F6FB" stroke="#DCD8E8" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="34" y="616" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#101012" text-anchor="start">Anyone can re-check it</text>
+<text x="34" y="640" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">pnpm proof:verify checks the bundle offline and against both chains (31/31 on the</text>
+<text x="34" y="659" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">mainnet bundle). The keys it checks were all registered by one operator in this</text>
+<text x="34" y="678" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">prototype.</text>
+<text x="32" y="724" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">Prototype scope: each institution runs as its own process with its own key, but one</text>
+<text x="32" y="744" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">operator holds every key, including the registry admin, regulator, principal and vendor.</text>
+<text x="32" y="764" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#51515C" text-anchor="start">Institutions, companies and people are fictional.</text></svg>

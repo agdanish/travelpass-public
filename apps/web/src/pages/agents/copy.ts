@@ -16,7 +16,7 @@ const en = {
 
   eyebrow: "Registry",
   title: ["Every Agent,", "on the Record"],
-  lead: "Each agent is registered on HSK Chain by its institution. Its status is read from the registry, not from this page: a frozen or deny-listed agent is refused before anything is signed.",
+  lead: "Each agent is registered on HSK Chain by its institution. Its status is read from the registry, not from this page: a frozen or deny-listed agent is refused before the payer signs.",
   total: "Agents",
   active: "Active",
   frozen: "Frozen",
@@ -37,7 +37,7 @@ const en = {
 
   back: "All Agents",
   notFoundTitle: "No Agent with This ID",
-  notFoundBody: "The registry has no agent under this id. Open the list to see who is registered.",
+  notFoundBody: "The registry has no agent under this ID. Open the list to see who is registered.",
   identity: "Identity",
   address: "Agent Address",
   institution: "Institution",
@@ -51,7 +51,8 @@ const en = {
   frozenBy: "Frozen By",
   frozenAt: "Frozen At",
   frozenTx: "Freeze Transaction",
-  statusHint: "Read from the registry contract on HSK Chain each time this page loads.",
+  statusHint:
+    "Read from the registry contract (HSK Chain, or the local chain in the sandbox) each time this page loads.",
   authority: "Authority",
   mandateHint:
     "The node's current signed mandate: what this agent may buy, how much per payment and per day, and until when.",
@@ -90,7 +91,7 @@ const en = {
     ["Identity", "The agent's address, the institution that registered it and the principal that owns it."],
     [
       "Status",
-      "Active, frozen or deny-listed, read from the registry contract on HSK Chain. A frozen or deny-listed agent is refused before anything is signed.",
+      "Active, frozen or deny-listed, read from the registry contract on HSK Chain. A frozen or deny-listed agent is refused before the payer signs.",
     ],
     [
       "Authority",
@@ -158,7 +159,7 @@ const ko: typeof en = {
   frozenBy: "동결한 기관",
   frozenAt: "동결 시각",
   frozenTx: "동결 트랜잭션",
-  statusHint: "이 화면을 열 때마다 HSK 체인의 레지스트리 컨트랙트에서 읽어 옵니다.",
+  statusHint: "이 화면을 열 때마다 레지스트리 컨트랙트(HSK 체인, 샌드박스에서는 로컬 체인)에서 읽어 옵니다.",
   authority: "권한",
   mandateHint:
     "노드의 현재 서명된 위임장입니다. 이 에이전트가 무엇을, 결제당 및 하루 얼마까지, 언제까지 살 수 있는지 정합니다.",

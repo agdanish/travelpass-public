@@ -8,12 +8,13 @@ export function BundleVerifier() {
   const ko = lang === "ko";
   const [result, setResult] = useState<Awaited<ReturnType<typeof verifyProofBundle>> | null>(null);
   const [error, setError] = useState(false);
+  const failed = result?.checks.filter((c) => !c.ok) ?? [];
   return (
     <Card title={ko ? "증빙 파일 검증" : "Verify Proof Bundle"}>
       <p className="mb-4 text-body-sm text-fg-muted">
         {ko
-          ? "파일은 브라우저에서 검사합니다. 서명과 거래 일관성을 확인하며, 기관 신원과 정산 영수증은 독립 RPC 검증이 필요합니다."
-          : "Check signatures and transaction consistency locally in your browser. Institution identities and settlement receipts require the independent RPC verifier. No file is uploaded."}
+          ? "서명과 거래 일관성을 브라우저에서 오프라인으로 검사하며, 파일은 업로드되지 않습니다. 기관 신원과 정산 영수증은 체인을 읽는 독립 RPC 검증기(pnpm proof:verify)로 확인해야 합니다."
+          : "Check signatures and transaction consistency offline, in your browser. No file is uploaded. Institution identities and settlement receipts need the independent RPC verifier (pnpm proof:verify), which reads both chains."}
       </p>
       <label className="block text-body-sm">
         {ko ? "증빙 JSON 파일 선택" : "Choose Proof JSON"}
@@ -50,7 +51,9 @@ export function BundleVerifier() {
       <div className="mt-4" aria-live="polite">
         {error && (
           <Inline tone="warning">
-            {ko ? "파일을 검사할 수 없습니다." : "Unable to check this file (JSON only, up to 1 MB)."}
+            {ko
+              ? "파일을 검사할 수 없습니다(JSON 파일, 최대 1 MB)."
+              : "Unable to check this file (JSON only, up to 1 MB)."}
           </Inline>
         )}
         {result && (
@@ -61,8 +64,8 @@ export function BundleVerifier() {
                   ? "서명과 내용이 일치합니다. 온체인 증빙은 아직 확인되지 않았습니다."
                   : "Signatures and contents are consistent. Chain evidence remains unverified."
                 : ko
-                  ? "증빙 검사가 실패했습니다."
-                  : "Proof checks failed."}
+                  ? `검증 실패: 검사 ${result.checks.length}개 중 ${failed.length}개가 통과하지 못했습니다(${failed.map((c) => c.id).join(", ")}). 이 증빙을 신뢰하지 마세요.`
+                  : `Verification FAILED: ${failed.length} of ${result.checks.length} checks did not pass (${failed.map((c) => c.id).join(", ")}). Do not rely on this bundle.`}
             </Inline>
             <p className="mt-3 text-body-sm" data-assurance={result.assurance}>
               {ko ? "보증 수준: " : "Assurance: "}
@@ -80,7 +83,7 @@ export function BundleVerifier() {
               <p className="mt-2 text-body-sm text-fg-muted">
                 {result.ownerApproval.source === "principal-signed-mandate"
                   ? ko
-                    ? `소유자 사전 서명 승인: 위임자가 서명한 위임장이 ${result.ownerApproval.approver}의 승인을 요구합니다${result.ownerApproval.present ? "." : " — 파일에 승인이 없습니다."}`
+                    ? `소유자 사전 서명 승인: 본인 서명 위임이 ${result.ownerApproval.approver}의 승인을 요구합니다${result.ownerApproval.present ? "." : "만, 이 파일에는 승인이 없습니다."}`
                     : `Owner pre-sign approval: the principal-signed mandate requires approval by ${result.ownerApproval.approver}${result.ownerApproval.present ? "." : ", but this file carries none."}`
                   : ko
                     ? "소유자 사전 서명 승인: 서명된 약정이 승인 필요 여부를 밝히지 않아, 누락된 승인을 이 파일만으로는 탐지할 수 없습니다. RPC 검증기에 승인자 주소를 독립적으로 지정해야 합니다."
@@ -89,7 +92,7 @@ export function BundleVerifier() {
             )}
             <p className="mt-3 text-body-sm text-fg-muted">
               {ko
-                ? "전체 위임 권한은 검증되지 않았습니다. 누적 예산과 추가 승인은 별도 증빙이 필요하며, 관할권은 독립 RPC 확인이 필요합니다."
+                ? "전체 위임 권한은 검증되지 않았습니다. 누적 예산과 추가 승인은 별도 증빙이 필요하며, 관할권은 독립적인 레지스트리 확인이 필요합니다."
                 : "Full delegated authority is not verified. Cumulative budget and step-up approval need separate evidence; jurisdiction requires an independent registry check."}
               {result.bundle?.v === 2 &&
                 (ko

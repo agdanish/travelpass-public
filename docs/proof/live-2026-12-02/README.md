@@ -11,15 +11,15 @@ Everything here comes from real runs on the OCI VM. The approval-gated deploymen
 | TravelPassRegistry | `0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9` | `0xf8584113678c6161a406742b8c8852b787ae901ca72ac87575528c77e026a540` (block 30927369) |
 | ComplianceLedger | `0x5442BB241037057Ea47B2D5f1512413857C1e53d` | `0x1a0236db0ea7a09131ef016423f01574980ad3df30b972181ecb64ac158fbf5a` (block 30927371) |
 
-Record: [`deployments/177.json`](../../../deployments/177.json), built from source commit `b02322b`. TravelPassRegistry is source-verified on Blockscout. ComplianceLedger is not yet: the explorer rejected its 191 KB standard-JSON upload (HTTP 413).
+Record: [`deployments/177.json`](../../../deployments/177.json), built from source commit `b02322b`. Both contracts are source-verified on Blockscout (TravelPassRegistry 09:00:54 UTC, ComplianceLedger 09:30:57 UTC, 2 Dec 2026).
 
 ## Runs
 
 | Scenario | Network | Flow | Outcome | Transactions |
 |---|---|---|---|---|
 | S1, AI-driven procurement (Gemini `gemini-3.5-flash-lite`) | HSK mainnet 177 + Sepolia | `01a23605-e480-7960-ba43-575f27384c99` | DONE, HSP `payment-safe`, 500101 raw USDC | clearance `0xc853d60c…9a16` (177), settlement `0xf659bbb2…f829` (Sepolia), countersigned settle `0x07cca599…58ac` (177) |
-| S2, deny-listed beneficiary | HSK mainnet 177 | `01a2360b-51c3-72f6-b8c9-bbc6813505f8` | REFUSED `DENYLIST_BENEFICIARY` before any signature | refusal `0x7aa4ec4c3fc5cbaf375aa477dac697a80680e75fbfd6a7427471048f211d23d7` (177) |
-| S3, manipulated payee | HSK mainnet 177 | `01a2361e-cae2-78fa-be89-9965b354d273` | REFUSED `PAYEE_MISMATCH` before any signature | none (coordinator cancellation) |
+| S2, deny-listed beneficiary | HSK mainnet 177 | `01a2360b-51c3-72f6-b8c9-bbc6813505f8` | REFUSED `DENYLIST_BENEFICIARY` before the payer signed | refusal `0x7aa4ec4c3fc5cbaf375aa477dac697a80680e75fbfd6a7427471048f211d23d7` (177) |
+| S3, manipulated payee | HSK mainnet 177 | `01a2361e-cae2-78fa-be89-9965b354d273` | REFUSED `PAYEE_MISMATCH` before the payer signed | none (coordinator cancellation) |
 | S1 | HSK testnet 133 + Sepolia | `01a235cf-9ae0-7910-bc84-7da705cf4484` | DONE, 500101 raw USDC | clearance `0xed4cbc68…a50d`, settlement `0xad399260…8892`, settle `0xaba71eb1…b2f3` |
 | AI-driven procurement | HSK testnet 133 + Sepolia | `01a235df-635e-777f-91d7-279462df695e` | DONE, HSP `payment-safe`, 500051 raw USDC | clearance `0x9c293960…fd65`, settlement `0x1a9b91d4…e32c`, settle `0x5a480dd9…ac35` |
 | S2 | HSK testnet 133 | `01a235d7-78ad-716b-b593-fd9749af7da2` | REFUSED `DENYLIST_BENEFICIARY` | refusal `0x3ea829eef9745078c5d1ab4d630027846f71dbb7f8fd8bcce032e910221b8267` (133) |
@@ -68,7 +68,7 @@ For the testnet bundles, use `LEDGER_NETWORK=hsk-testnet`. The verifier reads HS
 - the bounded structured result after strict validation;
 - the scoring of every candidate.
 
-In both runs the model's structured answer selected the vendor Kowloon. That is the same supplier the default weights pick for this objective, so these runs show the model driving a live payment through every guard; they do not show it changing the outcome. The controlled scenario runs in [`docs/release/AI_SCENARIOS_GEMINI_RUN.json`](../../release/AI_SCENARIOS_GEMINI_RUN.json) show the model's priorities changing the supplier.
+In both runs the model turned the objective into bounded fields (coverage, freshness, priority) and TravelPass's deterministic ranker picked the vendor Kowloon from them. That is the same supplier the default weights pick for this objective, so these runs show the model driving a live payment through every guard; they do not show it changing the outcome. The controlled scenario runs in [`docs/release/AI_SCENARIOS_GEMINI_RUN.json`](../../release/AI_SCENARIOS_GEMINI_RUN.json) show the model's priorities changing the supplier.
 
 ## Limits stated plainly
 

@@ -1,6 +1,6 @@
 import type { FlowData } from "@travelpass/node";
 import type { Hex } from "viem";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { startIsolatedSandbox } from "../../scripts/lib/isolated-sandbox";
 
 /**
@@ -12,6 +12,7 @@ import { startIsolatedSandbox } from "../../scripts/lib/isolated-sandbox";
  */
 let sb: Awaited<ReturnType<typeof startIsolatedSandbox>> | undefined;
 afterEach(async () => {
+  vi.restoreAllMocks();
   await sb?.stop();
   sb = undefined;
 });
@@ -40,6 +41,11 @@ describe("coordinator failure handling and restart recovery", () => {
       });
       // The originator institution stops answering, then the payer signer goes away: the sign step fails, the flow
       // must be voided, and the void command to the stalled institution times out (30 s).
+      // F2: a cleared record is voided only on settlement-chain evidence. Nothing was signed here, so the signer's audit
+      // would answer "never-issued"; it is supplied while the signer is down so that the void, the subject of this test,
+      // is attempted. Without evidence the flow is held instead (covered by signer-boundary.test.ts "signer outage").
+      const signer = sb.services.payerSigner as unknown as { authorizationStatus: (n: Hex) => Promise<string> };
+      const evidence = vi.spyOn(signer, "authorizationStatus").mockResolvedValue("never-issued");
       const resume = sb.stallInstitution("HANGANG-KR");
       await sb.stopSigner();
       await sb.services.runner.done(flowId); // resolves: failure handling can no longer reject
@@ -48,6 +54,8 @@ describe("coordinator failure handling and restart recovery", () => {
       const open = sb.rt.store.getFlow(flowId);
       expect(["VOIDED", "FAILED", "REFUSED", "DONE"]).not.toContain(open?.state);
       expect((open?.data as FlowData | undefined)?.interrupted?.handling).toMatch(/timeout/i);
+      expect(evidence).toHaveBeenCalled();
+      evidence.mockRestore(); // recovery below reads the restarted signer's real audit
 
       // The institution wakes up. The request the coordinator abandoned is gone, so the void lands only when something
       // executes it; here the institution executes it late (as a slow institution would), after the coordinator gave up.

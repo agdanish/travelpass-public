@@ -92,22 +92,22 @@ const CAPABILITIES: { capability: string; scenario: ScenarioId; check: keyof typ
     check: "paymentFactTamperDetected",
   },
   {
-    capability: "Recipient substitution refused before any signature exists",
+    capability: "Recipient substitution refused before the payer's wallet signs",
     scenario: "recipient-substitution",
     check: "refusesBeforeSigning",
   },
   {
-    capability: "Amount mutation refused before any signature exists",
+    capability: "Amount mutation refused before the payer's wallet signs",
     scenario: "amount-mutation",
     check: "refusesBeforeSigning",
   },
   {
-    capability: "Token (verifying contract) substitution refused before any signature exists",
+    capability: "Token (verifying contract) substitution refused before the payer's wallet signs",
     scenario: "token-substitution",
     check: "refusesBeforeSigning",
   },
   {
-    capability: "Cross-network (chain ID) substitution refused before any signature exists",
+    capability: "Cross-network (chain ID) substitution refused before the payer's wallet signs",
     scenario: "cross-network-substitution",
     check: "refusesBeforeSigning",
   },

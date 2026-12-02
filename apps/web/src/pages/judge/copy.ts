@@ -7,9 +7,9 @@ const en = {
   eyebrow: "Reviewer Path · No Install",
   title: "Verify TravelPass in Three Minutes",
   value:
-    "AI agents can initiate payments, but TravelPass's payer signer signs nothing until both institutions approve the exact transaction. HSP settles it; TravelPass produces evidence anyone can re-check.",
+    "An AI agent can pay another agent through HashKey HSP only after both institutions, the payer's and the payee's, approve that exact payment. HSP settles test USDC on Ethereum Sepolia; HSK Chain mainnet records the clearance, the countersigned settlement and any refusal.",
   howToRead:
-    "Four sections, each labelled by where its evidence comes from. Nothing on this page initiates a payment or changes any state.",
+    "Five stops in reading order. Every evidence block is labelled by its source: synthetic demo, local mock experiment, recorded live run, HSK testnet or HSK mainnet. Nothing on this page starts a payment or changes any state.",
   labels: {
     synthetic: "Synthetic demo",
     live: "Recorded live evidence (HSP QA + HSK testnet)",
@@ -18,10 +18,10 @@ const en = {
     mainnetRecorded: "HSK mainnet",
     local: "Local mock experiment",
   },
-  steps: ["Live Evidence", "Evidence Register", "Comparison", "Tamper Demo"],
+  steps: ["Four Decisions", "Live Evidence", "Evidence Register", "Comparison", "Tamper Demo"],
   live: {
     title: "Recorded Live Evidence",
-    lead: "History: the first testnet run of the isolated topology (28 Nov 2026), kept for reference; the 2 Dec HSK mainnet run is in the hero above and in the evidence register. One HSP payment ran with a coordinator without the payer key, two separate institution processes and a payer signer that needed a separate owner approval. Open each transaction in its block explorer.",
+    lead: "The HSK mainnet run of 2 Dec 2026 has its own card. This card is the earlier rehearsal on HSK testnet: one HSP payment through the isolated topology on 28 Nov 2026, with a coordinator that holds no payer key, two separate institution processes and a payer signer that needed its own owner approval.",
     settlement: "Settlement on Sepolia",
     settlementNote: "Exactly 500051 raw (0.50 USDC including the fee); HSP status payment-safe.",
     attest: "Clearance on HSK Testnet",
@@ -41,11 +41,11 @@ const en = {
       "No mainnet deployment or transaction is claimed. It is an owner-approved step; this slot fills only when deployments/177.json and its receipts are published.",
     mainnetStatus: "Pending",
     mainnetRecordedBody:
-      "Recorded on HSK mainnet against the contracts in deployments/177.json. Open each transaction in its block explorer.",
+      "Recorded on 2 Dec 2026 against the contracts in deployments/177.json: the clearance, the countersigned settlement and a deny-list refusal (S2) on HSK mainnet (chain 177). The payment itself is test USDC settled by HSP on Ethereum Sepolia.",
   },
   ev: {
     title: "Evidence Register",
-    lead: "Rendered from docs/release/evidence/manifest.json and checked by pnpm evidence:check against the published deployments. Each entry is one run or one artifact with its own class and status; a historical run and the current-release run of the same claim are never merged.",
+    lead: "Claims E01 to E18, grouped by the five beats below. Each entry is one run or one artifact with its own class and status; a historical run and a current-release run of the same claim are never merged. Source: docs/release/evidence/manifest.json, checked by pnpm evidence:check.",
     updated: "Manifest updated",
     product: "AI proposes. Institutions authorize. Wallets sign. HSP settles. TravelPass proves.",
     groups: {
@@ -75,6 +75,10 @@ const en = {
     audit: (matched: number, unexplained: number) => `spending audit: ${matched} matched, ${unexplained} unexplained`,
     amount: (raw: string, symbol: string) => `${raw} raw ${symbol}`,
     details: "Scope, Limitations and Artifacts",
+    expandAll: "Expand All Records",
+    collapseAll: "Collapse All Records",
+    records: (items: number, runs: number) => `${items} claims · ${runs} recorded entries`,
+    entries: (n: number) => (n === 1 ? "1 entry" : `${n} entries`),
     scope: "Scope",
     limitations: "Limitations",
     artifacts: "Artifacts",
@@ -90,7 +94,7 @@ const en = {
     title: "Where TravelPass Differs",
     lead: "Rendered from docs/release/BASELINE_COMPARISON.json, the recorded report of the paired experiment: two documented single-party HSP agents and TravelPass on the same mock rail, the same token and the same 0.50 USD order.",
     onlyTp: (n: number, total: number) =>
-      `In ${n} of ${total} scenarios only TravelPass refused before any signature existed; both baselines paid.`,
+      `In ${n} of ${total} scenarios only TravelPass refused before the payer's wallet signed; both baselines paid.`,
     sharedCareful: (n: number) =>
       `In ${n} scenarios the careful baseline also refused before signing: a careful single-party agent already catches these.`,
     uniqueTitle: "Demonstrated Only by TravelPass in This Experiment",
@@ -160,8 +164,9 @@ const ko: JudgeCopy = {
   eyebrow: "심사자 경로 · 설치 불필요",
   title: "3분 안에 TravelPass 검증하기",
   value:
-    "AI 에이전트는 결제를 시작할 수 있지만, TravelPass의 지급 서명기는 두 기관이 정확히 그 거래를 모두 승인하기 전에는 아무것도 서명하지 않습니다. HSP가 정산하고, TravelPass는 누구나 다시 확인할 수 있는 증빙을 만듭니다.",
-  howToRead: "네 개의 구역이며, 각각 증빙의 출처가 표시됩니다. 이 페이지는 결제를 시작하거나 상태를 바꾸지 않습니다.",
+    "AI 에이전트는 지급 측과 수취 측 두 기관이 정확히 그 결제를 승인한 뒤에만 HashKey HSP로 다른 에이전트에게 결제할 수 있습니다. HSP는 Ethereum Sepolia에서 테스트 USDC를 정산하고, HSK Chain 메인넷은 사전 승인, 연서된 정산, 거절을 기록합니다.",
+  howToRead:
+    "읽는 순서대로 다섯 구역입니다. 모든 증빙에는 출처가 표시됩니다: 합성 데모, 로컬 모의 실험, 기록된 라이브 실행, HSK 테스트넷, HSK 메인넷. 이 페이지는 결제를 시작하거나 상태를 바꾸지 않습니다.",
   labels: {
     synthetic: "합성 데모",
     live: "기록된 라이브 증빙 (HSP QA + HSK 테스트넷)",
@@ -170,14 +175,14 @@ const ko: JudgeCopy = {
     mainnetRecorded: "HSK 메인넷",
     local: "로컬 모의 실험",
   },
-  steps: ["라이브 증빙", "증빙 목록", "비교", "변조 데모"],
+  steps: ["네 가지 결정", "라이브 증빙", "증빙 목록", "비교", "변조 데모"],
   live: {
     title: "기록된 라이브 증빙",
-    lead: "기록: 격리 구성의 첫 테스트넷 실행(2026년 11월 28일)으로, 참고용으로 남깁니다. 12월 2일 HSK 메인넷 실행은 위의 히어로와 증빙 목록에 있습니다. 2026년 11월 28일, HSP 결제 1건이 격리된 구성으로 실행되었습니다. 지급인 키가 없는 코디네이터, 분리된 두 기관 프로세스, 별도의 소유자 승인이 필요한 지급 서명기입니다. 각 거래를 블록 탐색기에서 열어 보세요.",
+    lead: "2026년 12월 2일 HSK 메인넷 실행은 별도 카드에 있습니다. 이 카드는 그보다 앞선 HSK 테스트넷 리허설로, 2026년 11월 28일 HSP 결제 1건을 격리된 구성으로 실행했습니다. 지급 키가 없는 코디네이터, 분리된 두 기관 프로세스, 별도의 소유자 승인이 필요한 지급 서명자로 구성됩니다.",
     settlement: "Sepolia 정산",
     settlementNote: "정확히 500051 raw (수수료 포함 0.50 USDC), HSP 상태 payment-safe.",
-    attest: "HSK 테스트넷 승인",
-    attestNote: "지급인이 서명하기 전에 기록된 두 기관의 공동 서명 승인.",
+    attest: "HSK 테스트넷 사전 승인",
+    attestNote: "지급인이 서명하기 전에 기록된 두 기관의 공동 서명 사전 승인.",
     settle: "HSK 테스트넷 연서 정산",
     settleNote: "수취 기관이 정산된 거래에 연서했습니다.",
     ledger: "컴플라이언스 원장 컨트랙트",
@@ -192,11 +197,11 @@ const ko: JudgeCopy = {
       "메인넷 배포나 거래는 주장하지 않습니다. 소유자 승인 단계이며, deployments/177.json과 영수증이 공개될 때만 채워집니다.",
     mainnetStatus: "대기 중",
     mainnetRecordedBody:
-      "deployments/177.json의 컨트랙트 기준으로 HSK 메인넷에 기록되었습니다. 각 거래를 블록 탐색기에서 열어 보세요.",
+      "2026년 12월 2일 deployments/177.json의 컨트랙트 기준으로 기록되었습니다. HSK 메인넷(체인 177)에는 사전 승인, 연서된 정산, 차단 목록 거절(S2)이 있습니다. 결제 자체는 HSP가 Ethereum Sepolia에서 정산한 테스트 USDC입니다.",
   },
   ev: {
     title: "증빙 목록",
-    lead: "docs/release/evidence/manifest.json에서 렌더링하며, pnpm evidence:check가 공개된 배포 기록과 대조해 검사합니다. 각 항목은 하나의 실행 또는 산출물이며 고유한 분류와 상태를 가집니다. 같은 주장의 과거 실행과 현재 릴리스 실행은 절대 합치지 않습니다.",
+    lead: "E01부터 E18까지의 주장을 아래 다섯 단계로 묶었습니다. 각 항목은 하나의 실행 또는 산출물이며 고유한 분류와 상태를 가집니다. 같은 주장의 과거 실행과 현재 릴리스 실행은 합치지 않습니다. 출처: docs/release/evidence/manifest.json, pnpm evidence:check로 검사.",
     updated: "매니페스트 갱신",
     product: "AI가 제안하고, 기관이 승인하고, 지갑이 서명하고, HSP가 정산하고, TravelPass가 증명합니다.",
     groups: {
@@ -219,13 +224,17 @@ const ko: JudgeCopy = {
     statuses: { verified: "검증됨", partial: "부분", pending: "대기 중" },
     commit: "커밋",
     run: "실행",
-    flow: "플로",
+    flow: "흐름",
     checks: (passed: number, total: number) => `검사 ${passed}/${total}`,
     assurance: "보증 수준",
     noAssurance: "보증 수준 없음 (F5 이전)",
     audit: (matched: number, unexplained: number) => `지출 감사: 일치 ${matched}, 설명 불가 ${unexplained}`,
     amount: (raw: string, symbol: string) => `${raw} raw ${symbol}`,
     details: "범위, 한계, 산출물",
+    expandAll: "모든 항목 펼치기",
+    collapseAll: "모든 항목 접기",
+    records: (items: number, runs: number) => `주장 ${items}개 · 기록 ${runs}건`,
+    entries: (n: number) => `기록 ${n}건`,
     scope: "범위",
     limitations: "한계",
     artifacts: "산출물",
@@ -238,15 +247,16 @@ const ko: JudgeCopy = {
     scenariosLabel: "시나리오 결과: 모델 우선순위, 선택된 제안, 승인 결과",
   },
   cmp: {
-    title: "TravelPass만의 차이",
-    lead: "docs/release/BASELINE_COMPARISON.json(쌍대 실험의 기록 보고서)에서 그대로 렌더링합니다. 문서화된 단일 당사자 HSP 에이전트 두 개와 TravelPass를 같은 모의 결제망, 같은 토큰, 같은 0.50 USD 주문으로 실행했습니다.",
+    title: "TravelPass가 다른 점",
+    lead: "docs/release/BASELINE_COMPARISON.json(동일 조건 비교 실험의 기록 보고서)에서 그대로 렌더링합니다. 문서화된 단일 당사자 HSP 에이전트 두 개와 TravelPass를 같은 모의 결제 레일, 같은 토큰, 같은 0.50 USD 주문으로 실행했습니다.",
     onlyTp: (n: number, total: number) =>
-      `${total}개 시나리오 중 ${n}개에서 TravelPass만 서명 전에 거절했고, 두 기준선은 모두 지급했습니다.`,
-    sharedCareful: (n: number) => `${n}개 시나리오에서는 신중한 기준선도 서명 전에 거절했습니다.`,
+      `${total}개 시나리오 중 ${n}개에서 TravelPass만 지급인 지갑 서명 전에 거절했고, 두 기준선은 모두 지급했습니다.`,
+    sharedCareful: (n: number) =>
+      `${n}개 시나리오에서는 신중한 기준선도 서명 전에 거절했습니다. 신중한 단일 당사자 에이전트도 이런 경우는 이미 잡아냅니다.`,
     uniqueTitle: "이 실험에서 TravelPass만 입증한 기능",
     sharedTitle: "신중한 기준선과 공유",
-    allTitle: "모든 경우에 공유",
-    tableLabel: "경우별 시나리오 결과",
+    allTitle: "세 방식 모두 공유",
+    tableLabel: "방식별 시나리오 결과",
     thScenario: "시나리오",
     thMinimal: "최소 기준선",
     thCareful: "신중한 기준선",
@@ -262,8 +272,8 @@ const ko: JudgeCopy = {
   },
   tamper: {
     title: "합성 번들 변조하기",
-    lead: "아래 샌드박스 증빙 번들은 가상 기관과 모의 결제망을 사용합니다. 각 버튼은 브라우저에서 사본을 바꾸고 결제 검증 페이지와 같은 검증기를 실행합니다. 아무것도 업로드되지 않습니다.",
-    reseal: "변경 후 무결성 해시를 다시 계산합니다 (공격자도 할 수 있으므로, 서명과 바인딩만이 잡아낼 수 있습니다).",
+    lead: "아래 샌드박스 증빙 번들은 가상 기관과 모의 결제 레일을 사용합니다. 각 버튼은 브라우저에서 사본을 바꾸고 결제 검증 페이지와 같은 검증기를 실행합니다. 아무것도 업로드되지 않습니다.",
+    reseal: "공격자처럼 변경 후 무결성 해시를 다시 계산합니다. 그러면 서명과 바인딩만 변경을 잡아낼 수 있습니다.",
     resealLabel: "무결성 해시 재계산",
     on: "켜짐",
     off: "꺼짐",
@@ -296,7 +306,7 @@ const ko: JudgeCopy = {
       "모든 검사가 검증기 자체의 독립 기준(pnpm proof:verify가 RPC로 읽는 레지스트리 신원, 원장, 정산 영수증)에 대해 통과했습니다. 명시된 한계는 여전히 적용됩니다.",
     partial: "부분",
     partialBody:
-      "명시된 검사는 모두 통과했지만 일부 신뢰 입력이 독립적으로 고정되지 않았습니다. 오프라인 브라우저 검사는 신원을 고정하지 않으므로 이 페이지의 최선은 부분입니다.",
+      "명시된 검사는 모두 통과했지만 일부 신뢰 입력을 독립 기준으로 확인하지 못했습니다. 오프라인 브라우저 검사는 신원을 확인하지 않으므로 이 페이지에서는 부분이 최선의 결과입니다.",
     failed: "실패",
     failedBody: "하나 이상의 검사가 실패했습니다. 증빙이 두 기관이 서명한 내용과 일치하지 않습니다.",
   },

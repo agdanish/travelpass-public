@@ -39,15 +39,15 @@ const en = {
   heads: ["Time", "Flow", "Event", "Actor", "State", "Proof"],
   noMatch: "No event matches this filter.",
   none: "No events yet. Run a scenario in the Control Room and they appear here.",
-  more: (n: number) => `Show ${n} more`,
+  more: (n: number) => `Show ${n} More`,
   error: "The log could not be read. Start the node with `pnpm demo`.",
   tx: "transaction",
 
   recEyebrow: "Ledger",
   recTitle: ["On the Chain,", "One Record Each"],
   recLead:
-    "What the compliance ledger holds for each payment: the record id, who sent and who received it, the amount and the status. The Travel Rule data itself is encrypted and is not on this page.",
-  recHeads: ["Record", "Status", "From and to", "Amount (USD)", "Reason", "Transactions"],
+    "What the compliance ledger holds for each payment: the record ID, who sent and who received it, the amount and the status. The Travel Rule data itself is encrypted and is not on this page.",
+  recHeads: ["Record", "Status", "From and To", "Amount (USD)", "Reason", "Transactions"],
   recNone: "No ledger record yet.",
   recRecordedLead:
     "The recorded snapshot holds the counters, not the records. Start the node (`pnpm demo`) to read and export the records themselves.",
@@ -86,7 +86,7 @@ const ko: typeof en = {
   logTitle: ["모든 단계를", "순서대로"],
   logLead:
     "이 노드가 실행한 모든 흐름의 이벤트를 최신순으로 보여 줍니다. 걸러서 화면에 보이는 그대로 내려받을 수 있습니다.",
-  live: "노드에서 실시간으로",
+  live: "노드에서 직접 읽음",
   recorded: "기록된 스냅샷",
   recordedNote:
     "정적 사이트라서 여기에는 노드가 실행되지 않습니다. 로그는 기록된 증빙 스냅샷에 담긴 결제를 한 줄씩 보여 주며, 스냅샷에는 결제별 시각이 없어서 시각은 표시하지 않습니다.",
@@ -110,7 +110,7 @@ const ko: typeof en = {
   recEyebrow: "원장",
   recTitle: ["체인 위에,", "기록 하나씩"],
   recLead:
-    "컴플라이언스 원장이 결제마다 담고 있는 것: 기록 ID, 보낸 쪽과 받은 쪽, 금액, 상태입니다. 트래블룰 정보 자체는 암호화되어 있으며 이 페이지에 없습니다.",
+    "컴플라이언스 원장이 결제마다 담고 있는 것: 기록 ID, 보낸 쪽과 받은 쪽, 금액, 상태입니다. Travel Rule 정보 자체는 암호화되어 있으며 이 페이지에 없습니다.",
   recHeads: ["기록", "상태", "보낸 쪽과 받은 쪽", "금액(USD)", "사유", "트랜잭션"],
   recNone: "아직 원장 기록이 없습니다.",
   recRecordedLead:

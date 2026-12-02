@@ -26,23 +26,23 @@ const S = {
     ko: "이 페이지의 모든 기관, 에이전트, 결제는 가상이며 모의 결제망에서 실행됩니다. 실제 거래는 발생하지 않습니다. HSK 체인 테스트넷의 실제 증빙은 증빙 페이지에 있습니다.",
   },
   chipBodyRecorded: {
-    en: "This is the static site: no node is running, so nothing can be run here and no payment is made. Any numbers are a snapshot recorded earlier in proof.json; the badge beside them says whether that run used the sandbox (a simulated payment rail) or live HSP QA. Live testnet evidence is on Proof.",
-    ko: "정적 사이트입니다. 노드가 실행되지 않으므로 여기서는 아무것도 실행할 수 없고 결제도 발생하지 않습니다. 수치는 이전에 proof.json에 기록한 스냅샷이며, 옆의 표시가 그 실행이 샌드박스(모의 결제망)인지 라이브 HSP QA인지 알려 줍니다. 실제 테스트넷 증빙은 증빙 페이지에 있습니다.",
+    en: "No TravelPass node runs behind this site, so no payment is made and no chain is touched. On the public demo site, scenario runs replay the sandbox engine's recorded responses in your browser. Any numbers are a snapshot recorded earlier in proof.json; the badge beside them says whether that run used the sandbox (a simulated payment rail) or live HSP QA. Live testnet evidence is on Proof.",
+    ko: "이 사이트 뒤에는 TravelPass 노드가 실행되지 않으므로 결제가 발생하지 않고 체인도 건드리지 않습니다. 공개 데모 사이트에서 시나리오를 실행하면 샌드박스 엔진의 기록된 응답이 브라우저에서 재생됩니다. 수치는 이전에 proof.json에 기록한 스냅샷이며, 옆의 표시가 그 실행이 샌드박스(모의 결제망)인지 라이브 HSP QA인지 알려 줍니다. 실제 테스트넷 증빙은 증빙 페이지에 있습니다.",
   },
   chipBodyLive: {
-    en: "This page shows evidence from real runs on HSK Chain testnet and the HashKey HSP QA environment, paid with test tokens. Open any transaction in the block explorer and check it yourself.",
-    ko: "이 페이지는 HSK 체인 테스트넷과 HashKey HSP QA 환경에서 실제로 실행한 증빙을 보여 주며, 결제는 테스트 토큰으로 이루어졌습니다. 거래를 블록 탐색기에서 열어 직접 확인해 보세요.",
+    en: "This page shows evidence from real runs on HSK Chain testnet and the HashKey HSP QA environment, paid in test USDC on Ethereum Sepolia. Open any transaction in the block explorer and check it yourself.",
+    ko: "이 페이지는 HSK 체인 테스트넷과 HashKey HSP QA 환경에서 실제로 실행한 증빙을 보여 주며, 결제는 Ethereum Sepolia의 테스트 USDC로 이루어졌습니다. 거래를 블록 탐색기에서 열어 직접 확인해 보세요.",
   },
   chipBodyLiveRecorded: {
-    en: "This page shows evidence recorded from real runs on HSK Chain testnet and the HashKey HSP QA environment, paid with test tokens. Open any transaction in the block explorer and check it yourself.",
-    ko: "이 페이지는 HSK 체인 테스트넷과 HashKey HSP QA 환경에서 실제로 실행해 기록한 증빙을 보여 주며, 결제는 테스트 토큰으로 이루어졌습니다. 거래를 블록 탐색기에서 열어 직접 확인해 보세요.",
+    en: "This page shows evidence recorded from real runs on HSK Chain testnet and the HashKey HSP QA environment, paid in test USDC on Ethereum Sepolia. Open any transaction in the block explorer and check it yourself.",
+    ko: "이 페이지는 HSK 체인 테스트넷과 HashKey HSP QA 환경에서 실제로 실행해 기록한 증빙을 보여 주며, 결제는 Ethereum Sepolia의 테스트 USDC로 이루어졌습니다. 거래를 블록 탐색기에서 열어 직접 확인해 보세요.",
   },
   footerSandbox: {
     en: "Sandbox - simulated payment rail. A page that shows live testnet evidence says so in the label beside the language switch.",
     ko: "샌드박스 - 모의 결제망. 실제 테스트넷 증빙을 보여 주는 페이지는 언어 전환 옆 표시에 그렇게 적혀 있습니다.",
   },
   footer: {
-    en: "All institutions, companies and people shown are fictional. Prototype - not legal compliance, not audited, not a licensed service.",
+    en: "All institutions, companies and people shown are fictional. Prototype: not legal compliance, not audited, not a licensed service.",
     ko: "표시된 모든 기관·회사·인물은 가상입니다. 프로토타입이며 법적 준수, 감사 또는 인가 서비스가 아닙니다.",
   },
   scenarios: { en: "Scenarios", ko: "시나리오" },
@@ -68,7 +68,7 @@ const S = {
   open: { en: "Open", ko: "열람" },
   accessLog: { en: "Access Log", ko: "열람 기록" },
   token: { en: "Access token (live mode)", ko: "접근 토큰 (라이브 모드)" },
-  noFlows: { en: "No flows yet - run a scenario.", ko: "아직 흐름이 없습니다 - 시나리오를 실행하세요." },
+  noFlows: { en: "No flows yet. Run a scenario.", ko: "아직 흐름이 없습니다. 시나리오를 실행하세요." },
 
   // ── Added by the design phase (docs/design/ko-review.md). The English is final; every Korean string below is a DRAFT: needs review. ──
   copy: { en: "Copy", ko: "복사" },
@@ -85,7 +85,7 @@ const S = {
   nav: { en: "Main", ko: "주 메뉴" },
   footerBuiltOn: { en: "Built on HSK Chain · Payments via HashKey HSP", ko: "HSK 체인 기반 · HashKey HSP로 결제" },
   footerIndependent: {
-    en: "Independent hackathon project - not an official HashKey product.",
+    en: "Independent hackathon project, not an official HashKey product.",
     ko: "독립 해커톤 프로젝트이며 HashKey의 공식 제품이 아닙니다.",
   },
   footerCredit: {
@@ -96,6 +96,7 @@ const S = {
   trustScreened: { en: "Screened", ko: "심사 완료" },
   trustCosigned: { en: "Co-signed", ko: "공동 서명" },
   trustAnchored: { en: "Anchored on HSK", ko: "HSK에 기록" },
+  trustAnchoredSandbox: { en: "Anchored on the sandbox chain", ko: "샌드박스 체인에 기록" },
 
   // ── Added by the motion-pages phase (docs/design/ko-review.md). The Korean below is a DRAFT: needs review. ──
   home: { en: "Home", ko: "홈" },
@@ -121,7 +122,7 @@ const S = {
   notFoundTitle: { en: "Page Not Found", ko: "페이지를 찾을 수 없습니다" },
   notFoundBody: {
     en: "This address does not match a page in TravelPass. Nothing was lost: head back to a page that exists.",
-    ko: "이 주소와 일치하는 TravelPass 페이지가 없습니다. 아래에서 열려 있는 페이지로 이동하세요.",
+    ko: "이 주소와 일치하는 TravelPass 페이지가 없습니다. 잃어버린 것은 없으니, 있는 페이지로 돌아가세요.",
   },
   // ── Polish round (docs/design/ko-review.md, "Polish round"). Korean is a DRAFT. ──
   routeErrorTitle: { en: "This page could not load", ko: "이 페이지를 불러오지 못했습니다" },

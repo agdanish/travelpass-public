@@ -36,7 +36,7 @@ export const LP: Record<Lang, LandingCopy> = {
       prompts: [
         "Buy the Kowloon Data Labs dataset for 1.00 USD under my signed mandate.",
         "Send the Travel Rule data to Harbourline, encrypted for the regulator too.",
-        "Screen both parties before anything is signed.",
+        "Screen both parties before the payer signs.",
         "Ask a human to approve before signing and again before submitting.",
       ],
       feats: [
@@ -52,7 +52,7 @@ export const LP: Record<Lang, LandingCopy> = {
     },
     product: {
       h2: ["Compliance First,", "Then It Moves"],
-      lede: "Two institutions (fictional in this demo; licensed ones in a real deployment) exchange the Travel Rule data and the principal's signed mandate over A2A, both screen, both co-sign a pre-clearance on HSK Chain, a human approves twice, and only then HashKey HSP settles. TravelPass checks the settlement on-chain itself.",
+      lede: "Two institutions (fictional here and run by one prototype operator; licensed firms in a real deployment) exchange the Travel Rule data and the principal's signed mandate over A2A. Both screen, both co-sign a pre-clearance on HSK Chain, a human approves twice, and only then HashKey HSP settles, in test USDC on Ethereum Sepolia. TravelPass then checks that settlement on-chain itself.",
       caps: [
         "Signed agent mandate",
         "IVMS101 Travel Rule data",
@@ -85,7 +85,7 @@ export const LP: Record<Lang, LandingCopy> = {
         },
         {
           q: "Who owns the sanctions hit?",
-          a: "Both institutions screen before anything is signed; a refusal is anchored on HSK by the institution that found it.",
+          a: "Both institutions screen before the payer signs; a refusal is anchored on HSK by the institution that found it.",
           where: "S2",
         },
         {
@@ -95,7 +95,7 @@ export const LP: Record<Lang, LandingCopy> = {
         },
         {
           q: "How do you take the authority back?",
-          a: "Participating controlled signers recheck registry freezes before signing and submission, and the time-to-stop is measured.",
+          a: "Participating controlled signers recheck registry freezes before signing and submission, and time-to-stop is measured. A signature already issued cannot be recalled.",
           where: "S4",
         },
       ],
@@ -118,14 +118,14 @@ export const LP: Record<Lang, LandingCopy> = {
         "서명 전과 제출 전에 사람의 승인을 받아 줘.",
       ],
       feats: ["트래블룰(IVMS101)", "서명된 에이전트 위임장", "두 기관의 심사", "그리고 사람의 두 번 승인"],
-      kicker: "에이전트 결제, 인정받는 결제로",
+      kicker: "기관 동의를 거친 에이전트 결제",
       frames: ["에이전트 신원 확인", "트래블룰"],
-      sub: "HSP는 돈을 옮기고, TravelPass는 그 결제가 인정받을 수 있게 합니다. 먼저 규정 준수, 그다음 결제가 이동합니다.",
+      sub: "HSP는 돈을 옮기고, TravelPass는 위임된 권한과 기관의 동의를 기록합니다. 규정 준수가 먼저이고, 결제는 그다음입니다.",
       scroll: "스크롤",
     },
     product: {
       h2: ["먼저 규정 준수,", "그다음 결제"],
-      lede: "두 기관(이 데모에서는 가상이며, 실제 배포에서는 인가 기관)이 A2A로 트래블룰 데이터와 위임인이 서명한 위임장을 주고받고, 양측이 심사하며, 둘 다 HSK 체인에서 사전 승인에 공동 서명하고, 사람이 두 번 승인한 뒤에야 HashKey HSP가 정산합니다. 정산은 TravelPass가 직접 온체인에서 확인합니다.",
+      lede: "두 기관(여기서는 가상이며 한 프로토타입 운영자가 운영하고, 실제 배포에서는 인가 기관)이 A2A로 트래블룰 데이터와 위임인이 서명한 위임장을 주고받습니다. 양측이 심사하고, 둘 다 HSK 체인에서 사전 승인에 공동 서명하며, 사람이 두 번 승인한 뒤에야 HashKey HSP가 Ethereum Sepolia의 테스트 USDC로 정산합니다. 그 정산은 TravelPass가 직접 온체인에서 확인합니다.",
       caps: [
         "서명된 에이전트 위임장",
         "IVMS101 트래블룰 데이터",
@@ -168,7 +168,7 @@ export const LP: Record<Lang, LandingCopy> = {
         },
         {
           q: "권한은 어떻게 회수하는가?",
-          a: "참여 서명 서비스가 서명·제출 전에 동결 상태를 확인합니다. 이미 발급한 토큰 서명은 회수할 수 없습니다.",
+          a: "참여 서명 서비스가 서명·제출 전에 레지스트리 동결 상태를 다시 확인하고, 중단까지 걸린 시간을 측정합니다. 이미 발급한 토큰 서명은 회수할 수 없습니다.",
           where: "S4",
         },
       ],

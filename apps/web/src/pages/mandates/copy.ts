@@ -17,11 +17,11 @@ const en = {
   cmdMandate: "the signed mandate, as JSON",
   cmdPayment: "the latest payment's fields, as JSON",
   fieldsLabel: "The six fields",
-  statusLabel: { valid: "Valid", notYet: "Not yet valid", expired: "Expired" } as Record<MandateStatus, string>,
+  statusLabel: { valid: "Valid", notYet: "Not Yet Valid", expired: "Expired" } as Record<MandateStatus, string>,
   fields: {
     payee: {
       name: "Payee",
-      what: "Who gets the money: the `pay_to` of the HSP order, the vendor's own registered address. Verify-before-sign matches it to the HSK registry before anything is signed.",
+      what: "Who gets the money: the `pay_to` of the HSP order, the vendor's own registered address. Verify-before-sign matches it to the HSK registry before the payer signs.",
       from: "order.payTo",
     },
     limit: {
@@ -54,7 +54,7 @@ const en = {
   consoleEyebrow: "The Mandate on File",
   consoleTitle: ["What the Principal", "Let the Agent Do"],
   consoleLead:
-    "A mandate says what the principal lets one agent do: purposes, limits, assets, jurisdictions and a validity window, signed with EIP-712 by the principal's own key. It travels inside the Travel Rule envelope and both institutions verify it before anything is signed.",
+    "A mandate says what the principal lets one agent do: purposes, limits, assets, jurisdictions and a validity window, signed with EIP-712 by the principal's own key. It travels inside the Travel Rule envelope and both institutions verify it before the payer signs.",
   live: "Live from the node",
   recorded: "Recorded Snapshot",
   recordedNote:
@@ -84,7 +84,7 @@ const en = {
   jsonHint: "Exactly what the node serves at `/api/world`: the authority and its signature.",
   checksTitle: "How It Is Checked",
   checksLead:
-    "Before anything is signed, the node recovers the signer from the signature, then checks the agent, the window, the purpose, the asset, the jurisdictions, the per-payment limit (a step-up can lift it once) and the daily budget.",
+    "Before the payer signs, the node recovers the signer from the signature, then checks the agent, the window, the purpose, the asset, the jurisdictions, the per-payment limit (a step-up can lift it once) and the daily budget.",
   checksLink: "Read the Eight Checks",
 
   usesEyebrow: "Uses",
@@ -167,8 +167,8 @@ const ko: typeof en = {
   consoleEyebrow: "보관 중인 위임장",
   consoleTitle: ["위임인이 에이전트에게", "허락한 일"],
   consoleLead:
-    "위임장은 위임인이 에이전트 하나에게 허락한 일(목적, 한도, 자산, 관할, 유효 기간)을 위임인 본인의 키로 EIP-712 서명한 것입니다. 트래블룰 봉투 안에 담겨 이동하며, 서명하기 전에 두 기관이 검증합니다.",
-  live: "노드에서 실시간으로",
+    "위임장은 위임인이 에이전트 하나에게 허락한 일(목적, 한도, 자산, 관할, 유효 기간)을 위임인 본인의 키로 EIP-712 서명한 것입니다. Travel Rule 봉투 안에 담겨 이동하며, 서명하기 전에 두 기관이 검증합니다.",
+  live: "노드에서 직접 읽음",
   recorded: "기록된 스냅샷",
   recordedNote:
     "정적 사이트라서 여기에는 노드가 실행되지 않으며 읽을 위임장이 없습니다. `pnpm demo`를 실행하면 노드가 가진 위임장을 필드별로 볼 수 있습니다.",

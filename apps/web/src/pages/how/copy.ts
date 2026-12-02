@@ -35,7 +35,7 @@ const en = {
     ],
     [
       "Both Screen and Co-Sign",
-      "Each institution screens the other principal before anything is signed, then both sign the same attestation.",
+      "Each institution screens the other principal before the payer signs, then both sign the same attestation.",
     ],
     [
       "The Attestation Is Pre-Cleared on HSK",
@@ -46,7 +46,7 @@ const en = {
       "Once before signing and again before submitting, with every check shown. The payment then goes through HSP.",
     ],
     [
-      "TravelPass Verifies, Settles and Delivers",
+      "TravelPass Verifies, Records and Delivers",
       "It checks the transfer on-chain itself, records the settlement on HSK, and only then is the order delivered.",
     ],
   ],
@@ -57,7 +57,7 @@ const en = {
   readProof: "Read the Proof",
   qEyebrow: "Questions",
   qTitle: ["Six Questions,", "Six Answers"],
-  qLead: "Each question is one step of the cube. Every answer is something the sandbox shows live.",
+  qLead: "Each question is one step of the cube. Every answer is something you can watch happen in the sandbox.",
   questions: [
     [
       "Who is the principal?",
@@ -76,7 +76,7 @@ const en = {
     ],
     [
       "Who owns the sanctions hit?",
-      "Both institutions screen before anything is signed; the institution that finds a hit anchors the refusal on HSK.",
+      "Both institutions screen before the payer signs; the institution that finds a hit anchors the refusal on HSK.",
       "S2",
     ],
     [
@@ -86,7 +86,7 @@ const en = {
     ],
     [
       "How do you take the authority back?",
-      "Participating controlled signers recheck registry freezes before signing and submission, and the time to stop is measured.",
+      "Participating controlled signers recheck registry freezes before signing and submission, and time-to-stop is measured. A signature already issued cannot be recalled.",
       "S4",
     ],
   ] as [string, string, string][],
@@ -124,22 +124,22 @@ const ko: typeof en = {
     ],
     [
       "두 기관이 트래블룰을 주고받습니다",
-      "위임인과 수취인 정보(IVMS101, 한국 프로필)와 서명된 위임장이 암호화된 봉투에 담겨 두 기관 사이를 오갑니다.",
+      "송신인과 수취인 정보(IVMS101, 한국 프로필)와 서명된 위임장이 암호화된 봉투에 담겨 두 기관 사이를 오갑니다.",
     ],
     [
       "양쪽이 심사하고 공동 서명합니다",
-      "서명 전에 각 기관이 상대편 당사자를 심사하고, 이어서 같은 승인서에 둘 다 서명합니다.",
+      "서명 전에 각 기관이 상대편 당사자를 심사하고, 이어서 같은 사전 승인에 둘 다 서명합니다.",
     ],
     [
-      "승인서를 HSK에 사전 기록합니다",
-      "공동 서명된 승인서가 결제 서명 전에 HSK 체인에 기록됩니다. 거절도 같은 방식으로 기록됩니다.",
+      "사전 승인을 HSK에 기록합니다",
+      "공동 서명된 사전 승인이 결제 서명 전에 HSK 체인에 기록됩니다. 거절도 같은 방식으로 기록됩니다.",
     ],
     [
       "사람이 두 번 승인하고 결제가 전송됩니다",
       "서명 전에 한 번, 제출 전에 한 번, 모든 검사 결과를 보여 줍니다. 그다음 HSP를 통해 결제됩니다.",
     ],
     [
-      "TravelPass가 검증하고 정산하고 전달합니다",
+      "TravelPass가 검증하고 기록하고 전달합니다",
       "이체를 온체인에서 직접 확인하고, HSK에 정산을 기록한 뒤에야 주문이 전달됩니다.",
     ],
   ],
@@ -150,19 +150,23 @@ const ko: typeof en = {
   readProof: "증빙 보기",
   qEyebrow: "질문",
   qTitle: ["여섯 가지 질문,", "여섯 가지 답"],
-  qLead: "질문 하나가 큐브의 한 단계입니다. 모든 답은 샌드박스에서 실시간으로 확인할 수 있습니다.",
+  qLead: "질문 하나가 큐브의 한 단계입니다. 모든 답은 샌드박스에서 직접 확인할 수 있습니다.",
   questions: [
     [
       "위임인은 누구인가요?",
-      "두 기관이 IVMS101 위임인·수취인 정보를 주고받고, principalRef가 HSK에 기록됩니다.",
-      "S1 · 감독기관 보기",
+      "두 기관이 IVMS101 송신인·수취인 정보를 주고받고, principalRef가 HSK에 기록됩니다.",
+      "S1 · 규제 당국 조회",
     ],
     [
       "에이전트는 무엇을 할 수 있나요?",
       "위임인이 서명한 AgentAuthority 위임장(목적, 한도, 자산, 관할, 만료)이 트래블룰 봉투 안에 담겨 이동하고, 두 기관이 검증합니다.",
       "S1 · S5 추가 승인",
     ],
-    ["누구의 지시인가요?", "승인 시점에 authorityHash를, 정산 시점에 approvalsHash(사람의 승인)를 기록합니다.", "증빙"],
+    [
+      "누구의 지시인가요?",
+      "사전 승인 시점에 authorityHash를, 정산 시점에 approvalsHash(사람의 승인)를 기록합니다.",
+      "증빙",
+    ],
     [
       "제재 적중의 책임은 누구에게 있나요?",
       "서명 전에 두 기관이 모두 심사하고, 적중을 찾은 기관이 거절을 HSK에 기록합니다.",
@@ -175,7 +179,7 @@ const ko: typeof en = {
     ],
     [
       "권한은 어떻게 회수하나요?",
-      "참여 서명 서비스는 서명·제출 전에 레지스트리 상태를 확인합니다. 이미 발급한 토큰 서명은 회수할 수 없습니다.",
+      "참여 서명 서비스는 서명·제출 전에 레지스트리 동결 상태를 다시 확인하고, 중단까지 걸린 시간을 측정합니다. 이미 발급한 토큰 서명은 회수할 수 없습니다.",
       "S4",
     ],
   ],

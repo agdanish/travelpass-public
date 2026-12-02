@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1114" width="760" height="1114" role="img" aria-labelledby="t d"><title id="t">TravelPass payment lifecycle</title><desc id="d">Five steps: AI proposes, institutions authorize, wallet signs, HSP settles, TravelPass proves. HSK mainnet records the co-signed clearance or a refusal, and the countersigned settlement; HSP settles test USDC on Ethereum Sepolia.</desc><rect width="760" height="1114" rx="18" fill="#0D0D10"/><text x="32" y="44" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#EDEDF0" text-anchor="start">One agent payment, five accountable steps</text>
+<text x="32" y="72" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">What runs off-chain, what HSP settles, and what HSK Chain mainnet records</text>
+<text x="32" y="106" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#A3A3AD" text-anchor="start">STEP</text>
+<text x="508" y="106" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#A3A3AD" text-anchor="start">RECORD</text>
+<rect x="20" y="120" width="720" height="152" rx="14" fill="#17171C" stroke="#2C2C35"/>
+<circle cx="54" cy="154" r="16" fill="#B794FF"/>
+<text x="54" y="160" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0D0D10" text-anchor="middle">1</text>
+<text x="82" y="160" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#EDEDF0" text-anchor="start">AI proposes</text>
+<text x="82" y="184" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#B794FF" text-anchor="start">Procurement agent (Gemini on the mainnet run)</text>
+<text x="82" y="210" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">Turns an objective into six bounded request</text>
+<text x="82" y="232" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">fields. It never sees or names a payee address</text>
+<text x="82" y="254" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">and cannot sign, pay or approve.</text>
+<rect x="508" y="134" width="220" height="74" rx="10" fill="#24242B" stroke="#A3A3AD" stroke-width="1.5"/>
+<text x="520" y="156" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#A3A3AD" text-anchor="start">OFF-CHAIN</text>
+<text x="520" y="178" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#A3A3AD" text-anchor="start">No record; the proposal</text>
+<text x="520" y="198" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#A3A3AD" text-anchor="start">is only advisory</text>
+<path d="M54 274 L54 288" stroke="#B794FF" stroke-width="2"/><path d="M48 282 L54 290 L60 282" fill="none" stroke="#B794FF" stroke-width="2"/>
+<rect x="20" y="292" width="720" height="206" rx="14" fill="#17171C" stroke="#2C2C35"/>
+<circle cx="54" cy="326" r="16" fill="#B794FF"/>
+<text x="54" y="332" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0D0D10" text-anchor="middle">2</text>
+<text x="82" y="332" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#EDEDF0" text-anchor="start">Institutions authorize</text>
+<text x="82" y="356" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#B794FF" text-anchor="start">Sending and receiving institutions</text>
+<text x="82" y="382" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">Exchange encrypted Travel Rule data and screen</text>
+<text x="82" y="404" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">both parties. Each then signs consent to the</text>
+<text x="82" y="426" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">exact payee, amount, token, chain and nonce.</text>
+<rect x="508" y="306" width="220" height="74" rx="10" fill="#2A1F45" stroke="#B794FF" stroke-width="1.5"/>
+<text x="520" y="328" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#B794FF" text-anchor="start">HSK MAINNET</text>
+<text x="520" y="350" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#B794FF" text-anchor="start">Clearance co-signed by</text>
+<text x="520" y="370" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#B794FF" text-anchor="start">both institutions</text>
+<rect x="508" y="390" width="220" height="94" rx="10" fill="#3A1C1A" stroke="#F97066" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="520" y="412" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#F97066" text-anchor="start">OR REFUSAL</text>
+<text x="520" y="434" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#F97066" text-anchor="start">Stopped before the</text>
+<text x="520" y="454" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#F97066" text-anchor="start">payer signs (S2</text>
+<text x="520" y="474" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#F97066" text-anchor="start">recorded on mainnet)</text>
+<path d="M54 500 L54 514" stroke="#B794FF" stroke-width="2"/><path d="M48 508 L54 516 L60 508" fill="none" stroke="#B794FF" stroke-width="2"/>
+<rect x="20" y="518" width="720" height="174" rx="14" fill="#17171C" stroke="#2C2C35"/>
+<circle cx="54" cy="552" r="16" fill="#B794FF"/>
+<text x="54" y="558" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0D0D10" text-anchor="middle">3</text>
+<text x="82" y="558" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#EDEDF0" text-anchor="start">Wallet signs</text>
+<text x="82" y="582" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#B794FF" text-anchor="start">Separate payer-signer process</text>
+<text x="82" y="608" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">Holds the payer key; the coordinator does not.</text>
+<text x="82" y="630" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">Signs only when both consents, the on-chain</text>
+<text x="82" y="652" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">clearance and the owner's approval of that</text>
+<text x="82" y="674" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">exact payment verify.</text>
+<rect x="508" y="532" width="220" height="74" rx="10" fill="#24242B" stroke="#A3A3AD" stroke-width="1.5"/>
+<text x="520" y="554" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#A3A3AD" text-anchor="start">OFF-CHAIN</text>
+<text x="520" y="576" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#A3A3AD" text-anchor="start">One authorization per</text>
+<text x="520" y="596" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#A3A3AD" text-anchor="start">clearance record</text>
+<path d="M54 694 L54 708" stroke="#B794FF" stroke-width="2"/><path d="M48 702 L54 710 L60 702" fill="none" stroke="#B794FF" stroke-width="2"/>
+<rect x="20" y="712" width="720" height="130" rx="14" fill="#17171C" stroke="#2C2C35"/>
+<circle cx="54" cy="746" r="16" fill="#B794FF"/>
+<text x="54" y="752" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0D0D10" text-anchor="middle">4</text>
+<text x="82" y="752" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#EDEDF0" text-anchor="start">HSP settles</text>
+<text x="82" y="776" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#B794FF" text-anchor="start">HashKey HSP Agentic Payment (MCP + Gateway)</text>
+<text x="82" y="802" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">Executes the x402 v2, EIP-3009 payment after</text>
+<text x="82" y="824" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">HSP's two human approvals.</text>
+<rect x="508" y="726" width="220" height="74" rx="10" fill="#11312D" stroke="#2DD4BF" stroke-width="1.5"/>
+<text x="520" y="748" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#2DD4BF" text-anchor="start">ETHEREUM SEPOLIA</text>
+<text x="520" y="770" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#2DD4BF" text-anchor="start">Test USDC transfer</text>
+<text x="520" y="790" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#2DD4BF" text-anchor="start">through HSP QA</text>
+<path d="M54 844 L54 858" stroke="#B794FF" stroke-width="2"/><path d="M48 852 L54 860 L60 852" fill="none" stroke="#B794FF" stroke-width="2"/>
+<rect x="20" y="862" width="720" height="174" rx="14" fill="#17171C" stroke="#2C2C35"/>
+<circle cx="54" cy="896" r="16" fill="#B794FF"/>
+<text x="54" y="902" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#0D0D10" text-anchor="middle">5</text>
+<text x="82" y="902" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#EDEDF0" text-anchor="start">TravelPass proves</text>
+<text x="82" y="926" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#B794FF" text-anchor="start">Ledger and portable proof bundle</text>
+<text x="82" y="952" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">Re-reads the receipt over public RPC. The</text>
+<text x="82" y="974" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">settlement is recorded only with the receiving</text>
+<text x="82" y="996" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">institution's countersignature. Anyone can</text>
+<text x="82" y="1018" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#A3A3AD" text-anchor="start">re-check the bundle against public chains.</text>
+<rect x="508" y="876" width="220" height="94" rx="10" fill="#2A1F45" stroke="#B794FF" stroke-width="1.5"/>
+<text x="520" y="898" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#B794FF" text-anchor="start">HSK MAINNET</text>
+<text x="520" y="920" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#B794FF" text-anchor="start">Settlement</text>
+<text x="520" y="940" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#B794FF" text-anchor="start">countersigned by the</text>
+<text x="520" y="960" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="500" fill="#B794FF" text-anchor="start">receiving institution</text>
+<text x="32" y="1062" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A3A3AD" text-anchor="start">HSK Chain mainnet (chain 177) records clearance, countersigned settlement and refusals.</text>
+<text x="32" y="1082" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#A3A3AD" text-anchor="start">HSP moves test USDC on Ethereum Sepolia, as the organizers' QA setup requires.</text></svg>

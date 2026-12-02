@@ -69,6 +69,7 @@ function LiveReceipt({ id }: { id: string }) {
       <HandsScene
         routePath={`/flows/${encodeURIComponent(id)}`}
         flowLine={f ? `${c.eyebrow} · ${f.scenario} · ${f.id.slice(-8)}` : undefined}
+        anchoredOn={world.data?.mode === "live" ? "hsk" : "sandbox"}
       />
       <Continuation id="receipt" skin="dots" seamFrom="var(--tp-surface)">
         <SectionHead

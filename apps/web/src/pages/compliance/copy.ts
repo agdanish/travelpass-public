@@ -16,22 +16,22 @@ const en = {
   copied: "Copied",
   eyebrow: "Console",
   title: ["Two Institutions,", "One Regulator"],
-  lead: "Everything below is the live node. Freezing an agent, reading a screening result and opening a record are buttons a person presses: nothing here acts on its own, and AI text never freezes, deny-lists or changes a verdict.",
+  lead: "Everything below is read from the running node. Freezing an agent, reading a screening result and opening a record are buttons a person presses: nothing here acts on its own, and AI text never freezes, deny-lists or changes a verdict.",
   watchEyebrow: "Watchlist",
   watchTitle: ["Who Is Stopped,", "and Why"],
   watchLead:
     "Read from the registry and the ledger (HSK Chain, or the local chain in the sandbox), not from a list kept on this page.",
   denyTitle: "Deny List",
-  denyHint: "Agents the regulator has deny-listed. A payment to one is refused before anything is signed.",
+  denyHint: "Agents the regulator has deny-listed. A payment to one is refused before the payer signs.",
   denyNone: "No agent is deny-listed.",
   frozenTitle: "Frozen",
   frozenHint:
-    "Frozen agents are refused at the next controlled signing/submission check. Issued token signatures cannot be recalled.",
+    "Frozen agents are refused at the next controlled signing or submission check. Issued token signatures cannot be recalled.",
   frozenNone: "No agent is frozen.",
   frozenAt: "frozen",
   alertsTitle: "Alerts",
   alertsHint: "Payments the ledger recorded as refused or voided, with the reason code.",
-  alertsNone: "No payment has been refused yet.",
+  alertsNone: "No payment has been refused or voided yet.",
   gateEyebrow: "Human Gate",
   gateTitle: ["Every Call", "Is a Person's"],
   gateLead: "The console has four kinds of action. Each one waits for a human.",
@@ -42,7 +42,7 @@ const en = {
     ],
     [
       "Screening Result",
-      "Each institution screens before anything is signed. Open a record to see every check, its result and the reason. The checks are deterministic rules over fictional demonstration lists, not a commercial AML or sanctions screening provider.",
+      "Each institution screens before the payer signs. Open a record to see every check, its result and the reason. The checks are deterministic rules over fictional demonstration lists, not a commercial AML or sanctions screening provider.",
     ],
     [
       "Regulator View",
@@ -54,7 +54,7 @@ const en = {
   staticEyebrow: "Static Site",
   staticTitle: "Recorded Snapshot",
   staticLead:
-    "The live console needs the node service, so freezing and record access are switched off here. These are the numbers from the run recorded in proof.json; the badge beside them says whether that run used the sandbox rail or live HSP QA.",
+    "The console needs the node service, so freezing and record access are switched off here. These are the numbers from the run recorded in proof.json; the badge beside them says whether that run used the sandbox rail or live HSP QA.",
   screeningTitle: "Screening Reports",
   screeningNote:
     "Deterministic checks over a fictional deny list and watch-list kept by this prototype. This is a simulation of institutional screening, not an integration with a commercial AML, sanctions or KYC provider.",
@@ -83,7 +83,7 @@ const ko: typeof en = {
   copied: "복사됨",
   eyebrow: "콘솔",
   title: ["두 기관,", "감독기관 하나"],
-  lead: "아래는 모두 실제 노드입니다. 에이전트 동결, 심사 결과 확인, 기록 열기는 사람이 누르는 버튼이며, 이 화면은 스스로 아무것도 하지 않습니다. AI가 쓴 글은 동결, 거래금지 등록, 판정 변경을 하지 못합니다.",
+  lead: "아래는 모두 실행 중인 노드에서 읽어 온 내용입니다. 에이전트 동결, 심사 결과 확인, 기록 열기는 사람이 누르는 버튼이며, 이 화면은 스스로 아무것도 하지 않습니다. AI가 쓴 글은 동결, 거래금지 등록, 판정 변경을 하지 못합니다.",
   watchEyebrow: "감시 목록",
   watchTitle: ["누가 멈췄고,", "왜 멈췄는가"],
   watchLead:
@@ -97,7 +97,7 @@ const ko: typeof en = {
   frozenAt: "동결 시각",
   alertsTitle: "경보",
   alertsHint: "원장에 거절 또는 무효로 기록된 결제와 사유 코드입니다.",
-  alertsNone: "아직 거절된 결제가 없습니다.",
+  alertsNone: "아직 거절되거나 무효 처리된 결제가 없습니다.",
   gateEyebrow: "사람의 결정",
   gateTitle: ["모든 결정은", "사람의 몫"],
   gateLead: "콘솔의 동작은 네 가지이며, 모두 사람을 기다립니다.",
@@ -123,7 +123,7 @@ const ko: typeof en = {
   staticEyebrow: "정적 사이트",
   staticTitle: "기록된 스냅샷",
   staticLead:
-    "실시간 콘솔은 노드 서비스가 필요해서 동결과 기록 열람은 여기서 꺼져 있습니다. 아래는 proof.json에 기록된 실행의 수치이며, 옆의 표시가 그 실행이 샌드박스 결제망인지 라이브 HSP QA인지 알려 줍니다.",
+    "콘솔은 노드 서비스가 필요해서 동결과 기록 열람은 여기서 꺼져 있습니다. 아래는 proof.json에 기록된 실행의 수치이며, 옆의 표시가 그 실행이 샌드박스 결제망인지 라이브 HSP QA인지 알려 줍니다.",
   screeningTitle: "심사 보고서",
   screeningNote:
     "이 프로토타입이 보관하는 가상의 거래금지 목록과 감시 목록에 대한 결정적 검사입니다. 기관 심사를 모사한 것이며 상용 AML, 제재, KYC 업체와 연동한 것이 아닙니다.",

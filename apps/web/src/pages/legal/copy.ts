@@ -77,7 +77,7 @@ export const LG: Record<Lang, LegalCopy> = {
         {
           id: "sandbox",
           title: "A Sandbox",
-          text: "The demo runs on a simulated payment rail, and every institution, company and person in it is fictional. Anything that is real is labelled as real, with its network, on the Proof page.",
+          text: "The demo runs on a simulated payment rail, and every institution, company and person in it is fictional. Anything that is real is labelled as real, with its network: the 25 Nov 2026 HSK testnet snapshot on the Proof page and the 2 Dec 2026 HSK mainnet runs on the Reviewer Path.",
         },
         {
           id: "compliance",
@@ -293,12 +293,12 @@ export const LG: Record<Lang, LegalCopy> = {
         {
           id: "sandbox",
           title: "샌드박스",
-          text: "데모는 모의 결제망에서 동작하며, 등장하는 모든 기관, 회사, 인물은 가상입니다. 실제인 것은 실제라고 표시하고, 어느 네트워크인지 증빙 페이지에 밝힙니다.",
+          text: "데모는 모의 결제망에서 동작하며, 등장하는 모든 기관, 회사, 인물은 가상입니다. 실제인 것은 실제라고 네트워크와 함께 표시합니다. 2026년 11월 25일의 HSK 테스트넷 스냅샷은 증빙 페이지에, 2026년 12월 2일의 HSK 메인넷 실행은 심사자 경로에 있습니다.",
         },
         {
           id: "compliance",
           title: "법적 준수가 아님",
-          text: "TravelPass는 프로토타입이자 참조 설계입니다. 감사를 받지 않았고 인가도 없으며, 사용한다고 해서 트래블 룰이나 다른 규정을 준수하게 되지 않습니다. 여기 있는 어떤 내용도 법률, 세무, 투자 자문이 아닙니다.",
+          text: "TravelPass는 프로토타입이자 참조 설계입니다. 감사를 받지 않았고 인가도 없으며, 사용한다고 해서 트래블룰이나 다른 규정을 준수하게 되지 않습니다. 여기 있는 어떤 내용도 법률, 세무, 투자 자문이 아닙니다.",
         },
         {
           id: "sources",
@@ -375,7 +375,7 @@ export const LG: Record<Lang, LegalCopy> = {
         {
           id: "node",
           title: "직접 실행하는 노드에서",
-          text: "데모 노드는 실행하는 컴퓨터의 로컬 SQLite 파일에 상태를 저장합니다. 결제 흐름과 이벤트, 승인, 트래블 룰 세션, HSP 호출, 체인 트랜잭션, 사용한 논스, 한도 집계, 규제 당국 열람 기록, 기록된 HSP 결제입니다. 데모에서는 모두 가상의 기관에 관한 내용입니다. 라이브 HSP 또는 체인 실행이 의도적으로 보내는 것 외에는 그 컴퓨터를 벗어나지 않습니다.",
+          text: "데모 노드는 실행하는 컴퓨터의 로컬 SQLite 파일에 상태를 저장합니다. 결제 흐름과 이벤트, 승인, 트래블룰 세션, HSP 호출, 체인 트랜잭션, 사용한 논스, 한도 집계, 규제 당국 열람 기록, 기록된 HSP 결제입니다. 데모에서는 모두 가상의 기관에 관한 내용입니다. 라이브 HSP 또는 체인 실행이 의도적으로 보내는 것 외에는 그 컴퓨터를 벗어나지 않습니다.",
         },
         {
           id: "chain",
@@ -452,7 +452,7 @@ export const LG: Record<Lang, LegalCopy> = {
         {
           id: "sources",
           name: "규제 자료",
-          what: "한국과 홍콩 트래블 룰에 관한 공개 규정과 가이드.",
+          what: "한국과 홍콩 트래블룰에 관한 공개 규정과 가이드.",
           licence: "각 소유자의 약관",
           note: "규제 지도에 이름, 번호, 날짜와 함께 적었습니다.",
         },
