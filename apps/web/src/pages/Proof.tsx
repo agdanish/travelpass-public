@@ -1,4 +1,4 @@
-import { STATIC, useJson } from "../api";
+import { DEMO, STATIC, useJson } from "../api";
 import { explorerTx } from "../explorer";
 import { useI18n } from "../i18n";
 import { href } from "../router";
@@ -47,12 +47,12 @@ export default function ProofPage() {
   const rail: Tone = p?.mode.startsWith("live") ? "real" : "simulated";
   return (
     <div style={SCENE_VARS}>
-      <FacetScene modeLabel={p ? `${STATIC ? `${c.recorded} · ` : ""}${p.mode}` : undefined} />
+      <FacetScene modeLabel={p ? `${STATIC || DEMO ? `${c.recorded} · ` : ""}${p.mode}` : undefined} />
       <Continuation id="evidence" skin="glass" seamFrom="#050507">
         <SectionHead eyebrow={c.judgeEyebrow} title={c.judgeTitle} lead={c.judgeLead} />
         <Reveal className="mt-5 flex flex-wrap items-center gap-2">
           <Badge tone="neutral" icon={false}>
-            {STATIC ? c.recorded : c.live}
+            {STATIC || DEMO ? c.recorded : c.live}
           </Badge>
           {p && <Badge tone={rail}>{p.mode}</Badge>}
           {p && (

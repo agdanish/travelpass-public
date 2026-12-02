@@ -1,6 +1,6 @@
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { type MouseEvent, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { STATIC, useJson } from "../api";
+import { DEMO, STATIC, useJson } from "../api";
 import { type Key, useI18n } from "../i18n";
 import { href, type Match, ROUTES, RouteProvider, replaceHash, retryPage, useTargetRoute } from "../router";
 import { scrollToId, useMotion } from "../scene/motion";
@@ -19,6 +19,28 @@ import { TopNav } from "./TopNav";
 const BASE = import.meta.env.BASE_URL;
 const LANDING = href("/landing");
 const BUIDL = "https://dorahacks.io/build/51746";
+
+/**
+ * Browser demo (Pages build) only: one line under the header on every page, so a simulated run is never mistaken for the
+ * recorded live evidence. Payments here replay the real sandbox node in the browser (src/demo/engine.ts).
+ */
+function DemoStrip() {
+  const { lang } = useI18n();
+  const ko = lang === "ko";
+  return (
+    <div
+      className="border-t border-line bg-surface/80 px-(--tp-gutter) py-1 text-center text-caption text-fg-muted"
+      data-testid="demo-strip"
+    >
+      {ko
+        ? "브라우저 데모: 실제 샌드박스 엔진 기록을 브라우저에서 재생합니다 (모의 결제, 실제 자금·체인 없음). 실제 메인넷 증빙: "
+        : "Browser demo: payments replay the real sandbox engine in your browser (simulated rail, no real money or chain). Real HSK mainnet evidence: "}
+      <a className="underline underline-offset-2 hover:text-fg" href={href("/judge")}>
+        {ko ? "심사 경로" : "Judge path"}
+      </a>
+    </div>
+  );
+}
 const SOURCE = "https://github.com/agdanish/travelpass-public";
 
 /** Views that show testnet evidence (the proof snapshot, the audit log, a receipt, a verification): the chip may say "live" there. */
@@ -185,7 +207,7 @@ export function Shell() {
             </a>
             <TopNav items={items} current={currentPath} />
             <div className="ml-auto flex shrink-0 items-center gap-1.5">
-              <ModeChip mode={mode} recorded={STATIC} onProof={def.path === "/proof"} />
+              <ModeChip mode={mode} recorded={STATIC || DEMO} onProof={def.path === "/proof"} />
               <button
                 type="button"
                 className="tp-hbtn size-9 max-lg:size-11"
@@ -212,6 +234,7 @@ export function Shell() {
               </button>
             </div>
           </div>
+          {DEMO && <DemoStrip />}
         </header>
       </div>
       {menuOpen && <MobileMenu items={items} current={currentPath} onClose={closeMenu} />}

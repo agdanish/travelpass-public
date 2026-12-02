@@ -17,6 +17,8 @@ const en = {
     "Five scenarios run end to end on the sandbox rail: the happy path, a deny-listed vendor, a tampered payee, an over-limit step-up and a structuring attempt. A human approves before signing and again before submitting.",
   consoleLeadLive:
     "Five scenarios run end to end against HashKey HSP QA with test tokens: the happy path, a deny-listed vendor, a tampered payee, an over-limit step-up and a structuring attempt. A human approves before signing and again before submitting, and each approval authorizes a real test-network payment.",
+  consoleLeadDemo:
+    "Five runs, replayed in your browser from the real sandbox engine: the happy path, a deny-listed vendor, a tampered payee, the receiving institution freezing its agent, and an AI procurement objective. You approve before signing and again before submitting; Decline takes the branch the engine produced for a decline.",
   runFailed: "The node refused to start the scenario",
   staticTitle: "Recorded Snapshot",
   staticEyebrow: "Static Site",
@@ -47,6 +49,8 @@ const ko: typeof en = {
     "다섯 가지 시나리오가 샌드박스 결제망에서 끝까지 실행됩니다. 정상 흐름, 거래금지 판매자, 변조된 수취인, 한도 초과 추가 승인, 분할 결제 시도입니다. 서명 전과 제출 전에 사람이 승인합니다.",
   consoleLeadLive:
     "다섯 가지 시나리오가 테스트 토큰으로 HashKey HSP QA에 대해 끝까지 실행됩니다. 정상 흐름, 거래금지 판매자, 변조된 수취인, 한도 초과 추가 승인, 분할 결제 시도입니다. 서명 전과 제출 전에 사람이 승인하며, 각 승인은 실제 테스트 네트워크 결제를 승인합니다.",
+  consoleLeadDemo:
+    "실제 샌드박스 엔진 기록을 브라우저에서 재생하는 다섯 가지 실행: 정상 흐름, 거래금지 판매자, 변조된 수취인, 수취 기관의 에이전트 동결, AI 조달 목표. 서명 전과 제출 전에 직접 승인하며, 거절하면 엔진이 거절 시 실제로 만든 경로를 따릅니다.",
   runFailed: "노드가 시나리오 시작을 거부했습니다",
   staticTitle: "기록된 스냅샷",
   staticEyebrow: "정적 사이트",

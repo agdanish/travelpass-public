@@ -2,6 +2,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export const STATIC = import.meta.env.VITE_STATIC === "1";
 export const API = ((import.meta.env.VITE_API_BASE as string | undefined) ?? "").replace(/\/$/, "");
+/**
+ * Browser demo (Pages build): the same pages and API calls, answered in the browser by replays of the real sandbox
+ * node (src/demo/engine.ts). Simulated payment rail; the shell labels it on every page.
+ */
+export const DEMO = import.meta.env.VITE_DEMO === "1";
+const demo = () => import("./demo/engine").then((m) => m.demoEngine());
 
 export type Bi = { en: string; ko: string };
 export type FlowEvent = {
@@ -127,12 +133,23 @@ export const tokens = {
 };
 
 export async function get<T>(path: string): Promise<T> {
+  if (DEMO) {
+    const r = await (await demo()).handle("GET", path, undefined);
+    if (r.status >= 400) throw new Error(`${r.status} ${JSON.stringify(r.json)}`);
+    return r.json as T;
+  }
   const res = await fetch(`${API}${path}`);
   if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
   return (await res.json()) as T;
 }
 
 export async function post<T>(path: string, body: unknown, token?: string): Promise<T> {
+  if (DEMO) {
+    const r = await (await demo()).handle("POST", path, body);
+    const json = r.json as T & { error?: string };
+    if (r.status >= 400) throw Object.assign(new Error(json.error ?? `HTTP ${r.status}`), { status: r.status });
+    return json;
+  }
   const res = await fetch(`${API}${path}`, {
     method: "POST",
     headers: { "content-type": "application/json", ...(token ? { authorization: `Bearer ${token}` } : {}) },
@@ -170,6 +187,17 @@ export function useEvents(onEvent: (e: FlowEvent) => void) {
   cb.current = onEvent;
   useEffect(() => {
     if (STATIC) return;
+    if (DEMO) {
+      let off: (() => void) | undefined;
+      let gone = false;
+      void demo().then((e) => {
+        if (!gone) off = e.subscribe((ev) => cb.current(ev)) as () => void;
+      });
+      return () => {
+        gone = true;
+        off?.();
+      };
+    }
     const es = new EventSource(`${API}/api/events`);
     es.onmessage = (m) => {
       try {

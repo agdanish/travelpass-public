@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:site": "VITE_STATIC=1 vite build --outDir dist-site --base ./",
+    "build:demo": "VITE_DEMO=1 vite build --outDir dist-demo --base ./",
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },

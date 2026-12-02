@@ -76,6 +76,7 @@
     "release:digest": "tsx scripts/release-digest.ts",
     "release:reproduce": "tsx scripts/release-reproduce.ts",
     "site:build": "pnpm --filter @travelpass/web build:site",
+    "demo:site": "pnpm --filter @travelpass/web build:demo",
     "verify:blockscout": "tsx scripts/verify-blockscout.ts",
     "build": "pnpm typecheck && pnpm contracts:build && pnpm web:build",
     "test:e2e": "playwright test",

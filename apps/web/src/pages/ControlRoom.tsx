@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { STATIC, useJson } from "../api";
+import { DEMO, STATIC, useJson } from "../api";
 import { useI18n } from "../i18n";
 import { href, useRoute } from "../router";
 import { scrollToId } from "../scene/motion";
@@ -47,7 +47,7 @@ function LiveRoom() {
         <SectionHead
           eyebrow={c.consoleEyebrow}
           title={c.consoleTitle}
-          lead={w?.mode === "live" ? c.consoleLeadLive : c.consoleLead}
+          lead={w?.mode === "live" ? c.consoleLeadLive : DEMO ? c.consoleLeadDemo : c.consoleLead}
         />
         <div className="mt-8">
           <ConsoleView c={room} />

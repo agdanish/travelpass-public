@@ -2,6 +2,7 @@ import { ArrowLeftRight, Bot, Landmark } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   type Approval,
+  DEMO,
   type FlowEvent,
   type FlowRow,
   get,
@@ -54,7 +55,26 @@ export const SCENARIOS = [
     ko: "1.00 USD 위임 초과 2.00 USD - 1회 추가 승인",
   },
   { id: "S5b", en: "Four 0.30 USD slices in seconds - STRUCTURING", ko: "몇 초 만에 0.30 USD 4건 - 분할 결제 탐지" },
+  {
+    id: "VETO",
+    en: "Receiving institution freezes its agent - the payment is refused",
+    ko: "수취 기관이 자사 에이전트 동결 - 결제 거절",
+  },
+  {
+    id: "PROCURE",
+    en: "AI procurement - a plain-language objective becomes a bounded purchase",
+    ko: "AI 조달 - 자연어 목표가 한도 내 구매로",
+  },
 ] as const;
+
+/**
+ * Buttons on the console. The browser demo offers the runs captured from the real sandbox node: S5 and S5b (domestic,
+ * same-institution payments) are left out because the payer signer requires two distinct institutions and voids them.
+ * The node itself takes no VETO scenario (a freeze is done on /institutions) and starts PROCURE from /api/flows/objective.
+ */
+const RUNNABLE = SCENARIOS.filter((s) =>
+  DEMO ? ["S1", "S2", "S3", "VETO", "PROCURE"].includes(s.id) : !["VETO", "PROCURE"].includes(s.id),
+);
 
 /** The human gate: a non-modal sheet with exactly what will be signed or submitted. Its body is shared with /approvals. */
 function ApprovalDrawer({ approval, onDone }: { approval: Approval; onDone: () => void }) {
@@ -323,7 +343,7 @@ export function ConsoleView({ c }: { c: ConsoleState }) {
         <div className="min-w-0 space-y-4">
           <Card title={t("scenarios")}>
             <ul className="space-y-3">
-              {SCENARIOS.map((s) => (
+              {RUNNABLE.map((s) => (
                 <li key={s.id} className="flex items-start gap-3">
                   <Button variant="tonal" size="sm" className="shrink-0" disabled={busy} onClick={() => void run(s.id)}>
                     {t("run")} {s.id}
@@ -349,6 +369,10 @@ export function ConsoleView({ c }: { c: ConsoleState }) {
                     type="button"
                     onClick={() => setSelected(f.id)}
                     aria-current={selected === f.id ? "true" : undefined}
+                    data-flow={f.id}
+                    data-scenario={f.scenario}
+                    data-state={f.state}
+                    data-reason={f.reason ?? ""}
                     className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-body-sm transition-colors duration-150 hover:bg-hover ${selected === f.id ? "bg-hover" : ""}`}
                   >
                     <span className="font-mono text-code text-fg-muted">{f.scenario}</span>

@@ -52,6 +52,10 @@ jobs:
       - name: E2E static site project
         if: ${{ !cancelled() }}
         run: pnpm exec playwright test -c playwright.ui.config.ts --project static
+      # The bundle GitHub Pages serves (browser demo engine), under the /travelpass-public/ sub-path.
+      - name: E2E Pages demo project
+        if: ${{ !cancelled() }}
+        run: pnpm exec playwright test -c playwright.ui.config.ts --project demo
       # Release validation: the checkout is exactly the pushed commit, the evidence manifest verifies, and the OCI
       # controller completes its simulated end-to-end run. Emits a sanitized attestation of the exact commit.
       - name: Release identity, evidence check and controller simulation
