@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/logo/travelpass-lockup-tagline-dark.svg" />
-    <img src="brand/logo/travelpass-lockup-tagline-light.svg" alt="TravelPass - Know-Your-Agent Travel Rule for HSP" width="420" />
-  </picture>
+  <img src="brand/logo/travelpass-lockup-card.png" alt="TravelPass - Know-Your-Agent Travel Rule for HSP. Records on HSK mainnet (chain 177); HSP settles on Ethereum Sepolia." width="460" />
 </p>
 
 <h1 align="center">TravelPass</h1>
