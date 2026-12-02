@@ -13,7 +13,7 @@ No agent has re-read the official pages since 30 Nov, and organizer updates gove
 
 > **HSK mainnet deployment is DONE (2 Dec 2026).** TravelPassRegistry `0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9` and ComplianceLedger `0x5442BB241037057Ea47B2D5f1512413857C1e53d` on chain 177, deployed from commit `b02322b` ([`deployments/177.json`](../../deployments/177.json)); manifest entry `e09-mainnet-run` is `verified`. The official rule: "Teams selected for the demo must deploy their smart contracts to HSK Chain Mainnet" and "Winning teams must deploy their projects on HSK Chain mainnet to claim a prize."
 >
-> Q18 says mainnet is **not** required to *submit*, and testnet is allowed. The mainnet S1 (AI-driven, HSP QA payment), S2 refusal and S3 cancellation ran on 2 Dec ([2 Dec live evidence](../proof/live-2026-12-02/README.md)). Remaining limit: the ComplianceLedger is not source-verified on Blockscout (HTTP 413); the registry is.
+> Q18 says mainnet is **not** required to *submit*, and testnet is allowed. The mainnet S1 (AI-driven, HSP QA payment), S2 refusal and S3 cancellation ran on 2 Dec ([2 Dec live evidence](../proof/live-2026-12-02/README.md)). Both mainnet contracts are source-verified on Blockscout (2 Dec; the earlier HTTP 413 was resolved).
 
 ## A. Competition rules
 
@@ -38,9 +38,9 @@ The form asks: "Please provide a demo video and a Git link so we can better unde
 |---|---|---|---|
 | B1 | BUIDL entry exists (BUIDL 51746) | **UNVERIFIED** | `docs/MEMORY.md` (24 Nov): draft under Track 2, "Under Review", placeholder text. **`https://dorahacks.io/build/51746` returned 404 on 28 Nov** (`GATES.md`, handover §9). The owner must open it logged in and confirm it exists, is under Track 2 and is editable |
 | B2 | Basic project information (title, tagline, description, team) | **DONE** (text) / **OWNER** (paste) | `docs/submission/DORAHACKS_SUBMISSION.md`. Use the MAINNET-ENHANCED evidence paragraph (filled 2 Dec) |
-| B3 | **Git link** that judges can open | **OWNER · IN PROGRESS** | Source repo `agdanish/travelpass` is **private**. The sanitized export is being published to the **new** public repo https://github.com/agdanish/travelpass-public. Plan (`docs/release/PUBLIC_RELEASE_PLAN_2026-12-02.md`); never flip the private repo. The export stands alone (fixed in `db69ca0`; Linux clean-room run 2 Dec 07:15 UTC) and includes `docs/submission/*` and `docs/evidence-catalogue/*`; it is published only after the owner approves its digest |
+| B3 | **Git link** that judges can open | **DONE (2 Dec); refresh pending owner approval** | Source repo `agdanish/travelpass` stays **private**. The sanitized export is published at the **new** public repo https://github.com/agdanish/travelpass-public; a newer export awaits the owner's digest approval. Plan (`docs/release/PUBLIC_RELEASE_PLAN_2026-12-02.md`); never flip the private repo. The export stands alone (fixed in `db69ca0`; Linux clean-room run 2 Dec 07:15 UTC) and includes `docs/submission/*` and `docs/evidence-catalogue/*`; it is published only after the owner approves its digest |
 | B4 | **Demo video** URL | **OWNER · NOT DONE** | Script `docs/submission/DEMO_SCRIPT_3MIN.md`. Gates G1–G4 passed on 2 Dec, so record Tape M. No length limit is published; plan for ≤ 3:00 |
-| B5 | Website / Pages | **PENDING** (on B3) | Planned at https://agdanish.github.io/travelpass-public/. `pages.yml` runs only on a public repo's `main` (`pnpm site:build`). Optional per Q31, but `#/judge` is the fastest judge path |
+| B5 | Website / Pages | **DONE (2 Dec)** | Live at https://agdanish.github.io/travelpass-public/. `pages.yml` runs only on a public repo's `main` (`pnpm site:build`). Optional per Q31, but `#/judge` is the fastest judge path |
 | B6 | All links open logged out | **PENDING** (on B3–B5) | Open repo, video, `#/judge` and `#/proof` in a private window (FC-26) |
 | B7 | README CI badge | **OWNER** | It points at the private repo (U1). Repoint it to the public repo, or drop it |
 | B8 | README BUIDL link `https://dorahacks.io/build/51746` | **UNVERIFIED** | Same as B1 (U2) |
@@ -60,10 +60,10 @@ The form asks: "Please provide a demo video and a Git link so we can better unde
 | Gate | Status at writing | Owner action |
 |---|---|---|
 | G1 live S1 on the current release (`s1-testnet` → `audit` → `proof`) | **DONE** (2 Dec): testnet S1 settled, proof 31/31 full; mainnet S1 settled, proof 31/31 full | None ([live evidence](../proof/live-2026-12-02/README.md)) |
-| G2 mainnet | **DONE** (hard gate above) | None. ComplianceLedger source verification still open (HTTP 413) |
+| G2 mainnet | **DONE** (hard gate above) | None. Both mainnet contracts source-verified on Blockscout (2 Dec) |
 | G3 live S2 (payer institution's deny-list refusal) and S3 (coordinator cancellation) | **DONE** (2 Dec) on mainnet and testnet: S2 refused `DENYLIST_BENEFICIARY` with a refusal record on each ledger; S3 refused `PAYEE_MISMATCH`, no ledger record. Neither is the receiving-institution veto, which is shown by tests only | None |
 | G4 AI-driven live payment | **DONE** (2 Dec): mainnet S1 and `ai-procure-testnet`, each `payment-safe`, proof 31/31 full. Gemini chose the same supplier the default weights pick | None |
-| G5 published full-assurance bundle | **DONE** in the repository: [`mainnet-s1-ai-bundle.json`](../proof/live-2026-12-02/mainnet-s1-ai-bundle.json), v4, 31/31 full, verified on the VM, from a clean clone and on a different machine and network | Anonymously reachable once the public repository is live (B3) |
+| G5 published full-assurance bundle | **DONE** in the repository: [`mainnet-s1-ai-bundle.json`](../proof/live-2026-12-02/mainnet-s1-ai-bundle.json), v4, 31/31 full, verified with the CLI on the VM, from a clean clone and by a 2 Dec audit run on another machine | Anonymously reachable in the public repository (B3) |
 
 ## E. Cannot be verified by any agent (owner must check)
 

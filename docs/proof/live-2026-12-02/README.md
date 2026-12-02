@@ -56,6 +56,8 @@ LEDGER_NETWORK=hsk-mainnet pnpm proof:verify \
   --owner-approver 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521
 ```
 
+A recorded run of exactly these commands from a machine other than the operator's VM (an ephemeral cloud container with no TravelPass key, 2 Dec 2026): [`verify-separate-machine-2026-12-02.txt`](./verify-separate-machine-2026-12-02.txt), 31/31 checks with full assurance for all three bundles.
+
 For the testnet bundles, use `LEDGER_NETWORK=hsk-testnet`. The verifier reads HSK and Sepolia through public RPCs. It trusts only `deployments/<chain>.json`, never addresses taken from the bundle. Change any byte of a bundle and it fails.
 
 ## Model run

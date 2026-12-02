@@ -1,6 +1,6 @@
 # DoraHacks BUIDL 51746: paste-ready submission fields
 
-**Status: prepared text only. Nothing has been submitted or uploaded; the public repository is being published.** Prepared 2 Dec 2026 on branch `submission/final-package` (base `f50e57a`). Deadline: **3 Dec 2026 04:00 UTC = 09:30 IST = 13:00 KST**; late submissions are rejected (`docs/research/official-recheck-2026-11-28.md`, Deadline row). Internal target: 2 Dec 22:00 IST.
+**Status: prepared text only. Nothing has been submitted or uploaded by this document; the public repository https://github.com/agdanish/travelpass-public and the site https://agdanish.github.io/travelpass-public/ are live (2 Dec).** Prepared 2 Dec 2026 on branch `submission/final-package` (base `f50e57a`). Deadline: **3 Dec 2026 04:00 UTC = 09:30 IST = 13:00 KST**; late submissions are rejected (`docs/research/official-recheck-2026-11-28.md`, Deadline row). Internal target: 2 Dec 22:00 IST.
 
 This file replaces `docs/release/SUBMISSION_DRAFT.md` as the text to paste. The DoraHacks form's exact fields were not visible to any agent (it needs a login; recheck item 6), so the headings below are the usual BUIDL fields. Map them to whatever the form actually shows.
 
@@ -27,7 +27,7 @@ AI proposes. Institutions authorize. Wallets sign. HSP settles. TravelPass prove
 Longer variant (≤ 200 characters):
 
 ```
-Agent payments through HashKey HSP that both regulated institutions approve, exactly, before the payer's wallet signs, then anchor on HSK Chain with a proof anyone can check.
+Agent payments through HashKey HSP where the payer signer signs nothing until both institutions approve the exact transaction, then anchored on HSK Chain with a proof anyone can check.
 ```
 
 ## Field: Track
@@ -80,13 +80,13 @@ Use this variant only if `deployments/177.json` exists in the published reposito
 
 ```
 What is verified, by class:
-- LIVE ON HSK MAINNET, AI-DRIVEN (2 Dec 2026): from a natural-language objective, Gemini gemini-3.5-flash-lite selected the vendor Kowloon, the same supplier the default weights pick (so the run shows the model driving a live payment through every guard, not changing the outcome). Flow 01a23605-e480-7960-ba43-575f27384c99. HSP reported payment-safe, and exactly 500101 raw test USDC settled on Ethereum Sepolia (tx 0xf659bbb20b199f7a53882f15a9b24d43b0e1fe5ffb3635a79c961ef69517f829). The bilateral clearance (0xc853d60c1587ed72e0f0dbdd0324b4ff0f4de20b298f343378fe404c9ce99a16) and the countersigned settlement (0x07cca599bb3b6d3cb69bc9d147cbd47d2ecc18162ce9b555e55dca55e69658ac) are on HSK mainnet (chain 177). Spending audit: 1 matched, 0 unexplained. The v4 proof bundle (docs/proof/live-2026-12-02/mainnet-s1-ai-bundle.json) passes 31/31 checks with full assurance; it was verified on the operator's VM, from a separate clean clone and on a different machine and network.
-- HSK MAINNET (chain 177): TravelPassRegistry 0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9 and ComplianceLedger 0x5442BB241037057Ea47B2D5f1512413857C1e53d, deployed 2 Dec 2026 from commit b02322b (deployments/177.json; explorer https://hsk.blockscout.com). The registry is source-verified on Blockscout; the ComplianceLedger is not (the explorer returned HTTP 413 for the 191 KB upload). HSP payments run on the QA environment (test USDC on Sepolia), which the organizers accept with mainnet contracts (Q25/Q30). HSK records the clearance, refusal and countersigned settlement, not the token transfer.
+- LIVE ON HSK MAINNET, AI-DRIVEN (2 Dec 2026): from a natural-language objective, Gemini gemini-3.5-flash-lite selected the vendor Kowloon, the same supplier the default weights pick (so the run shows the model driving a live payment through every guard, not changing the outcome). Flow 01a23605-e480-7960-ba43-575f27384c99. HSP reported payment-safe, and exactly 500101 raw test USDC settled on Ethereum Sepolia (tx 0xf659bbb20b199f7a53882f15a9b24d43b0e1fe5ffb3635a79c961ef69517f829). The bilateral clearance (0xc853d60c1587ed72e0f0dbdd0324b4ff0f4de20b298f343378fe404c9ce99a16) and the countersigned settlement (0x07cca599bb3b6d3cb69bc9d147cbd47d2ecc18162ce9b555e55dca55e69658ac) are on HSK mainnet (chain 177). Spending audit: 1 matched, 0 unexplained. The v4 proof bundle (docs/proof/live-2026-12-02/mainnet-s1-ai-bundle.json) passes 31/31 checks with full assurance; it was verified with the CLI against public RPCs on the operator's VM, from a separate clean clone, and on 2 Dec by an audit run on another machine (the in-browser verifier runs the 16 offline checks and reports partial assurance).
+- HSK MAINNET (chain 177): TravelPassRegistry 0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9 and ComplianceLedger 0x5442BB241037057Ea47B2D5f1512413857C1e53d, deployed 2 Dec 2026 from commit b02322b (deployments/177.json; explorer https://hsk.blockscout.com). Both contracts are source-verified on Blockscout (registry 2 Dec 09:00 UTC, ComplianceLedger 2 Dec 09:30 UTC). HSP payments run on the QA environment (test USDC on Sepolia), which the organizers accept with mainnet contracts (Q25/Q30). HSK records the clearance, refusal and countersigned settlement, not the token transfer.
 - LIVE REFUSALS ON HSK MAINNET (2 Dec 2026): S2 was refused (DENYLIST_BENEFICIARY) before any signature, with a refusal record on chain 177 (tx 0x7aa4ec4c3fc5cbaf375aa477dac697a80680e75fbfd6a7427471048f211d23d7) signed by the payer's institution (HANGANG-KR) applying the regulator deny list. S3 was refused (PAYEE_MISMATCH) before any signature; it is a coordinator cancellation with no ledger record, not an anchored institutional refusal. Neither is the receiving institution's veto; that remains implemented and tested only. No duplicate payment: the payer sent exactly three USDC transfers on 2 Dec (the three settlements), none during S2 or S3.
-- LIVE ON HSK TESTNET, CURRENT RELEASE (2 Dec 2026, chain 133): S1 and an AI-driven payment settled (each proof bundle 31/31, full assurance); S2 was refused with a refusal record on the ledger (tx 0x3ea829eef9745078c5d1ab4d630027846f71dbb7f8fd8bcce032e910221b8267); S3 was cancelled.
+- LIVE ON HSK TESTNET (2 Dec 2026, chain 133, commit 5d7882c; mainnet ran b02322b): S1 and an AI-driven payment settled (each proof bundle 31/31, full assurance); S2 was refused with a refusal record on the ledger (tx 0x3ea829eef9745078c5d1ab4d630027846f71dbb7f8fd8bcce032e910221b8267); S3 was cancelled.
 - LIVE, HISTORICAL (28 Nov 2026, pre-hardening build): one HSP QA payment, payment-safe, 500051 raw on Sepolia (0xbfa1b4f3f8ce416f26b51dc2b098d84808ec06571868a86288be3b002bd4d563), countersigned on the HSK testnet ledger, audit 1/0, owner-held v4 bundle 30/30.
 - LOCAL SANDBOX: as in the FALLBACK variant (veto, S2/S3, revocation, signer boundary, recovery, tamper rejection, 15-scenario paired experiment).
-- NOT DONE OR NOT CLAIMED: a live run of the receiving institution's veto; Blockscout source verification of the ComplianceLedger; an independent human security review; commercial validation with real institutions. One operator administers all roles on one VM, as separate processes with separate keys.
+- NOT DONE OR NOT CLAIMED: a live run of the receiving institution's veto; Blockscout source verification of the testnet ComplianceLedger; an independent human security review; commercial validation with real institutions. One operator administers all roles on one VM, as separate processes with separate keys.
 ```
 
 ### Honest scope (always paste)
@@ -107,7 +107,7 @@ Suggested tags: `Agent Payments`, `A2A`, `HSP`, `HSK Chain`, `Travel Rule`, `EIP
 
 | Field | Value | Status |
 |---|---|---|
-| Git repository (required: "a demo video and a Git link") | https://github.com/agdanish/travelpass-public | **Being published** as the sanitized export to a **new** public repository (`docs/release/PUBLIC_RELEASE_PLAN_2026-12-02.md`); `agdanish/travelpass` stays private. Check it logged out before submitting |
+| Git repository (required: "a demo video and a Git link") | https://github.com/agdanish/travelpass-public | **Published** (2 Dec) as the sanitized export to a **new** public repository (`docs/release/PUBLIC_RELEASE_PLAN_2026-12-02.md`); `agdanish/travelpass` stays private. Check it logged out before submitting |
 | Demo video | `<VIDEO_URL>` | **Owner action.** Record from `docs/submission/DEMO_SCRIPT_3MIN.md`; upload unlisted or public; check it logged out |
 | Website / judge path | https://agdanish.github.io/travelpass-public/#/judge | Pages site of the public repository; `pages.yml` deploys only from a public repo's `main`. Check it logged out |
 | Proof page | https://agdanish.github.io/travelpass-public/#/proof | Same |
@@ -118,7 +118,7 @@ Suggested tags: `Agent Payments`, `A2A`, `HSP`, `HSK Chain`, `Travel Rule`, `EIP
 | HSK testnet countersigned settlement | https://testnet-explorer.hskchain.net/tx/0xe03dbe752e53fb2371364f0742372674e38e3248ffd5c016cc4bb495948f6fde | Public; same caveat |
 | HSK testnet ledger contract | https://testnet-explorer.hskchain.net/address/0xD37f5c7148B20002E51Dc9b251264073E4AcA069 | Public; not source-verified |
 | HSK mainnet registry | https://hsk.blockscout.com/address/0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9 | Public; source-verified on Blockscout (`deployments/177.json`) |
-| HSK mainnet ledger | https://hsk.blockscout.com/address/0x5442BB241037057Ea47B2D5f1512413857C1e53d | Public; not source-verified (HTTP 413) |
+| HSK mainnet ledger | https://hsk.blockscout.com/address/0x5442BB241037057Ea47B2D5f1512413857C1e53d | Public; source-verified on Blockscout (2 Dec 09:30 UTC) |
 | Sepolia settlement (2 Dec, mainnet S1) | https://sepolia.etherscan.io/tx/0xf659bbb20b199f7a53882f15a9b24d43b0e1fe5ffb3635a79c961ef69517f829 | Public |
 | HSK mainnet clearance | https://hsk.blockscout.com/tx/0xc853d60c1587ed72e0f0dbdd0324b4ff0f4de20b298f343378fe404c9ce99a16 | Public |
 | HSK mainnet countersigned settlement | https://hsk.blockscout.com/tx/0x07cca599bb3b6d3cb69bc9d147cbd47d2ecc18162ce9b555e55dca55e69658ac | Public |

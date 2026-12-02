@@ -34,14 +34,14 @@ The wire slip **plus** the signatory list - exchanged in seconds, before money m
 
 ---
 
-## Six Know-Your-Agent questions → six live answers
+## Six Know-Your-Agent questions → six answers (local tests unless a live run is named)
 
 | Question | Answer | Demo |
 |---|---|---|
 | Who is the principal? | IVMS101 exchanged between institutions | S1 |
 | What may the agent do? | Principal-signed mandate inside the envelope, verified by both | S1 · S5 |
 | Whose instruction? | `authorityHash` + `approvalsHash` on HSK | Proof |
-| Who owns the sanctions hit? | Both screen before signing; refusal anchored | S2 |
+| Who owns the sanctions hit? | Both screen before signing; refusal anchored (live on HSK mainnet, 2 Dec) | S2 |
 | What will it game? | STRUCTURING at machine speed | S5b |
 | How to take it back? | Recheck freezes before controlled signing/submission; issued signatures remain a limit | S4 |
 
@@ -72,7 +72,7 @@ The wire slip **plus** the signatory list - exchanged in seconds, before money m
 ## Why it is real
 
 - HSP Agentic Payment MCP - **all 8 tools implemented, 7 exercised live**, official guide, two human approvals, `merchant_name` attribution
-- Contracts on **HSK testnet 133**; mainnet pending. The current testnet Registry and Ledger are not source-verified (Blockscout `is_verified: false`, 28 Nov); an earlier ledger submission failed with HTTP 413
+- Contracts on **HSK mainnet 177** since 2 Dec (Registry `0xa4fc…38c9`, Ledger `0x5442…e53d`, both source-verified on hsk.blockscout.com) and on HSK testnet 133 (testnet Ledger not source-verified). Mainnet S1 settled 500101 raw HSP QA test USDC on Sepolia; clearance and countersigned settlement on 177; S2 refused on 177
 - Exact current tests, commits and limitations: `docs/release/VALIDATION.md`; historical receipts are not v2 live validation
 - Identity plaintext excluded from chain; selected-record regulator API fails closed, but shared key has broader access
 - Common prototype administrator; separate processes do not establish independent legal entities

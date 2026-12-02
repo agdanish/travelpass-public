@@ -7,7 +7,7 @@ const en = {
   eyebrow: "Reviewer Path · No Install",
   title: "Verify TravelPass in Three Minutes",
   value:
-    "AI agents can initiate payments, but neither institution lets money move unless both approve the exact transaction. HSP settles it; TravelPass produces independently verifiable evidence.",
+    "AI agents can initiate payments, but TravelPass's payer signer signs nothing until both institutions approve the exact transaction. HSP settles it; TravelPass produces evidence anyone can re-check.",
   howToRead:
     "Four sections, each labelled by where its evidence comes from. Nothing on this page initiates a payment or changes any state.",
   labels: {
@@ -21,7 +21,7 @@ const en = {
   steps: ["Live Evidence", "Evidence Register", "Comparison", "Tamper Demo"],
   live: {
     title: "Recorded Live Evidence",
-    lead: "One HSP payment ran through the isolated topology on 28 Nov 2026: a coordinator without the payer key, two separate institution processes and a payer signer that needed a separate owner approval. Open each transaction in its block explorer.",
+    lead: "History: the first testnet run of the isolated topology (28 Nov 2026), kept for reference; the 2 Dec HSK mainnet run is in the hero above and in the evidence register. One HSP payment ran with a coordinator without the payer key, two separate institution processes and a payer signer that needed a separate owner approval. Open each transaction in its block explorer.",
     settlement: "Settlement on Sepolia",
     settlementNote: "Exactly 500051 raw (0.50 USDC including the fee); HSP status payment-safe.",
     attest: "Clearance on HSK Testnet",
@@ -160,7 +160,7 @@ const ko: JudgeCopy = {
   eyebrow: "심사자 경로 · 설치 불필요",
   title: "3분 안에 TravelPass 검증하기",
   value:
-    "AI 에이전트는 결제를 시작할 수 있지만, 두 기관이 정확히 그 거래를 모두 승인하지 않으면 어느 기관도 자금 이동을 허용하지 않습니다. HSP가 정산하고, TravelPass는 독립적으로 검증 가능한 증빙을 만듭니다.",
+    "AI 에이전트는 결제를 시작할 수 있지만, TravelPass의 지급 서명기는 두 기관이 정확히 그 거래를 모두 승인하기 전에는 아무것도 서명하지 않습니다. HSP가 정산하고, TravelPass는 누구나 다시 확인할 수 있는 증빙을 만듭니다.",
   howToRead: "네 개의 구역이며, 각각 증빙의 출처가 표시됩니다. 이 페이지는 결제를 시작하거나 상태를 바꾸지 않습니다.",
   labels: {
     synthetic: "합성 데모",
@@ -173,7 +173,7 @@ const ko: JudgeCopy = {
   steps: ["라이브 증빙", "증빙 목록", "비교", "변조 데모"],
   live: {
     title: "기록된 라이브 증빙",
-    lead: "2026년 11월 28일, HSP 결제 1건이 격리된 구성으로 실행되었습니다. 지급인 키가 없는 코디네이터, 분리된 두 기관 프로세스, 별도의 소유자 승인이 필요한 지급 서명기입니다. 각 거래를 블록 탐색기에서 열어 보세요.",
+    lead: "기록: 격리 구성의 첫 테스트넷 실행(2026년 11월 28일)으로, 참고용으로 남깁니다. 12월 2일 HSK 메인넷 실행은 위의 히어로와 증빙 목록에 있습니다. 2026년 11월 28일, HSP 결제 1건이 격리된 구성으로 실행되었습니다. 지급인 키가 없는 코디네이터, 분리된 두 기관 프로세스, 별도의 소유자 승인이 필요한 지급 서명기입니다. 각 거래를 블록 탐색기에서 열어 보세요.",
     settlement: "Sepolia 정산",
     settlementNote: "정확히 500051 raw (수수료 포함 0.50 USDC), HSP 상태 payment-safe.",
     attest: "HSK 테스트넷 승인",

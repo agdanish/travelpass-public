@@ -35,7 +35,7 @@ const open = async (page: Page) => {
 test("the reviewer path states the value and labels every evidence class", async ({ page }) => {
   await open(page);
   await expect(page.getByTestId("value-sentence")).toHaveText(
-    "AI agents can initiate payments, but neither institution lets money move unless both approve the exact transaction. HSP settles it; TravelPass produces independently verifiable evidence.",
+    "AI agents can initiate payments, but TravelPass's payer signer signs nothing until both institutions approve the exact transaction. HSP settles it; TravelPass produces evidence anyone can re-check.",
   );
   const legend = page.getByTestId("evidence-legend");
   for (const label of ["Synthetic demo", "Recorded live evidence (HSP QA + HSK testnet)", "HSK mainnet"])
@@ -240,4 +240,48 @@ test("E01 shows the genuine model runs: model priority, selected offer and autho
   await expect(det).toHaveAttribute("data-class", "automated-test");
   await expect(det.locator("[data-genuine-run]")).toHaveCount(0);
   await expect(page.locator('[data-entry="e01-live-payment-model"]')).toHaveAttribute("data-status", "verified");
+});
+
+test("the opening states the product sentence and the recorded mainnet facts beside the tearable payment", async ({
+  page,
+}) => {
+  await page.goto("/?motion=off#/judge");
+  await expect(page.getByTestId("hero-sentence").locator("li")).toHaveText([
+    "AI proposes",
+    "Institutions authorize",
+    "Wallets sign",
+    "HSP settles",
+    "TravelPass proves",
+  ]);
+  // Motion off: the static torn illustration, decorative, with its text alternative.
+  const hero = page.getByTestId("tear-hero");
+  await expect(hero).toHaveAttribute("data-renderer", "still");
+  await expect(hero.locator("canvas")).toHaveCount(1);
+  // The facts are the manifest's E09 entry, not typed into the page.
+  const e09 = entryOf("e09-mainnet-run");
+  const facts = page.getByTestId("hero-facts");
+  await expect(facts).toContainText(String(e09.settlementAsset?.amountRaw));
+  await expect(facts).toContainText(`${e09.proof?.checksPassed}/${e09.proof?.checksTotal}`);
+  const clearance = e09.transactions.find((t) => t.kind === "clearance");
+  await expect(facts.locator(`a[href="${EXPLORERS[177]}/tx/${clearance?.hash}"]`)).toHaveCount(1);
+});
+
+test("the four decisions are keyboard tabs whose evidence comes from the manifest", async ({ page }) => {
+  await page.goto("/?motion=off#/judge");
+  const tabs = page.getByRole("tablist", { name: "TravelPass decisions" }).getByRole("tab");
+  await expect(tabs).toHaveCount(4);
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await tabs.nth(1).focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(tabs.nth(2)).toHaveAttribute("aria-selected", "true");
+  await expect(tabs.nth(2)).toBeFocused();
+  await expect(page.getByRole("tabpanel")).toContainText("A separate signer signs only what was approved");
+  await page.keyboard.press("End");
+  await expect(tabs.nth(3)).toHaveAttribute("aria-selected", "true");
+  const settle = entryOf("e09-mainnet-run").transactions.find((t) => t.kind === "countersigned-settlement");
+  await expect(
+    page.getByTestId("story-evidence").locator(`a[href="${EXPLORERS[177]}/tx/${settle?.hash}"]`),
+  ).toHaveCount(1);
+  await page.keyboard.press("Home");
+  await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true");
 });

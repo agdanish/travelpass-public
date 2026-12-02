@@ -12,7 +12,7 @@ Full hashes, flows and verification steps are in the [2 Dec live evidence](../pr
 - **Mainnet S1, AI-driven:** Gemini `gemini-3.5-flash-lite` selected the vendor Kowloon from a natural-language objective (the same supplier the default weights pick). HSP status `payment-safe`, 500101 raw test USDC on [Sepolia](https://sepolia.etherscan.io/tx/0xf659bbb20b199f7a53882f15a9b24d43b0e1fe5ffb3635a79c961ef69517f829); [clearance](https://hsk.blockscout.com/tx/0xc853d60c1587ed72e0f0dbdd0324b4ff0f4de20b298f343378fe404c9ce99a16) and [countersigned settlement](https://hsk.blockscout.com/tx/0x07cca599bb3b6d3cb69bc9d147cbd47d2ecc18162ce9b555e55dca55e69658ac) on 177. Spending audit: 1 matched, 0 unexplained. The [proof bundle](../proof/live-2026-12-02/mainnet-s1-ai-bundle.json) (v4) passes 31/31 with full assurance, verified on the VM, from a separate clean clone and on a different machine and network.
 - **Mainnet S2:** refused `DENYLIST_BENEFICIARY` before any signature; [refusal record](https://hsk.blockscout.com/tx/0x7aa4ec4c3fc5cbaf375aa477dac697a80680e75fbfd6a7427471048f211d23d7) on 177, signed by the paying side's institution. This is the paying side applying the registry deny list, not the receiving-institution veto.
 - **Mainnet S3:** refused `PAYEE_MISMATCH` before any signature; a coordinator cancellation, so there is no ledger record.
-- **Testnet (133), same day, final release:** S1 and an AI-driven payment settled (each proof 31/31, full assurance), S2 refusal on the ledger, S3 cancelled.
+- **Testnet (133), same day, commit `5d7882c`:** S1 and an AI-driven payment settled (each proof 31/31, full assurance), S2 refusal on the ledger, S3 cancelled.
 - **No duplicate payment:** the payer sent exactly three USDC transfers on 2 Dec, the three settlements, and none during S2 or S3.
 
 ## Historical live run (28 Nov 2026)
@@ -39,10 +39,10 @@ The isolated system, at the 28 Nov build (before the 29 Nov hardening F2-F8; sup
 ## Evidence generations must not be combined
 
 - [Historical live v1 proof](../PROOF.md), [HSK testnet deployment](../../deployments/133.json), [recorded proof snapshot](../../apps/web/public/proof.json): actual HSP QA receipts, using Ethereum Sepolia settlement and HSK testnet compliance records. Twenty smoke payments plus six scenario settlements are historical evidence, not 26 production customers.
-- **Live runs (2 Dec, final release):** the [2 Dec live evidence](../proof/live-2026-12-02/README.md). One operator administers all roles on one VM (separate processes and keys); do not treat these runs as production volume.
+- **Live runs (2 Dec; mainnet on `b02322b`, testnet on `5d7882c`):** the [2 Dec live evidence](../proof/live-2026-12-02/README.md). One operator administers all roles on one VM (separate processes and keys); do not treat these runs as production volume.
 - **Live run (28 Nov, pre-hardening build):** the historical facts above. It is one payment on HSP QA and HSK testnet, run by one operator; do not treat it as production volume.
 - Security, isolation, consent and bundle regression tests: local anvil and mock execution. The simulated bundle's signatures and transactions come from real execution, but they are never presented as public-chain HSP receipts.
-- Mainnet: [`deployments/177.json`](../../deployments/177.json) and the 2 Dec receipts are published. ComplianceLedger source verification remains unresolved on both testnet and mainnet after HTTP 413 responses; the receiving-institution veto is shown by tests, not by a live run.
+- Mainnet: [`deployments/177.json`](../../deployments/177.json) and the 2 Dec receipts are published. Both mainnet contracts are source-verified on Blockscout (2 Dec); the testnet ComplianceLedger is not; the receiving-institution veto is shown by tests, not by a live run.
 
 ## Official evaluation fit
 

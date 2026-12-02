@@ -8,7 +8,7 @@
 
 **Did you really use HSP?** Historical v1 receipts show 20 smoke payments and six scenario settlements through HSP QA. Seven official tools were exercised; estimate_fee is implemented but not demonstrated live. Current v2 changes are locally tested; a fresh live run remains an owner gate.
 
-**Where does money settle?** Historical QA payments use Ethereum Sepolia test USDC. HSK testnet stores compliance records. There is no evidenced mainnet deployment yet. The organizers permit QA payments with mainnet application contracts at the applicable stage; we still must complete that gate.
+**Where does money settle?** Historical QA payments use Ethereum Sepolia test USDC. HSK testnet stores compliance records. Since 2 Dec the contracts are on HSK mainnet (chain 177) and the mainnet S1 clearance, countersigned settlement and S2 refusal are recorded there; the payment itself is HSP QA test USDC on Sepolia, which the organizers accept with mainnet contracts (Q25/Q30). HSK anchors records only; no value moves on it.
 
 **What happens if signing data changes?** Ten verification checks plus both institutions' consent bind the exact preparation and wallet digest. The controlled signer rechecks authority, registration, freezes, signatures and reserved budget after approval waits.
 

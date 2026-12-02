@@ -1,3 +1,4 @@
+import { timingSafeEqual } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { a2aRouter, buildAgentCard } from "@travelpass/a2a";
@@ -90,6 +91,12 @@ export function createApp(rt: Runtime, s: Services) {
 
   const sandbox = rt.hsp.mode === "mock";
   type Role = "admin" | "approver" | "regulator" | "integrator";
+  /** Compares a presented Authorization header with the expected one in constant time (no early exit on a prefix). */
+  const sameHeader = (got: string | undefined, want: string) => {
+    const a = Buffer.from(got ?? "");
+    const b = Buffer.from(want);
+    return a.length === b.length && timingSafeEqual(a, b);
+  };
   /** Accepts any of the listed roles. Each role has its own credential; an integrator can never approve. */
   const auth =
     (...kinds: Role[]) =>
@@ -98,7 +105,7 @@ export function createApp(rt: Runtime, s: Services) {
       for (const k of kinds) {
         const token = rt.keys.tokens[k];
         if (token === "sandbox" && sandbox) return next();
-        if (token && req.headers.authorization === `Bearer ${token}`) return next();
+        if (token && sameHeader(req.headers.authorization, `Bearer ${token}`)) return next();
       }
       if (kind === "regulator")
         rt.store.logRegulatorAccess(String(req.body?.recordId ?? "unavailable"), "unauthenticated", {

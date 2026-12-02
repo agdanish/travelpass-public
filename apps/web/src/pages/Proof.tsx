@@ -131,13 +131,16 @@ export default function ProofPage() {
                               {`${x.scenario} · flow ${x.flowId.slice(-8)}\n${x.report}`}
                             </pre>
                           </TableWrap>
-                          <a
-                            className="mt-3 inline-flex min-h-6 items-center gap-1 text-body-sm text-link underline underline-offset-2 hover:text-link-hover"
-                            href={href(`/flows/${x.flowId}`)}
-                            aria-label={`${c.openReceipt} ${x.flowId.slice(-8)}`}
-                          >
-                            {c.openReceipt}
-                          </a>
+                          {/* the browser demo replays sandbox runs only: a recorded live flow has no receipt page there */}
+                          {DEMO ? null : (
+                            <a
+                              className="mt-3 inline-flex min-h-6 items-center gap-1 text-body-sm text-link underline underline-offset-2 hover:text-link-hover"
+                              href={href(`/flows/${x.flowId}`)}
+                              aria-label={`${c.openReceipt} ${x.flowId.slice(-8)}`}
+                            >
+                              {c.openReceipt}
+                            </a>
+                          )}
                         </Panel>
                       </li>
                     ))}

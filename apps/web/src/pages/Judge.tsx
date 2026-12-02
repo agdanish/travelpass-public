@@ -1,8 +1,9 @@
 import { ArrowRight, Download, RotateCcw } from "lucide-react";
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useI18n } from "../i18n";
 import { href } from "../router";
-import { Badge, Button, Card, Hash, Inline, LinkButton, Panel, TableWrap, TD, TH, Tick, type Tone } from "../ui";
+import { useMotion } from "../scene/motion";
+import { Badge, Button, Card, Hash, Ic, Inline, LinkButton, Panel, TableWrap, TD, TH, Tick, type Tone } from "../ui";
 import { type ArmResult, type Capability, type Category, categoryOf, REPORT, refused } from "./judge/compare";
 import { JG, SCENARIO_NAMES } from "./judge/copy";
 import {
@@ -11,14 +12,19 @@ import {
   currentReleaseRecorded,
   type EvidenceEntry,
   type EvidenceItem,
+  entryByKey,
   GROUPS,
   itemsOf,
   MANIFEST,
+  mainnetEntries,
   mainnetEntry,
   recordedLiveRun,
   STATUS_TONE,
   txUrl,
 } from "./judge/evidence";
+import { FeatureTabs } from "./judge/FeatureTabs";
+import { ST } from "./judge/story-copy";
+import { type HeroFacts, TearHero } from "./judge/TearHero";
 import { failingIds, TAMPERS, type Tamper, tamperBundle, type Verdict, verify } from "./judge/tamper";
 
 const BUNDLE = `${import.meta.env.BASE_URL}proof-bundles/sandbox.json`;
@@ -70,11 +76,14 @@ function MainnetCard() {
       </p>
       {!pending && e && (
         <ul className="mt-3 space-y-1">
-          {e.transactions.map((t) => (
-            <li key={t.hash} className="text-caption text-fg-muted">
-              {t.label}: <Hash value={t.hash} url={txUrl(t.chainId, t.hash)} n={8} />
-            </li>
-          ))}
+          {mainnetEntries()
+            .filter((x) => x.status !== "pending")
+            .flatMap((x) => x.transactions)
+            .map((t) => (
+              <li key={t.hash} className="text-caption text-fg-muted">
+                {t.label}: <Hash value={t.hash} url={txUrl(t.chainId, t.hash)} n={8} />
+              </li>
+            ))}
         </ul>
       )}
     </Card>
@@ -670,18 +679,156 @@ function Levels() {
  * BASELINE_COMPARISON.json, and a tamper demo that runs the browser verifier on altered copies of the synthetic sandbox
  * bundle. Every block names its evidence class. Read-only: no payment, approval or admin control exists here.
  */
+/** The mainnet payment run (E09) the opening illustration and its facts are drawn from. */
+const E09 = entryByKey("e09-mainnet-run");
+const CLEARANCE = E09?.transactions.find((t) => t.kind === "clearance") ?? null;
+const HERO_FACTS: HeroFacts = {
+  // The payee of the recorded mainnet payment (Kowloon's registered address); the anchor is its HSK clearance.
+  pairs: [["pay_to", "0x0653…BEC7"]],
+  anchor: CLEARANCE ? `HSK 177 · ${CLEARANCE.hash.slice(0, 14)}…${CLEARANCE.hash.slice(-6)}  ` : "HSK 177",
+};
+
+/** The opening: what TravelPass is for, in one sentence and one tearable payment, with the recorded facts beside it. */
+function Hero() {
+  const { lang } = useI18n();
+  const c = JG[lang];
+  const h = ST[lang].hero;
+  return (
+    <section
+      aria-labelledby="jg-title"
+      className="grid items-center gap-8 pt-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:pt-8"
+    >
+      <div className="min-w-0 space-y-4">
+        <p className="tp-eyebrow">{c.eyebrow}</p>
+        {/* masked reveal: each word rises out of its own line mask as the paper opens (instant without motion) */}
+        <h1 id="jg-title" className="font-display text-h1 text-fg">
+          {c.title.split(" ").map((w, i, all) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: a title's words are fixed and may repeat; position is identity
+            <span key={`${w}-${i}`}>
+              <span className="tp-mask">
+                <span style={{ "--i": i } as CSSProperties}>{w}</span>
+              </span>
+              {i < all.length - 1 ? " " : null}
+            </span>
+          ))}
+        </h1>
+        <p className="tp-rise font-display text-title text-primary-text" style={{ "--i": 0 } as CSSProperties}>
+          {h.kicker}
+        </p>
+        <p
+          className="tp-rise max-w-3xl text-body-lg text-fg"
+          style={{ "--i": 1 } as CSSProperties}
+          data-testid="value-sentence"
+        >
+          {c.value}
+        </p>
+        <ol
+          className="flex flex-wrap items-center gap-x-1.5 gap-y-2"
+          aria-label={c.ev.product}
+          data-testid="hero-sentence"
+        >
+          {h.sentence.map((step, i) => (
+            <li
+              key={step}
+              className="tp-rise flex items-center gap-1.5"
+              style={{ "--i": 2 + i * 0.5 } as CSSProperties}
+            >
+              <span className="rounded-full border border-primary-line bg-primary-subtle px-2.5 py-1 text-caption font-medium text-primary-text">
+                {step}
+              </span>
+              {i < h.sentence.length - 1 ? <Ic icon={ArrowRight} size={14} className="text-fg-subtle" /> : null}
+            </li>
+          ))}
+        </ol>
+        <div className="tp-rise flex flex-wrap gap-3 pt-1" style={{ "--i": 5 } as CSSProperties}>
+          <LinkButton variant="primary" href={href("/app#console")} icon={ArrowRight}>
+            {h.tryIt}
+          </LinkButton>
+          <LinkButton variant="outline" href="#/judge#live">
+            {h.seeProof}
+          </LinkButton>
+        </div>
+      </div>
+      <figure className="min-w-0 space-y-3">
+        <TearHero facts={HERO_FACTS} />
+        {E09 && E09.status === "verified" ? (
+          <figcaption
+            className="tp-rise rounded-lg border border-line bg-surface p-3"
+            style={{ "--i": 6 } as CSSProperties}
+            data-testid="hero-facts"
+          >
+            <p className="text-overline font-semibold uppercase text-fg-subtle">{h.facts.title}</p>
+            <dl className="mt-2 grid gap-x-4 gap-y-1.5 text-body-sm sm:grid-cols-[auto_minmax(0,1fr)]">
+              <dt className="text-fg-muted">{h.facts.payment}</dt>
+              <dd className="text-fg">{h.facts.paymentValue(E09.settlementAsset?.amountRaw ?? "-")}</dd>
+              <dt className="text-fg-muted">{h.facts.consents}</dt>
+              <dd className="text-fg">{h.facts.consentsValue}</dd>
+              {CLEARANCE ? (
+                <>
+                  <dt className="text-fg-muted">{h.facts.anchor}</dt>
+                  <dd className="min-w-0">
+                    <Hash value={CLEARANCE.hash} url={txUrl(CLEARANCE.chainId, CLEARANCE.hash)} n={10} />
+                  </dd>
+                </>
+              ) : null}
+              {E09.proof ? (
+                <>
+                  <dt className="text-fg-muted">{h.facts.proof}</dt>
+                  <dd className="text-fg">{h.facts.proofValue(E09.proof.checksPassed, E09.proof.checksTotal)}</dd>
+                </>
+              ) : null}
+            </dl>
+          </figcaption>
+        ) : null}
+      </figure>
+    </section>
+  );
+}
+
+/**
+ * Sections below the hero rise into place as they reach the viewport (the app's own .tp-reveal). Without motion,
+ * without IntersectionObserver or once seen, they simply stay in place; a section is never hidden while a reader is on it.
+ */
+function useSectionReveal() {
+  const root = useRef<HTMLDivElement>(null);
+  const { allowed } = useMotion();
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !allowed || typeof IntersectionObserver === "undefined") return;
+    const items = [...el.children].slice(1) as HTMLElement[];
+    const io = new IntersectionObserver(
+      (es) => {
+        for (const e of es)
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 },
+    );
+    for (const it of items) {
+      const r = it.getBoundingClientRect();
+      if (r.top < window.innerHeight) continue; // already on screen at load: leave it as it is
+      it.classList.add("tp-reveal");
+      io.observe(it);
+    }
+    return () => {
+      io.disconnect();
+      for (const it of items) it.classList.remove("tp-reveal", "is-in");
+    };
+  }, [allowed]);
+  return root;
+}
+
 export default function JudgePage() {
   const { lang } = useI18n();
   const c = JG[lang];
   const ids = ["live", "evidence", "comparison", "tamper"];
+  const root = useSectionReveal();
   return (
-    <div className="space-y-6">
+    <div ref={root} className="space-y-10">
+      <Hero />
       <div className="space-y-3">
-        <p className="tp-eyebrow">{c.eyebrow}</p>
-        <h1 className="font-display text-h1 text-fg">{c.title}</h1>
-        <p className="max-w-3xl text-body-lg text-fg" data-testid="value-sentence">
-          {c.value}
-        </p>
         <p className="max-w-3xl text-body-sm text-fg-muted">{c.howToRead}</p>
         <div className="flex flex-wrap gap-2" data-testid="evidence-legend">
           <Badge tone="simulated">{c.labels.synthetic}</Badge>
@@ -705,6 +852,7 @@ export default function JudgePage() {
           ))}
         </nav>
       </div>
+      <FeatureTabs />
       <LiveEvidence />
       <EvidenceRegister />
       <Comparison />

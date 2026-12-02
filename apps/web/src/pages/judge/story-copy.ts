@@ -1,0 +1,226 @@
+/**
+ * Copy of the reviewer path's opening (the torn-payment hero) and its four-part walkthrough. Same conventions as copy.ts:
+ * headings and buttons in Title Case, sentences in sentence case; Korean written for a Seoul technical audience.
+ * Every fact here is either a property of the implementation or read from the evidence manifest at render time.
+ */
+const en = {
+  hero: {
+    kicker: "Reveal the trust behind every payment",
+    sentence: ["AI proposes", "Institutions authorize", "Wallets sign", "HSP settles", "TravelPass proves"],
+    tryIt: "Run the Payment Yourself",
+    seeProof: "See the Mainnet Proof",
+    hintPointer: "Move across the payment to tear it open",
+    hintTouch: "Drag across the payment to tear it open",
+    surfaceLabel: "What an agent sends",
+    revealLabel: "What TravelPass proves",
+    canvasAlt:
+      "Illustration: a plain payment instruction torn open to show the approvals and the HSK mainnet record underneath. The same facts are listed in text below.",
+    still: "Still illustration (motion reduced or WebGL unavailable)",
+    facts: {
+      title: "Recorded on HSK mainnet, 2 Dec 2026",
+      payment: "Payment",
+      paymentValue: (raw: string) => `${raw} raw test USDC, settled by HSP QA on Sepolia`,
+      consents: "Institutions",
+      consentsValue: "Hangang (payer side) and Harbourline (payee side) both approved the exact payment",
+      anchor: "HSK mainnet",
+      proof: "Proof",
+      proofValue: (passed: number, total: number) => `${passed}/${total} checks, full assurance`,
+    },
+    layers: {
+      surface: ["pay_to", "amount", "network", "agent", "memo"],
+      surfaceValues: ["0.500101 USDC", "Ethereum Sepolia", "mirae-procurement", "EV battery dataset"],
+      reveal: [
+        "HANGANG-KR consent",
+        "HARBOUR-HK consent",
+        "Mandate · 1.00 USD / payment",
+        "Payee = vendor-signed order",
+        "Owner approval · pre-sign",
+        "Owner approval · pre-submit",
+        "Countersigned settlement",
+        "HSK mainnet · chain 177",
+      ],
+    },
+  },
+  story: {
+    eyebrow: "How TravelPass Decides",
+    title: "Four Decisions Behind One Payment",
+    lead: "Each part shows what happens, what stops a bad payment, and where the recorded evidence is. Pick one; nothing changes on its own while you read.",
+    tabsLabel: "TravelPass decisions",
+    evidence: "Recorded Evidence",
+    open: "Open",
+    audit: "Spending audit (mainnet payer signer)",
+    auditValue: (m: number, u: number) => `${m} matched · ${u} unexplained`,
+    proof: "Portable proof (mainnet)",
+    tabs: [
+      {
+        id: "propose",
+        tab: "Agent Procurement",
+        step: "AI proposes",
+        heading: "A model proposes; deterministic rules decide",
+        body: "A plain-language objective is turned by the model into six bounded fields (purpose, category, budget, coverage, freshness, priority). Code validates them against the principal's signed mandate and picks the supplier. The model can be wrong; it cannot authorize a payment.",
+        points: [
+          "Strict schema: exactly six typed, bounded fields",
+          "Signed mandate limits: 1.00 USD per payment, KR and HK only",
+          "Supplier scored on coverage, freshness and price",
+          "Over-budget objectives are refused (MANDATE_EXCEEDED)",
+        ],
+        action: "Open the Console · Run PROCURE",
+      },
+      {
+        id: "authorize",
+        tab: "Bilateral Authorization",
+        step: "Institutions authorize",
+        heading: "Both institutions approve the exact payment",
+        body: "The payer's institution and the payee's institution each screen the other side, exchange the Travel Rule data encrypted, and sign a consent bound to the exact amount, payee and quote. Either one can refuse, before anything is signed.",
+        points: [
+          "Encrypted IVMS101 Travel Rule exchange",
+          "Co-signed clearance anchored on HSK before signing",
+          "Receiving institution can freeze its agent: refused",
+          "Deny-listed beneficiary: refused (DENYLIST_BENEFICIARY)",
+        ],
+        action: "Open the Console · Run VETO",
+      },
+      {
+        id: "sign",
+        tab: "Payment Security",
+        step: "Wallets sign",
+        heading: "A separate signer signs only what was approved",
+        body: "The payer key lives in its own process. It signs one EIP-3009 authorization per cleared record, only if the payee, amount and quote match both consents and the owner approved. A changed payee or a replayed request is refused.",
+        points: [
+          "Coordinator never holds the payer key",
+          "Owner approves twice: before signing and before submitting",
+          "Substituted payee: refused (PAYEE_MISMATCH; live S3 stopped at the coordinator's terms check)",
+          "Spending audit reconciles every debit on chain",
+        ],
+        action: "Open the Console · Run S3",
+      },
+      {
+        id: "prove",
+        tab: "Independent Verification",
+        step: "HSP settles · TravelPass proves",
+        heading: "Anyone can check the whole chain of authority",
+        body: "HSP settles the payment; the receiving institution countersigns the settled transaction on HSK Chain. A portable proof bundle carries every signature and transaction, and the verifier checks it against public chains, trusting no address taken from the bundle.",
+        points: [
+          "HSP QA settlement on Ethereum Sepolia (test USDC)",
+          "Clearance and countersigned settlement on HSK mainnet",
+          "31 checks: 16 offline, 15 against public RPCs",
+          "Change any recorded field and verification fails",
+        ],
+        action: "Try the Tamper Demo",
+      },
+    ],
+  },
+};
+
+export type StoryCopy = typeof en;
+
+const ko: StoryCopy = {
+  hero: {
+    kicker: "모든 결제 뒤의 신뢰를 드러냅니다",
+    sentence: ["AI가 제안", "기관이 승인", "지갑이 서명", "HSP가 정산", "TravelPass가 증명"],
+    tryIt: "직접 결제 실행해 보기",
+    seeProof: "메인넷 증빙 보기",
+    hintPointer: "결제 위로 커서를 움직이면 찢어집니다",
+    hintTouch: "결제 위를 드래그하면 찢어집니다",
+    surfaceLabel: "에이전트가 보내는 것",
+    revealLabel: "TravelPass가 증명하는 것",
+    canvasAlt:
+      "일러스트: 일반 결제 지시서가 찢어지며 그 아래의 승인 내역과 HSK 메인넷 기록이 드러납니다. 같은 내용이 아래에 텍스트로 있습니다.",
+    still: "정지 이미지 (모션 줄이기 또는 WebGL 미지원)",
+    facts: {
+      title: "2026년 12월 2일 HSK 메인넷 기록",
+      payment: "결제",
+      paymentValue: (raw: string) => `테스트 USDC ${raw} raw, Sepolia에서 HSP QA로 정산`,
+      consents: "기관",
+      consentsValue: "한강(지급 측)과 하버라인(수취 측)이 정확히 같은 결제를 모두 승인",
+      anchor: "HSK 메인넷",
+      proof: "증명",
+      proofValue: (passed: number, total: number) => `검증 ${passed}/${total}건 통과, 완전 보증`,
+    },
+    layers: {
+      surface: ["pay_to", "amount", "network", "agent", "memo"],
+      surfaceValues: ["0.500101 USDC", "Ethereum Sepolia", "mirae-procurement", "EV 배터리 데이터셋"],
+      reveal: [
+        "HANGANG-KR 동의 서명",
+        "HARBOUR-HK 동의 서명",
+        "위임 · 건당 1.00 USD",
+        "수취인 = 판매자 서명 주문",
+        "소유자 승인 · 서명 전",
+        "소유자 승인 · 제출 전",
+        "수취 기관 정산 연서명",
+        "HSK 메인넷 · 체인 177",
+      ],
+    },
+  },
+  story: {
+    eyebrow: "TravelPass의 판단 방식",
+    title: "결제 한 건 뒤의 네 가지 결정",
+    lead: "각 항목에서 무슨 일이 일어나는지, 잘못된 결제를 무엇이 막는지, 기록된 증빙이 어디에 있는지 보여 줍니다. 읽는 동안 저절로 바뀌지 않습니다.",
+    tabsLabel: "TravelPass 결정",
+    evidence: "기록된 증빙",
+    open: "열기",
+    audit: "지출 감사 (메인넷 지급 서명자)",
+    auditValue: (m: number, u: number) => `일치 ${m}건 · 설명 불가 ${u}건`,
+    proof: "휴대용 증명 (메인넷)",
+    tabs: [
+      {
+        id: "propose",
+        tab: "에이전트 조달",
+        step: "AI가 제안",
+        heading: "모델은 제안하고, 결정은 규칙이 합니다",
+        body: "자연어 목표를 모델이 여섯 개의 제한된 필드(목적, 범주, 예산, 커버리지, 최신성, 우선순위)로 바꿉니다. 코드는 이를 위임자가 서명한 위임 한도와 대조해 검증하고 공급자를 고릅니다. 모델은 틀릴 수 있지만 결제를 승인할 수는 없습니다.",
+        points: [
+          "엄격한 스키마: 타입과 범위가 정해진 6개 필드",
+          "서명된 위임 한도: 건당 1.00 USD, 한국·홍콩만",
+          "커버리지, 최신성, 가격으로 공급자 평가",
+          "예산 초과 목표는 거절 (MANDATE_EXCEEDED)",
+        ],
+        action: "콘솔 열기 · PROCURE 실행",
+      },
+      {
+        id: "authorize",
+        tab: "양측 기관 승인",
+        step: "기관이 승인",
+        heading: "두 기관이 정확히 같은 결제를 승인합니다",
+        body: "지급 측 기관과 수취 측 기관이 서로 상대방을 심사하고, 트래블룰 정보를 암호화해 교환한 뒤, 금액·수취인·견적에 묶인 동의에 각각 서명합니다. 어느 쪽이든 서명 전에 거절할 수 있습니다.",
+        points: [
+          "암호화된 IVMS101 트래블룰 교환",
+          "서명 전에 HSK에 공동 서명 사전 승인 기록",
+          "수취 기관이 에이전트를 동결하면 거절",
+          "거래금지 수취인은 거절 (DENYLIST_BENEFICIARY)",
+        ],
+        action: "콘솔 열기 · VETO 실행",
+      },
+      {
+        id: "sign",
+        tab: "결제 보안",
+        step: "지갑이 서명",
+        heading: "별도 서명자는 승인된 결제만 서명합니다",
+        body: "지급 키는 독립된 프로세스에 있습니다. 승인 기록당 EIP-3009 권한 하나만, 수취인·금액·견적이 양측 동의와 일치하고 소유자가 승인한 경우에만 서명합니다. 수취인이 바뀌거나 재전송된 요청은 거절됩니다.",
+        points: [
+          "코디네이터는 지급 키를 갖지 않음",
+          "소유자가 서명 전과 제출 전 두 번 승인",
+          "수취인 변조는 거절 (PAYEE_MISMATCH, 라이브 S3는 코디네이터의 조건 확인에서 중단)",
+          "지출 감사로 모든 출금을 체인에서 대조",
+        ],
+        action: "콘솔 열기 · S3 실행",
+      },
+      {
+        id: "prove",
+        tab: "독립 검증",
+        step: "HSP가 정산 · TravelPass가 증명",
+        heading: "누구나 권한의 전 과정을 확인할 수 있습니다",
+        body: "HSP가 결제를 정산하면 수취 기관이 정산된 거래에 HSK 체인에서 연서명합니다. 휴대 가능한 증명 번들에는 모든 서명과 거래가 담기며, 검증기는 번들의 주소를 신뢰하지 않고 공개 체인과 대조합니다.",
+        points: [
+          "Ethereum Sepolia에서 HSP QA 정산 (테스트 USDC)",
+          "HSK 메인넷에 사전 승인과 연서명 정산 기록",
+          "31개 항목 검증: 오프라인 16개, 공개 RPC 15개",
+          "기록된 값을 하나라도 바꾸면 검증 실패",
+        ],
+        action: "변조 데모 해 보기",
+      },
+    ],
+  },
+};
+
+export const ST = { en, ko };

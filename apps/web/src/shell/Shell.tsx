@@ -27,8 +27,25 @@ const BUIDL = "https://dorahacks.io/build/51746";
 function DemoStrip() {
   const { lang } = useI18n();
   const ko = lang === "ko";
+  // The strip sits under the fixed header and wraps to one to three lines: it adds its own height to the shell's stack
+  // height, so every page (plain and scene) starts below it instead of under it.
+  const strip = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = strip.current;
+    const shell = el?.closest<HTMLElement>(".tp-shell");
+    if (!el || !shell) return;
+    const set = () => shell.style.setProperty("--tp-stack-h", `calc(var(--tp-header-h) + ${el.offsetHeight}px)`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      shell.style.removeProperty("--tp-stack-h");
+    };
+  }, []);
   return (
     <div
+      ref={strip}
       className="border-t border-line bg-surface/80 px-(--tp-gutter) py-1 text-center text-caption text-fg-muted"
       data-testid="demo-strip"
     >
@@ -102,7 +119,8 @@ export function Shell() {
   // The chip says "live" only when the node runs live, or when this is an evidence view and its snapshot says live (never
   // before the data arrives: the sandbox label is the cautious default).
   const health = useJson<{ mode: string }>(STATIC ? null : "/health", 15_000);
-  const evidence = EVIDENCE.has(def.path);
+  // In the browser demo only /proof shows recorded live evidence: its flows, audit and verifier pages show simulated runs.
+  const evidence = EVIDENCE.has(def.path) && !(DEMO && def.path !== "/proof");
   const snapshot = useJson<{ mode?: string }>(evidence ? (STATIC ? "./proof.json" : "/api/proof") : null);
   // A proof's own mode says "live" or "live (HSP QA)" for a real run: anything that starts with "live" is live.
   const isLive = (m?: string) => Boolean(m?.startsWith("live"));
@@ -248,7 +266,7 @@ export function Shell() {
         className={
           scene
             ? "w-full flex-1 outline-none"
-            : `mx-auto w-full flex-1 px-(--tp-gutter) pt-[calc(var(--tp-header-h)+24px)] pb-6 outline-none ${width}`
+            : `mx-auto w-full flex-1 px-(--tp-gutter) pt-[calc(var(--tp-stack-h,var(--tp-header-h))+24px)] pb-6 outline-none ${width}`
         }
       >
         {blank ? null : (

@@ -109,3 +109,156 @@
     @apply text-overline font-semibold uppercase text-fg-subtle;
   }
 }
+
+/* Reviewer path (/judge): the corridor diagram of the four decisions and its panel transition. Theme tokens only. */
+@layer components {
+  .tp-corridor .tp-edge {
+    stroke: var(--tp-line-strong);
+    transition:
+      stroke 300ms var(--ease-out),
+      stroke-width 300ms var(--ease-out);
+  }
+  .tp-corridor .tp-edge-on {
+    stroke: var(--tp-primary);
+    animation: tp-flow 1.4s linear infinite;
+  }
+  .tp-corridor .tp-node rect {
+    fill: var(--tp-surface-raised);
+    stroke: var(--tp-line-strong);
+    stroke-width: 1.25;
+    transition:
+      fill 300ms var(--ease-out),
+      stroke 300ms var(--ease-out);
+  }
+  .tp-corridor .tp-node-on rect {
+    fill: var(--tp-primary-subtle);
+    stroke: var(--tp-primary);
+    stroke-width: 2;
+  }
+  .tp-corridor .tp-node-label {
+    fill: var(--tp-text);
+    font:
+      600 14px / 1 var(--font-sans, system-ui),
+      "Pretendard Variable",
+      sans-serif;
+  }
+  .tp-corridor .tp-node-sub {
+    fill: var(--tp-text-subtle);
+    font:
+      500 11px / 1 var(--font-sans, system-ui),
+      "Pretendard Variable",
+      sans-serif;
+  }
+  /* both compositions are drawn in SVG units and usually shown smaller than 1:1: larger type keeps them readable */
+  .tp-corridor .tp-node-label {
+    font-size: 17px;
+  }
+  .tp-corridor .tp-node-sub {
+    font-size: 14px;
+  }
+  .tp-corridor .tp-node-on .tp-node-sub {
+    fill: var(--tp-primary-text);
+  }
+  .tp-panel-in {
+    animation: tp-panel-in 320ms var(--ease-out) both;
+  }
+  .tp-tear canvas {
+    touch-action: pan-y;
+  }
+}
+@keyframes tp-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes tp-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-corridor .tp-edge-on,
+  .tp-panel-in {
+    animation: none;
+  }
+}
+:root[data-motion="off"] .tp-corridor .tp-edge-on,
+:root[data-motion="off"] .tp-panel-in {
+  animation: none;
+}
+
+/* Reviewer path opening sequence: each headline word rises out of its own line mask while the paper opens, then the
+   kicker, value, steps, actions and facts follow; evidence rows and the selected-tab plate move the same way.
+   Theme-neutral (no colour), and nothing moves under reduced motion or ?motion=off. */
+@layer components {
+  .tp-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.1em;
+    margin-bottom: -0.1em;
+  }
+  .tp-mask > span {
+    display: inline-block;
+    animation: tp-mask-up 900ms var(--tp-reveal-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+  }
+  .tp-rise {
+    animation: tp-rise 760ms var(--tp-reveal-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 380ms);
+  }
+  .tp-stagger-item {
+    animation: tp-rise 520ms var(--tp-reveal-ease, cubic-bezier(0.16, 1, 0.3, 1)) both;
+    animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+  }
+  .tp-tab-plate {
+    transition:
+      transform 420ms var(--tp-reveal-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+      width 420ms var(--tp-reveal-ease, cubic-bezier(0.16, 1, 0.3, 1)),
+      height 420ms var(--tp-reveal-ease, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+  .tp-corridor .tp-node {
+    transition: opacity 300ms var(--ease-out);
+  }
+}
+@keyframes tp-mask-up {
+  from {
+    transform: translateY(108%);
+  }
+}
+@keyframes tp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp-mask > span,
+  .tp-rise,
+  .tp-stagger-item {
+    animation: none;
+  }
+  .tp-tab-plate {
+    transition: none;
+  }
+}
+:root[data-motion="off"] .tp-mask > span,
+:root[data-motion="off"] .tp-rise,
+:root[data-motion="off"] .tp-stagger-item {
+  animation: none;
+}
+/* a section that holds keyboard focus is shown at once, never mid-entrance */
+.tp-reveal:focus-within {
+  opacity: 1;
+  transform: none;
+  transition-duration: 120ms;
+}
+/* the selected tab takes its own fill just after the sliding plate arrives (the plate shows the motion; the tab's own
+   fill keeps its text contrast computable at every moment, for axe and forced-colour modes alike) */
+.tp-tabs .tp-tab[aria-selected="true"] {
+  transition:
+    color 200ms var(--ease-out),
+    background-color 120ms var(--ease-out) 320ms;
+}

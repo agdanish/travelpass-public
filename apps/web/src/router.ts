@@ -7,7 +7,7 @@ import {
   useMemo,
   useSyncExternalStore,
 } from "react";
-import { STATIC } from "./api";
+import { DEMO, STATIC } from "./api";
 import type { Key } from "./i18n";
 
 /**
@@ -255,7 +255,8 @@ export const NOT_FOUND: RouteDef = route(
   "theme",
 );
 
-export const DEFAULT_PATH = STATIC ? "/about" : "/app";
+/** Where the site root opens: the browser demo (GitHub Pages) opens the reviewer path, written for a first visit. */
+export const DEFAULT_PATH = DEMO ? "/judge" : STATIC ? "/about" : "/app";
 
 export type Match = {
   def: RouteDef;

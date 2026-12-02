@@ -1,0 +1,579 @@
+# Full-assurance verification of the published bundles from a machine other than the operator's VM: an ephemeral
+# cloud container holding no TravelPass key, public RPCs only. Command as in README.md (Verify it yourself).
+# repository commit 6481951, 2026-12-02T13:13Z
+
+## LEDGER_NETWORK=hsk-mainnet pnpm proof:verify --file docs/proof/live-2026-12-02/mainnet-s1-ai-bundle.json --principal-signer 0x4bFf6A10E51d47F90138D3427E9a438e9b550D41 --owner-approver 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521
+{
+  "ok": true,
+  "assurance": "full",
+  "scope": "Partial verification: ok applies only to listed checks, not full delegated-authority validity.",
+  "completeAuthorityVerification": false,
+  "ownerApproval": {
+    "source": "principal-signed-mandate",
+    "approver": "0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521",
+    "present": true
+  },
+  "limitations": [
+    {
+      "id": "authority-purpose-factual",
+      "status": "unavailable",
+      "detail": "The signed purpose is an institutional declaration, not independent evidence of the actual service purpose."
+    },
+    {
+      "id": "authority-budget",
+      "status": "unavailable",
+      "detail": "The cumulative daily spend and fee-inclusive budget compliance cannot be independently established."
+    },
+    {
+      "id": "step-up-authorization",
+      "status": "unavailable",
+      "detail": "Any recorded step-up is committed by the institutions but is not independently authenticated as a principal approval."
+    }
+  ],
+  "checks": [
+    {
+      "id": "integrity",
+      "ok": true,
+      "detail": "Canonical bundle hash (integrity, not an identity trust anchor)"
+    },
+    {
+      "id": "strict-content",
+      "ok": true,
+      "detail": "No unsigned or unknown fields beyond the verified bundle schema"
+    },
+    {
+      "id": "version-consistency",
+      "ok": true,
+      "detail": "Bundle version matches the consent format (no downgrade that hides a signed scope)"
+    },
+    {
+      "id": "principal-signature",
+      "ok": true,
+      "detail": "Principal-signed delegated authority"
+    },
+    {
+      "id": "authority-binding",
+      "ok": true,
+      "detail": "Clearance commits to this authority and settlement asset"
+    },
+    {
+      "id": "authority-nominal-limits",
+      "ok": true,
+      "detail": "Nominal amount is within daily limit and within per-payment limit or recorded step-up; neither total debit nor step-up authenticity is established"
+    },
+    {
+      "id": "authority-scope",
+      "ok": true,
+      "detail": "Both institutions commit to the same purpose and jurisdictions; compare jurisdictions with the registry"
+    },
+    {
+      "id": "institution-identities",
+      "ok": true,
+      "detail": "One public signer per distinct institution; confirm against the registry"
+    },
+    {
+      "id": "bilateral-clearance",
+      "ok": true,
+      "detail": "Both clearance signatures recover to the supplied institution identities"
+    },
+    {
+      "id": "authority-single-debit-limit",
+      "ok": true,
+      "detail": "This debit alone fits the daily cap at pinned stablecoin face value; prior spend is not established"
+    },
+    {
+      "id": "exact-payment-consent",
+      "ok": true,
+      "detail": "Each institution signed the same preparation and wallet signing digest"
+    },
+    {
+      "id": "transaction-binding",
+      "ok": true,
+      "detail": "Unsigned token transaction matches payer, payee, exact raw amount, chain and token"
+    },
+    {
+      "id": "owner-approval-binding",
+      "ok": true,
+      "detail": "Owner pre-sign approval binds this exact digest, preparation, record, payee and amount; signed by 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521 (compare with the owner's published approver address)"
+    },
+    {
+      "id": "owner-approval-commitment",
+      "ok": true,
+      "detail": "The principal-signed mandate requires the owner's pre-sign approval by 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521; the approval is signed by that address"
+    },
+    {
+      "id": "settlement-countersignature",
+      "ok": true,
+      "detail": "Receiving institution countersigned this exact settlement tx, raw amount, authorization nonce, approvals, chain and asset"
+    },
+    {
+      "id": "consent-window",
+      "ok": true,
+      "detail": "Consent expiry is bounded by clearance and quote; historical proof is not fresh spending authority"
+    },
+    {
+      "id": "trusted-contracts",
+      "ok": true,
+      "detail": "Contracts and networks match independently selected deployment anchors"
+    },
+    {
+      "id": "trusted-owner-approver",
+      "ok": true,
+      "detail": "Principal-committed owner approver matches the independently supplied owner approver address"
+    },
+    {
+      "id": "trusted-principal",
+      "ok": true,
+      "detail": "Principal signing identity matched against independently approved customer directory"
+    },
+    {
+      "id": "rpc-networks",
+      "ok": true,
+      "detail": "RPC network identities"
+    },
+    {
+      "id": "authority-scope-registry",
+      "ok": true,
+      "detail": "Signed institution jurisdictions match the trusted registry at the observation block"
+    },
+    {
+      "id": "registered-authority",
+      "ok": true,
+      "detail": "Historical registry binds payer authority and both active agents to institutions"
+    },
+    {
+      "id": "registered-signer:HANGANG-KR",
+      "ok": true,
+      "detail": "Signer matched against trusted registry at authorization observation block"
+    },
+    {
+      "id": "registered-signer:HARBOUR-HK",
+      "ok": true,
+      "detail": "Signer matched against trusted registry at authorization observation block"
+    },
+    {
+      "id": "historical-window",
+      "ok": true,
+      "detail": "Authority/consent valid at the recorded observation block (not proof of off-chain wall-clock execution time)"
+    },
+    {
+      "id": "observed-block-bound",
+      "ok": true,
+      "detail": "Authorization observation block lies between the record's clearance and its settlement"
+    },
+    {
+      "id": "ledger-version",
+      "ok": true,
+      "detail": "Ledger supports countersigned settlement, so the bundle must carry the settlement countersignature (v4)"
+    },
+    {
+      "id": "owner-approval-window",
+      "ok": true,
+      "detail": "Owner approval had not expired at the observation block"
+    },
+    {
+      "id": "ledger-settlement",
+      "ok": true,
+      "detail": "Trusted ledger binds clearance and exact settled transaction"
+    },
+    {
+      "id": "ledger-countersigned-settlement",
+      "ok": true,
+      "detail": "Trusted ledger consumed this authorization nonce and stores the countersigned approvals hash"
+    },
+    {
+      "id": "settlement-receipt",
+      "ok": true,
+      "detail": "Transfer 500101 raw 0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5 → 0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7 and AuthorizationUsed found in 0xf659bbb20b199f7a53882f15a9b24d43b0e1fe5ffb3635a79c961ef69517f829 (receipt from primary, cross-source-receipts-root)"
+    }
+  ],
+  "trustAnchor": {
+    "file": "./deployments/177.json",
+    "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d"
+  }
+}
+exit=0
+
+## LEDGER_NETWORK=hsk-testnet pnpm proof:verify --file docs/proof/live-2026-12-02/testnet-s1-bundle.json --principal-signer 0x4bFf6A10E51d47F90138D3427E9a438e9b550D41 --owner-approver 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521
+{
+  "ok": true,
+  "assurance": "full",
+  "scope": "Partial verification: ok applies only to listed checks, not full delegated-authority validity.",
+  "completeAuthorityVerification": false,
+  "ownerApproval": {
+    "source": "principal-signed-mandate",
+    "approver": "0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521",
+    "present": true
+  },
+  "limitations": [
+    {
+      "id": "authority-purpose-factual",
+      "status": "unavailable",
+      "detail": "The signed purpose is an institutional declaration, not independent evidence of the actual service purpose."
+    },
+    {
+      "id": "authority-budget",
+      "status": "unavailable",
+      "detail": "The cumulative daily spend and fee-inclusive budget compliance cannot be independently established."
+    },
+    {
+      "id": "step-up-authorization",
+      "status": "unavailable",
+      "detail": "Any recorded step-up is committed by the institutions but is not independently authenticated as a principal approval."
+    }
+  ],
+  "checks": [
+    {
+      "id": "integrity",
+      "ok": true,
+      "detail": "Canonical bundle hash (integrity, not an identity trust anchor)"
+    },
+    {
+      "id": "strict-content",
+      "ok": true,
+      "detail": "No unsigned or unknown fields beyond the verified bundle schema"
+    },
+    {
+      "id": "version-consistency",
+      "ok": true,
+      "detail": "Bundle version matches the consent format (no downgrade that hides a signed scope)"
+    },
+    {
+      "id": "principal-signature",
+      "ok": true,
+      "detail": "Principal-signed delegated authority"
+    },
+    {
+      "id": "authority-binding",
+      "ok": true,
+      "detail": "Clearance commits to this authority and settlement asset"
+    },
+    {
+      "id": "authority-nominal-limits",
+      "ok": true,
+      "detail": "Nominal amount is within daily limit and within per-payment limit or recorded step-up; neither total debit nor step-up authenticity is established"
+    },
+    {
+      "id": "authority-scope",
+      "ok": true,
+      "detail": "Both institutions commit to the same purpose and jurisdictions; compare jurisdictions with the registry"
+    },
+    {
+      "id": "institution-identities",
+      "ok": true,
+      "detail": "One public signer per distinct institution; confirm against the registry"
+    },
+    {
+      "id": "bilateral-clearance",
+      "ok": true,
+      "detail": "Both clearance signatures recover to the supplied institution identities"
+    },
+    {
+      "id": "authority-single-debit-limit",
+      "ok": true,
+      "detail": "This debit alone fits the daily cap at pinned stablecoin face value; prior spend is not established"
+    },
+    {
+      "id": "exact-payment-consent",
+      "ok": true,
+      "detail": "Each institution signed the same preparation and wallet signing digest"
+    },
+    {
+      "id": "transaction-binding",
+      "ok": true,
+      "detail": "Unsigned token transaction matches payer, payee, exact raw amount, chain and token"
+    },
+    {
+      "id": "owner-approval-binding",
+      "ok": true,
+      "detail": "Owner pre-sign approval binds this exact digest, preparation, record, payee and amount; signed by 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521 (compare with the owner's published approver address)"
+    },
+    {
+      "id": "owner-approval-commitment",
+      "ok": true,
+      "detail": "The principal-signed mandate requires the owner's pre-sign approval by 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521; the approval is signed by that address"
+    },
+    {
+      "id": "settlement-countersignature",
+      "ok": true,
+      "detail": "Receiving institution countersigned this exact settlement tx, raw amount, authorization nonce, approvals, chain and asset"
+    },
+    {
+      "id": "consent-window",
+      "ok": true,
+      "detail": "Consent expiry is bounded by clearance and quote; historical proof is not fresh spending authority"
+    },
+    {
+      "id": "trusted-contracts",
+      "ok": true,
+      "detail": "Contracts and networks match independently selected deployment anchors"
+    },
+    {
+      "id": "trusted-owner-approver",
+      "ok": true,
+      "detail": "Principal-committed owner approver matches the independently supplied owner approver address"
+    },
+    {
+      "id": "trusted-principal",
+      "ok": true,
+      "detail": "Principal signing identity matched against independently approved customer directory"
+    },
+    {
+      "id": "rpc-networks",
+      "ok": true,
+      "detail": "RPC network identities"
+    },
+    {
+      "id": "authority-scope-registry",
+      "ok": true,
+      "detail": "Signed institution jurisdictions match the trusted registry at the observation block"
+    },
+    {
+      "id": "registered-authority",
+      "ok": true,
+      "detail": "Historical registry binds payer authority and both active agents to institutions"
+    },
+    {
+      "id": "registered-signer:HANGANG-KR",
+      "ok": true,
+      "detail": "Signer matched against trusted registry at authorization observation block"
+    },
+    {
+      "id": "registered-signer:HARBOUR-HK",
+      "ok": true,
+      "detail": "Signer matched against trusted registry at authorization observation block"
+    },
+    {
+      "id": "historical-window",
+      "ok": true,
+      "detail": "Authority/consent valid at the recorded observation block (not proof of off-chain wall-clock execution time)"
+    },
+    {
+      "id": "observed-block-bound",
+      "ok": true,
+      "detail": "Authorization observation block lies between the record's clearance and its settlement"
+    },
+    {
+      "id": "ledger-version",
+      "ok": true,
+      "detail": "Ledger supports countersigned settlement, so the bundle must carry the settlement countersignature (v4)"
+    },
+    {
+      "id": "owner-approval-window",
+      "ok": true,
+      "detail": "Owner approval had not expired at the observation block"
+    },
+    {
+      "id": "ledger-settlement",
+      "ok": true,
+      "detail": "Trusted ledger binds clearance and exact settled transaction"
+    },
+    {
+      "id": "ledger-countersigned-settlement",
+      "ok": true,
+      "detail": "Trusted ledger consumed this authorization nonce and stores the countersigned approvals hash"
+    },
+    {
+      "id": "settlement-receipt",
+      "ok": true,
+      "detail": "Transfer 500101 raw 0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5 → 0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7 and AuthorizationUsed found in 0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892 (receipt from primary, cross-source-receipts-root)"
+    }
+  ],
+  "trustAnchor": {
+    "file": "./deployments/133.json",
+    "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069"
+  }
+}
+exit=0
+
+## LEDGER_NETWORK=hsk-testnet pnpm proof:verify --file docs/proof/live-2026-12-02/testnet-ai-bundle.json --principal-signer 0x4bFf6A10E51d47F90138D3427E9a438e9b550D41 --owner-approver 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521
+{
+  "ok": true,
+  "assurance": "full",
+  "scope": "Partial verification: ok applies only to listed checks, not full delegated-authority validity.",
+  "completeAuthorityVerification": false,
+  "ownerApproval": {
+    "source": "principal-signed-mandate",
+    "approver": "0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521",
+    "present": true
+  },
+  "limitations": [
+    {
+      "id": "authority-purpose-factual",
+      "status": "unavailable",
+      "detail": "The signed purpose is an institutional declaration, not independent evidence of the actual service purpose."
+    },
+    {
+      "id": "authority-budget",
+      "status": "unavailable",
+      "detail": "The cumulative daily spend and fee-inclusive budget compliance cannot be independently established."
+    },
+    {
+      "id": "step-up-authorization",
+      "status": "unavailable",
+      "detail": "Any recorded step-up is committed by the institutions but is not independently authenticated as a principal approval."
+    }
+  ],
+  "checks": [
+    {
+      "id": "integrity",
+      "ok": true,
+      "detail": "Canonical bundle hash (integrity, not an identity trust anchor)"
+    },
+    {
+      "id": "strict-content",
+      "ok": true,
+      "detail": "No unsigned or unknown fields beyond the verified bundle schema"
+    },
+    {
+      "id": "version-consistency",
+      "ok": true,
+      "detail": "Bundle version matches the consent format (no downgrade that hides a signed scope)"
+    },
+    {
+      "id": "principal-signature",
+      "ok": true,
+      "detail": "Principal-signed delegated authority"
+    },
+    {
+      "id": "authority-binding",
+      "ok": true,
+      "detail": "Clearance commits to this authority and settlement asset"
+    },
+    {
+      "id": "authority-nominal-limits",
+      "ok": true,
+      "detail": "Nominal amount is within daily limit and within per-payment limit or recorded step-up; neither total debit nor step-up authenticity is established"
+    },
+    {
+      "id": "authority-scope",
+      "ok": true,
+      "detail": "Both institutions commit to the same purpose and jurisdictions; compare jurisdictions with the registry"
+    },
+    {
+      "id": "institution-identities",
+      "ok": true,
+      "detail": "One public signer per distinct institution; confirm against the registry"
+    },
+    {
+      "id": "bilateral-clearance",
+      "ok": true,
+      "detail": "Both clearance signatures recover to the supplied institution identities"
+    },
+    {
+      "id": "authority-single-debit-limit",
+      "ok": true,
+      "detail": "This debit alone fits the daily cap at pinned stablecoin face value; prior spend is not established"
+    },
+    {
+      "id": "exact-payment-consent",
+      "ok": true,
+      "detail": "Each institution signed the same preparation and wallet signing digest"
+    },
+    {
+      "id": "transaction-binding",
+      "ok": true,
+      "detail": "Unsigned token transaction matches payer, payee, exact raw amount, chain and token"
+    },
+    {
+      "id": "owner-approval-binding",
+      "ok": true,
+      "detail": "Owner pre-sign approval binds this exact digest, preparation, record, payee and amount; signed by 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521 (compare with the owner's published approver address)"
+    },
+    {
+      "id": "owner-approval-commitment",
+      "ok": true,
+      "detail": "The principal-signed mandate requires the owner's pre-sign approval by 0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521; the approval is signed by that address"
+    },
+    {
+      "id": "settlement-countersignature",
+      "ok": true,
+      "detail": "Receiving institution countersigned this exact settlement tx, raw amount, authorization nonce, approvals, chain and asset"
+    },
+    {
+      "id": "consent-window",
+      "ok": true,
+      "detail": "Consent expiry is bounded by clearance and quote; historical proof is not fresh spending authority"
+    },
+    {
+      "id": "trusted-contracts",
+      "ok": true,
+      "detail": "Contracts and networks match independently selected deployment anchors"
+    },
+    {
+      "id": "trusted-owner-approver",
+      "ok": true,
+      "detail": "Principal-committed owner approver matches the independently supplied owner approver address"
+    },
+    {
+      "id": "trusted-principal",
+      "ok": true,
+      "detail": "Principal signing identity matched against independently approved customer directory"
+    },
+    {
+      "id": "rpc-networks",
+      "ok": true,
+      "detail": "RPC network identities"
+    },
+    {
+      "id": "authority-scope-registry",
+      "ok": true,
+      "detail": "Signed institution jurisdictions match the trusted registry at the observation block"
+    },
+    {
+      "id": "registered-authority",
+      "ok": true,
+      "detail": "Historical registry binds payer authority and both active agents to institutions"
+    },
+    {
+      "id": "registered-signer:HANGANG-KR",
+      "ok": true,
+      "detail": "Signer matched against trusted registry at authorization observation block"
+    },
+    {
+      "id": "registered-signer:HARBOUR-HK",
+      "ok": true,
+      "detail": "Signer matched against trusted registry at authorization observation block"
+    },
+    {
+      "id": "historical-window",
+      "ok": true,
+      "detail": "Authority/consent valid at the recorded observation block (not proof of off-chain wall-clock execution time)"
+    },
+    {
+      "id": "observed-block-bound",
+      "ok": true,
+      "detail": "Authorization observation block lies between the record's clearance and its settlement"
+    },
+    {
+      "id": "ledger-version",
+      "ok": true,
+      "detail": "Ledger supports countersigned settlement, so the bundle must carry the settlement countersignature (v4)"
+    },
+    {
+      "id": "owner-approval-window",
+      "ok": true,
+      "detail": "Owner approval had not expired at the observation block"
+    },
+    {
+      "id": "ledger-settlement",
+      "ok": true,
+      "detail": "Trusted ledger binds clearance and exact settled transaction"
+    },
+    {
+      "id": "ledger-countersigned-settlement",
+      "ok": true,
+      "detail": "Trusted ledger consumed this authorization nonce and stores the countersigned approvals hash"
+    },
+    {
+      "id": "settlement-receipt",
+      "ok": true,
+      "detail": "Transfer 500051 raw 0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5 → 0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7 and AuthorizationUsed found in 0x1a9b91d44f4f3bb2bb69d5b49c82328d6f7bdcda999a74a96d102dfb8418e32c (receipt from primary, cross-source-receipts-root)"
+    }
+  ],
+  "trustAnchor": {
+    "file": "./deployments/133.json",
+    "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069"
+  }
+}
+exit=0
