@@ -1,0 +1,92 @@
+{
+  "schema": "travelpass.ai-procurement-run/1",
+  "class": "live HSP QA payment driven by a genuine model interpretation",
+  "network": "testnet",
+  "flowId": "01a235df-635e-777f-91d7-279462df695e",
+  "releaseSha": "5d7882c40a6dca161a61009754ce1269efa57f06",
+  "objective": {
+    "text": "We need the most complete and freshest Asia EV battery supply chain dataset: at least 90% supplier coverage and data no older than 30 days. Coverage and freshness matter more than price. Budget 1.00 USD.",
+    "provider": "gemini",
+    "requestedModel": "gemini-3.5-flash-lite",
+    "responseModel": "gemini-3.5-flash-lite",
+    "responseId": "4dYPa8DmI7DKv_gP-LDsoAo",
+    "rawSha256": "472974c516143f3aa27b45d9827d685ca133e7b906dc50554aac92788e3bccca",
+    "structured": {
+      "purpose": "dataset",
+      "category": "ev-battery-supply-chain",
+      "budgetUsd": "1.00",
+      "minCoveragePct": 90,
+      "maxFreshnessDays": 30,
+      "priority": "quality"
+    },
+    "weights": {
+      "price": 20,
+      "quality": 80
+    },
+    "validationChecks": [
+      "strict schema: exactly the six allowed keys, typed and bounded",
+      "category ev-battery-supply-chain is servable",
+      "budget equals the stated 1.00 USD",
+      "category equals the named ev-battery-supply-chain"
+    ],
+    "at": "2026-12-02T08:29:21.131Z",
+    "modelDriven": true
+  },
+  "selection": {
+    "offerId": "kowloon:ev-battery-q4-2026",
+    "vendor": "kowloon",
+    "sku": "ev-battery-q4-2026",
+    "usd": "0.50",
+    "defaultWeightsPick": "kowloon:ev-battery-q4-2026",
+    "candidates": [
+      {
+        "id": "busan:ev-battery-q4-2026-kr",
+        "usd": "0.40",
+        "exclusions": [
+          "coverage 74% is below the required 90%",
+          "data is 60 days old (limit 30)"
+        ],
+        "score": null
+      },
+      {
+        "id": "kowloon:ev-battery-q4-2026",
+        "usd": "0.50",
+        "exclusions": [],
+        "score": 92
+      },
+      {
+        "id": "shadow:ev-battery-q4-2026",
+        "usd": "0.20",
+        "exclusions": [
+          "HSK registry: Active, deny list SANCTIONS_DEMO"
+        ],
+        "score": null
+      }
+    ]
+  },
+  "consentingInstitutions": [
+    "0x48414e47414e472d4b5200000000000000000000000000000000000000000000",
+    "0x484152424f55522d484b00000000000000000000000000000000000000000000"
+  ],
+  "transactions": [
+    {
+      "label": "attest (133)",
+      "kind": "clearance",
+      "hash": "0x9c293960e5b1d933e955bd6062744c19475e3fa8b5ec6fa33a7283831950fd65",
+      "chainId": 133
+    },
+    {
+      "label": "settlement (11155111)",
+      "kind": "settlement",
+      "hash": "0x1a9b91d44f4f3bb2bb69d5b49c82328d6f7bdcda999a74a96d102dfb8418e32c",
+      "chainId": 11155111
+    },
+    {
+      "label": "settle (133)",
+      "kind": "countersigned-settlement",
+      "hash": "0x5a480dd98c9548ddc549d14422f904f4ad439d7026fd902bc5c0871af51cac35",
+      "chainId": 133
+    }
+  ],
+  "limits": "The model proposes bounded request fields only; mandate, budget, registry, vendor-signed order, bilateral clearance, owner approvals and verify-before-sign decide the payment."
+}

@@ -1,0 +1,1109 @@
+{
+  "contractName": "TravelPassRegistry",
+  "sourcePath": "src/TravelPassRegistry.sol",
+  "fullyQualifiedName": "src/TravelPassRegistry.sol:TravelPassRegistry",
+  "compiler": "v0.8.36+commit.8a079791",
+  "abi": [
+    {
+      "type": "constructor",
+      "inputs": [
+        {
+          "name": "admin_",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "regulator_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "DEFAULT_ADMIN_ROLE",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "REGULATOR_ROLE",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "agentInstitution",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "agentsOf",
+      "inputs": [
+        {
+          "name": "institutionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address[]",
+          "internalType": "address[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "denyReason",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "getAgent",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "internalType": "struct TravelPassRegistry.Agent",
+          "components": [
+            {
+              "name": "institutionId",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "principalRef",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "agentCardUrl",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "status",
+              "type": "uint8",
+              "internalType": "enum TravelPassRegistry.AgentStatus"
+            },
+            {
+              "name": "updatedAt",
+              "type": "uint64",
+              "internalType": "uint64"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "getInstitution",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "tuple",
+          "internalType": "struct TravelPassRegistry.Institution",
+          "components": [
+            {
+              "name": "id",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "jurisdiction",
+              "type": "bytes2",
+              "internalType": "bytes2"
+            },
+            {
+              "name": "admin",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "signer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "encryptionKey",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "endpoint",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "status",
+              "type": "uint8",
+              "internalType": "enum TravelPassRegistry.InstitutionStatus"
+            }
+          ]
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "getRoleAdmin",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "grantRole",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "hasRole",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "institutionAdmin",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "institutionIds",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32[]",
+          "internalType": "bytes32[]"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "institutionSigner",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "isAgentActive",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "registerAgent",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "institutionId",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "principalRef",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "agentCardUrl",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "registerInstitution",
+      "inputs": [
+        {
+          "name": "inst",
+          "type": "tuple",
+          "internalType": "struct TravelPassRegistry.Institution",
+          "components": [
+            {
+              "name": "id",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "jurisdiction",
+              "type": "bytes2",
+              "internalType": "bytes2"
+            },
+            {
+              "name": "admin",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "signer",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "encryptionKey",
+              "type": "bytes32",
+              "internalType": "bytes32"
+            },
+            {
+              "name": "endpoint",
+              "type": "string",
+              "internalType": "string"
+            },
+            {
+              "name": "status",
+              "type": "uint8",
+              "internalType": "enum TravelPassRegistry.InstitutionStatus"
+            }
+          ]
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "regulatorEncryptionKey",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "regulatorHold",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "regulatorInstitutionHold",
+      "inputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "renounceRole",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "callerConfirmation",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "revokeRole",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setAgentStatus",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "status",
+          "type": "uint8",
+          "internalType": "enum TravelPassRegistry.AgentStatus"
+        },
+        {
+          "name": "reasonCode",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setDenied",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "reasonCode",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setInstitutionStatus",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "status",
+          "type": "uint8",
+          "internalType": "enum TravelPassRegistry.InstitutionStatus"
+        },
+        {
+          "name": "reasonCode",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setRegulatorEncryptionKey",
+      "inputs": [
+        {
+          "name": "key",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "supportsInterface",
+      "inputs": [
+        {
+          "name": "interfaceId",
+          "type": "bytes4",
+          "internalType": "bytes4"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "updateInstitution",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "signer",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "encryptionKey",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "internalType": "string"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "event",
+      "name": "AgentRegistered",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "institutionId",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "principalRef",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "agentCardUrl",
+          "type": "string",
+          "indexed": false,
+          "internalType": "string"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "AgentStatusChanged",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "previous",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "enum TravelPassRegistry.AgentStatus"
+        },
+        {
+          "name": "current",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "enum TravelPassRegistry.AgentStatus"
+        },
+        {
+          "name": "reasonCode",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "DenyListUpdated",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "reasonCode",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "by",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "InstitutionRegistered",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "admin",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "signer",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "jurisdiction",
+          "type": "bytes2",
+          "indexed": false,
+          "internalType": "bytes2"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "InstitutionStatusChanged",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "status",
+          "type": "uint8",
+          "indexed": false,
+          "internalType": "enum TravelPassRegistry.InstitutionStatus"
+        },
+        {
+          "name": "reasonCode",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "InstitutionUpdated",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "signer",
+          "type": "address",
+          "indexed": false,
+          "internalType": "address"
+        },
+        {
+          "name": "encryptionKey",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "endpoint",
+          "type": "string",
+          "indexed": false,
+          "internalType": "string"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "RegulatorKeyUpdated",
+      "inputs": [
+        {
+          "name": "encryptionKey",
+          "type": "bytes32",
+          "indexed": false,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "RoleAdminChanged",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "previousAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "newAdminRole",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "RoleGranted",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "RoleRevoked",
+      "inputs": [
+        {
+          "name": "role",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "account",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        },
+        {
+          "name": "sender",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "error",
+      "name": "AccessControlBadConfirmation",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "AccessControlUnauthorizedAccount",
+      "inputs": [
+        {
+          "name": "account",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "neededRole",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "AgentAlreadyRegistered",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "AgentRevoked",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InstitutionExists",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InstitutionNotActive",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidId",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidStatus",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotInstitutionAdmin",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "caller",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "RegulatorHold",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "RegulatorInstitutionHold",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "Unauthorized",
+      "inputs": [
+        {
+          "name": "caller",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "UnknownAgent",
+      "inputs": [
+        {
+          "name": "agent",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "UnknownInstitution",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ZeroAddress",
+      "inputs": []
+    }
+  ],
+  "bytecode": "0x60803461011057601f611dc838819003918201601f19168301916001600160401b0383118484101761011457808492604094855283398101031261011057610052602061004b83610128565b9201610128565b6001600160a01b0382161580156100ff575b6100f05761007461007a9261013c565b506101b2565b505f516020611d685f395f51905f525f81815260208190527f30650aac40e464a35ed4b4e0e8da33cf5f26648287d41d74a88631d8361af836805490839055604051929182907fbd79b86ffe0ab8e8776151514217cd7cacd52c909f66475c3af44e129f0b00ff9080a4611b1590816102338239f35b63d92e233d60e01b5f5260045ffd5b506001600160a01b03811615610064565b5f80fd5b634e487b7160e01b5f52604160045260245ffd5b51906001600160a01b038216820361011057565b6001600160a01b0381165f9081525f516020611da85f395f51905f52602052604090205460ff166101ad576001600160a01b03165f8181525f516020611da85f395f51905f5260205260408120805460ff191660011790553391905f516020611d485f395f51905f528180a4600190565b505f90565b6001600160a01b0381165f9081525f516020611d885f395f51905f52602052604090205460ff166101ad576001600160a01b03165f8181525f516020611d885f395f51905f5260205260408120805460ff191660011790553391905f516020611d685f395f51905f52905f516020611d485f395f51905f529080a460019056fe6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a7146115df57508063144bf589146115a5578063154cac43146111c7578063224685cb1461118f578063248a9ca31461115d5780632f2ff15d1461112057806336568abe146110dc578063377b56b4146110bf5780633ac19cf314610ed3578063554c4f4b14610e3a5780635ea344ec14610cc35780636147553f14610c535780636bf60e3314610c1e5780636f4d96cc14610b685780637385ea9714610ab05780637f67f2bb146108d557806382a099f91461077357806391d148541461072b5780639a4b2f4f146106f35780639a6ea9ec146103a3578063a217fddf14610389578063a5775f6614610351578063b0da0b5c14610314578063b152ae59146102e5578063d547741f146102a1578063f4658d20146102555763fb3551ff14610145575f80fd5b346102515760203660031901126102515761015e611632565b5f608060405161016d816117ee565b82815282602082015260606040820152826060820152015260018060a01b03165f52600360205260405f206040516101a4816117ee565b815481526001820154916020820192835260036101c36002830161182a565b9160408401928352015460ff8116906060840192600483101561023d57610226610232916001600160401b0394865284608088019460081c168452604051978897602089525160208901525160408801525160a0606088015260c087019061165e565b935160808601906116bc565b511660a08301520390f35b634e487b7160e01b5f52602160045260245ffd5b5f80fd5b34610251576020366003190112610251577f3991fa0843f6ab0c15e039f73f401abed5951316378f661586dcf1ba8713cc3960206004356102946118ea565b80600855604051908152a1005b34610251576040366003190112610251576102e36004356102c0611648565b906102de6102d9825f525f602052600160405f20015490565b611946565b611a06565b005b34610251576020366003190112610251576004355f526007602052602060ff60405f2054166040519015158152f35b34610251576020366003190112610251576001600160a01b03610335611632565b165f526006602052602060ff60405f2054166040519015158152f35b34610251576020366003190112610251576001600160a01b03610372611632565b165f526003602052602060405f2054604051908152f35b34610251575f3660031901126102515760206040515f8152f35b34610251576080366003190112610251576103bc611632565b60243590604435906064356001600160401b038111610251576103e390369060040161168f565b90916103ee85611a86565b600281015460101c6001600160a01b031633036106dc576006015460ff16600381101561023d576001036106c9576001600160a01b03169283156106ba57835f52600360205260ff600360405f20015416600481101561023d576106a757604051610458816117ee565b85815260208101908282526001600160401b0384116106225760405190610489601f8601601f191660200183611809565b848252368587011161025157848660208401375f602086840101526040810191825260608101916001835260808201936001600160401b0342168552885f52600360205260405f20925183555160018301556002820190518051906001600160401b0382116106225761050682610500855461170f565b85611747565b602090601f831160011461064157918061053a9260039695945f92610636575b50508160011b915f199060031b1c19161790565b90555b019051600481101561023d576105839261055f6001600160401b0392846117ba565b51825468ffffffffffffffff001916911660081b68ffffffffffffffff0016179055565b845f52600460205260405f20805493600160401b851015610622576001850180835585101561060e577f74231af0efb87bb409b1c5afaac483322a2653f5851d688d009d879fd39ebf0094610609925f5260205f2001866bffffffffffffffffffffffff60a01b82541617905560405193849384526040602085015260408401916118ca565b0390a3005b634e487b7160e01b5f52603260045260245ffd5b634e487b7160e01b5f52604160045260245ffd5b015190508d80610526565b90601f19831691845f52815f20925f5b81811061068f575091600193918560039897969410610678575b505050811b01905561053d565b01515f1983881b60f8161c191690558c808061066b565b92936020600181928786015181550195019301610651565b83630654cb8760e11b5f5260045260245ffd5b63d92e233d60e01b5f5260045ffd5b8463f3c9c6d560e01b5f5260045260245ffd5b85634a728ab760e11b5f526004523360245260445ffd5b34610251576020366003190112610251576004355f526001602052602060018060a01b03600260405f20015460101c16604051908152f35b3461025157604036600319011261025157610744611648565b6004355f525f60205260405f209060018060a01b03165f52602052602060ff60405f2054166040519015158152f35b346102515760603660031901126102515760043560243560038110801561025157335f9081525f516020611ac05f395f51905f5260209081526040808320547fad3228b676f7d3cd4284a5443f17f1962b36e491b30a40b2405849e597ba5fb59092529091205460ff918216911615806108cd575b6108ba576107f584611a86565b83156108ab57845f52600760205260ff60405f205416806108a3575b6108905760069161086d575b01901561023d577fb5a430080832a541a2c72820abc13825ccf744f8de66c265be9a825a8393c1b19160409160ff1981541660ff831617905561086282518092611682565b6044356020820152a2005b5f858152600760205260409020805460ff1916600186141560ff1617905561081d565b8463dbd6ee9160e01b5f5260045260245ffd5b508115610811565b6307a92f1960e51b5f5260045ffd5b63472511eb60e11b5f523360045260245ffd5b5080156107e8565b34610251576080366003190112610251576004356108f1611648565b906044356064356001600160401b0381116102515761091490369060040161168f565b939061091f84611a86565b600281015490929060101c6001600160a01b03163303610a99576001600160a01b03169182156106ba576003810180546001600160a01b0319168417905560048101849055600501946001600160401b0381116106225761098a81610984885461170f565b88611747565b5f95601f8211600114610a105790610a0092916109df82807f35f74699fa3697d4889e22029f27cbc067220118b1fb5fc5a60ab3f6058158c8999a5f91610a05575b508160011b915f199060031b1c19161790565b90555b604051948594855260208501526060604085015260608401916118ca565b0390a2005b90508501358b6109cc565b601f198216815f5260205f20905f5b818110610a815750907f35f74699fa3697d4889e22029f27cbc067220118b1fb5fc5a60ab3f6058158c8979884610a009695949310610a68575b5050600182811b0190556109e2565b8401355f19600385901b60f8161c191690558880610a59565b858a013583556020998a019960019093019201610a1f565b84634a728ab760e11b5f526004523360245260445ffd5b34610251576020366003190112610251576004355f52600460205260405f20604051806020835491828152019081935f5260205f20905f5b818110610b495750505081610afe910382611809565b604051918291602083019060208452518091526040830191905f5b818110610b27575050500390f35b82516001600160a01b0316845285945060209384019390920191600101610b19565b82546001600160a01b0316845260209093019260019283019201610ae8565b34610251575f366003190112610251576040518060206002549283815201809260025f527f405787fa12a823e0f2b7631cc41b3ba8828b3321ca811111fa75cd3aa3bb5ace905f5b818110610c085750505081610bc6910382611809565b604051918291602083019060208452518091526040830191905f5b818110610bef575050500390f35b8251845285945060209384019390920191600101610be1565b8254845260209093019260019283019201610bb0565b34610251576020366003190112610251576004355f526001602052602060018060a01b03600360405f20015416604051908152f35b3461025157604036600319011261025157610c6c611632565b60243590610c786118ea565b6001600160a01b031680156106ba57805f5260056020528160405f20556040519182527f6f24f9d68e308ae3748666d9d047b01d8b1ece0ac69f929cefddfac54cffc36460203393a3005b34610251576020366003190112610251575f60e0604051610ce3816117d2565b828152606060208201528260408201528260608201528260808201528260a0820152606060c082015201526004355f52600160205260405f20604051610d28816117d2565b81548152610d386001830161182a565b91602082019283526002810154604083019161ffff60f01b8260f01b168352606084019160018060a01b039060101c16825260018060a01b03600382015416926080850193845260048201549160a0860192835260ff6006610d9c6005840161182a565b9260c089019384520154169260e0870195600385101561023d57610e3695610e29958852610de76040519a8b9a60208c525160208c01525161010060408c01526101208b019061165e565b94516001600160f01b03191660608a0152516001600160a01b0390811660808a015290511660a08801525160c087015251858203601f190160e087015261165e565b9151610100840190611682565b0390f35b34610251576020366003190112610251576001600160a01b03610e5b611632565b16805f52600360205260405f2060ff600382015416600481101561023d576001149081610eac575b5080610e97575b6020906040519015158152f35b505f526005602052602060405f205415610e8a565b9050545f52600160205260ff600660405f20015416600381101561023d5760011482610e83565b3461025157606036600319011261025157610eec611632565b6024359060048210156102515760018060a01b0316805f52600360205260405f2091600383019260ff84541690600482101561023d5781156110ac5754805f52600160205260018060a01b03600260405f20015460101c1633141580611087575b611071575081156108ab5760031461105e57335f9081525f516020611ac05f395f51905f52602090815260408083205485845260069092529091205460ff918216911680611056575b6110435790610ff091611020575b610fd960ff85541694610fb783826117ba565b805468ffffffffffffffff0019164260081b68ffffffffffffffff0016179055565b610fe660405180956116bc565b60208401906116bc565b60443560408301527f57bc831cbfbdc8f5cb8cfb8fa18e4c19626540a5d75e4b91abafbeb69b79ef3b60603393a3005b5f838152600660205260409020805460ff1916600183141560ff16179055610fa4565b82633c7f291b60e21b5f5260045260245ffd5b508015610f96565b50631d2ac3af60e01b5f5260045260245ffd5b634a728ab760e11b5f526004523360245260445ffd5b50335f9081525f516020611ac05f395f51905f52602052604090205460ff1615610f4d565b8363469f22fb60e11b5f5260045260245ffd5b34610251575f366003190112610251576020600854604051908152f35b34610251576040366003190112610251576110f5611648565b336001600160a01b03821603611111576102e390600435611a06565b63334bd91960e11b5f5260045ffd5b34610251576040366003190112610251576102e360043561113f611648565b906111586102d9825f525f602052600160405f20015490565b61197e565b346102515760203660031901126102515760206111876004355f525f602052600160405f20015490565b604051908152f35b34610251576020366003190112610251576001600160a01b036111b0611632565b165f526005602052602060405f2054604051908152f35b34610251576020366003190112610251576004356001600160401b0381116102515780600401610100600319833603011261025157335f9081527fad3228b676f7d3cd4284a5443f17f1962b36e491b30a40b2405849e597ba5fb5602052604090205460ff161561158e57803591821561157f57825f52600160205260ff600660405f20015416600381101561023d5761156c5760648101906001600160a01b03611271836116c9565b16158015611550575b6106ba57835f52600160205260405f2084815561129a60248301856116dd565b60018301916001600160401b038211610622576112bb82610500855461170f565b5f90601f83116001146114ec576112e892915f91836114e15750508160011b915f199060031b1c19161790565b90555b61137660448301946112fc866117a5565b60028401805490919062010000600160b01b03611318896116c9565b60101b169160f01c9069ffffffffffffffffffff60b01b161717905560c46084850194611344866116c9565b6003860180546001600160a01b0319166001600160a01b0390921691909117905560a4810135600486015501906116dd565b60058301916001600160401b0382116106225761139782610500855461170f565b5f90601f83116001146114795791806113c99260069695945f9261146e5750508160011b915f199060031b1c19161790565b90555b01805460ff1916600117905560025492600160401b841015610622576001840160025560025484101561060e5761144361143d611437606095887f22f6fa8346e728d03ec2d7296ec94afcc62185186e2394e86b521d07370aaf299860025f5260205f2001556116c9565b936116c9565b916117a5565b604080516001600160a01b0394851681529390921660208401526001600160f01b03191690820152a2005b013590508a80610526565b601f19831691845f5260205f20925f5b8181106114c95750916001939185600698979694106114b0575b505050811b0190556113cc565b01355f19600384901b60f8161c191690558980806114a3565b91936020600181928787013581550195019201611489565b013590508980610526565b601f19831691845f5260205f20925f5b818110611538575090846001959493921061151f575b505050811b0190556112eb565b01355f19600384901b60f8161c19169055888080611512565b919360206001819287870135815501950192016114fc565b506001600160a01b03611565608483016116c9565b161561127a565b82636406c83f60e11b5f5260045260245ffd5b631bf4348160e31b5f5260045ffd5b63e2517d3f60e01b5f52336004525f60245260445ffd5b34610251575f3660031901126102515760206040517f20b5f7ac978e5d6199de06401411960dfa81d2f762655f6206bdc61d46fc19e68152f35b34610251576020366003190112610251576004359063ffffffff60e01b821680920361025157602091637965db0b60e01b8114908115611621575b5015158152f35b6301ffc9a760e01b1490508361161a565b600435906001600160a01b038216820361025157565b602435906001600160a01b038216820361025157565b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b90600382101561023d5752565b9181601f84011215610251578235916001600160401b038311610251576020838186019501011161025157565b90600482101561023d5752565b356001600160a01b03811681036102515790565b903590601e198136030182121561025157018035906001600160401b0382116102515760200191813603831361025157565b90600182811c9216801561173d575b602083101461172957565b634e487b7160e01b5f52602260045260245ffd5b91607f169161171e565b919091601f8311611758575b505050565b81831161176457505050565b5f5260205f206020601f830160051c921061179d575b81601f9101920160051c03905f5b82811015611753575f82820155600101611788565b5f915061177a565b356001600160f01b0319811681036102515790565b90600481101561023d5760ff80198354169116179055565b61010081019081106001600160401b0382111761062257604052565b60a081019081106001600160401b0382111761062257604052565b90601f801991011681019081106001600160401b0382111761062257604052565b9060405191825f82549261183d8461170f565b80845293600181169081156118a85750600114611864575b5061186292500383611809565b565b90505f9291925260205f20905f915b81831061188c575050906020611862928201015f611855565b6020919350806001915483858901015201910190918492611873565b90506020925061186294915060ff191682840152151560051b8201015f611855565b908060209392818452848401375f828201840152601f01601f1916010190565b335f9081525f516020611ac05f395f51905f52602052604090205460ff161561190f57565b63e2517d3f60e01b5f52336004527f20b5f7ac978e5d6199de06401411960dfa81d2f762655f6206bdc61d46fc19e660245260445ffd5b5f8181526020818152604080832033845290915290205460ff16156119685750565b63e2517d3f60e01b5f523360045260245260445ffd5b5f818152602081815260408083206001600160a01b038616845290915290205460ff16611a00575f818152602081815260408083206001600160a01b0395909516808452949091528120805460ff19166001179055339291907f2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d9080a4600190565b50505f90565b5f818152602081815260408083206001600160a01b038616845290915290205460ff1615611a00575f818152602081815260408083206001600160a01b0395909516808452949091528120805460ff19169055339291907ff6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b9080a4600190565b90815f52600160205260405f209160ff600684015416600381101561023d5715611aad5750565b63750f245360e01b5f5260045260245ffdfe30650aac40e464a35ed4b4e0e8da33cf5f26648287d41d74a88631d8361af835a264697066735822122050977414d4bfb681399ab9bf76fef0e32aeff9bd5e5c40ed802bd90d882975f064736f6c634300082400332f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d20b5f7ac978e5d6199de06401411960dfa81d2f762655f6206bdc61d46fc19e630650aac40e464a35ed4b4e0e8da33cf5f26648287d41d74a88631d8361af835ad3228b676f7d3cd4284a5443f17f1962b36e491b30a40b2405849e597ba5fb5",
+  "deployedBytecode": "0x6080806040526004361015610012575f80fd5b5f3560e01c90816301ffc9a7146115df57508063144bf589146115a5578063154cac43146111c7578063224685cb1461118f578063248a9ca31461115d5780632f2ff15d1461112057806336568abe146110dc578063377b56b4146110bf5780633ac19cf314610ed3578063554c4f4b14610e3a5780635ea344ec14610cc35780636147553f14610c535780636bf60e3314610c1e5780636f4d96cc14610b685780637385ea9714610ab05780637f67f2bb146108d557806382a099f91461077357806391d148541461072b5780639a4b2f4f146106f35780639a6ea9ec146103a3578063a217fddf14610389578063a5775f6614610351578063b0da0b5c14610314578063b152ae59146102e5578063d547741f146102a1578063f4658d20146102555763fb3551ff14610145575f80fd5b346102515760203660031901126102515761015e611632565b5f608060405161016d816117ee565b82815282602082015260606040820152826060820152015260018060a01b03165f52600360205260405f206040516101a4816117ee565b815481526001820154916020820192835260036101c36002830161182a565b9160408401928352015460ff8116906060840192600483101561023d57610226610232916001600160401b0394865284608088019460081c168452604051978897602089525160208901525160408801525160a0606088015260c087019061165e565b935160808601906116bc565b511660a08301520390f35b634e487b7160e01b5f52602160045260245ffd5b5f80fd5b34610251576020366003190112610251577f3991fa0843f6ab0c15e039f73f401abed5951316378f661586dcf1ba8713cc3960206004356102946118ea565b80600855604051908152a1005b34610251576040366003190112610251576102e36004356102c0611648565b906102de6102d9825f525f602052600160405f20015490565b611946565b611a06565b005b34610251576020366003190112610251576004355f526007602052602060ff60405f2054166040519015158152f35b34610251576020366003190112610251576001600160a01b03610335611632565b165f526006602052602060ff60405f2054166040519015158152f35b34610251576020366003190112610251576001600160a01b03610372611632565b165f526003602052602060405f2054604051908152f35b34610251575f3660031901126102515760206040515f8152f35b34610251576080366003190112610251576103bc611632565b60243590604435906064356001600160401b038111610251576103e390369060040161168f565b90916103ee85611a86565b600281015460101c6001600160a01b031633036106dc576006015460ff16600381101561023d576001036106c9576001600160a01b03169283156106ba57835f52600360205260ff600360405f20015416600481101561023d576106a757604051610458816117ee565b85815260208101908282526001600160401b0384116106225760405190610489601f8601601f191660200183611809565b848252368587011161025157848660208401375f602086840101526040810191825260608101916001835260808201936001600160401b0342168552885f52600360205260405f20925183555160018301556002820190518051906001600160401b0382116106225761050682610500855461170f565b85611747565b602090601f831160011461064157918061053a9260039695945f92610636575b50508160011b915f199060031b1c19161790565b90555b019051600481101561023d576105839261055f6001600160401b0392846117ba565b51825468ffffffffffffffff001916911660081b68ffffffffffffffff0016179055565b845f52600460205260405f20805493600160401b851015610622576001850180835585101561060e577f74231af0efb87bb409b1c5afaac483322a2653f5851d688d009d879fd39ebf0094610609925f5260205f2001866bffffffffffffffffffffffff60a01b82541617905560405193849384526040602085015260408401916118ca565b0390a3005b634e487b7160e01b5f52603260045260245ffd5b634e487b7160e01b5f52604160045260245ffd5b015190508d80610526565b90601f19831691845f52815f20925f5b81811061068f575091600193918560039897969410610678575b505050811b01905561053d565b01515f1983881b60f8161c191690558c808061066b565b92936020600181928786015181550195019301610651565b83630654cb8760e11b5f5260045260245ffd5b63d92e233d60e01b5f5260045ffd5b8463f3c9c6d560e01b5f5260045260245ffd5b85634a728ab760e11b5f526004523360245260445ffd5b34610251576020366003190112610251576004355f526001602052602060018060a01b03600260405f20015460101c16604051908152f35b3461025157604036600319011261025157610744611648565b6004355f525f60205260405f209060018060a01b03165f52602052602060ff60405f2054166040519015158152f35b346102515760603660031901126102515760043560243560038110801561025157335f9081525f516020611ac05f395f51905f5260209081526040808320547fad3228b676f7d3cd4284a5443f17f1962b36e491b30a40b2405849e597ba5fb59092529091205460ff918216911615806108cd575b6108ba576107f584611a86565b83156108ab57845f52600760205260ff60405f205416806108a3575b6108905760069161086d575b01901561023d577fb5a430080832a541a2c72820abc13825ccf744f8de66c265be9a825a8393c1b19160409160ff1981541660ff831617905561086282518092611682565b6044356020820152a2005b5f858152600760205260409020805460ff1916600186141560ff1617905561081d565b8463dbd6ee9160e01b5f5260045260245ffd5b508115610811565b6307a92f1960e51b5f5260045ffd5b63472511eb60e11b5f523360045260245ffd5b5080156107e8565b34610251576080366003190112610251576004356108f1611648565b906044356064356001600160401b0381116102515761091490369060040161168f565b939061091f84611a86565b600281015490929060101c6001600160a01b03163303610a99576001600160a01b03169182156106ba576003810180546001600160a01b0319168417905560048101849055600501946001600160401b0381116106225761098a81610984885461170f565b88611747565b5f95601f8211600114610a105790610a0092916109df82807f35f74699fa3697d4889e22029f27cbc067220118b1fb5fc5a60ab3f6058158c8999a5f91610a05575b508160011b915f199060031b1c19161790565b90555b604051948594855260208501526060604085015260608401916118ca565b0390a2005b90508501358b6109cc565b601f198216815f5260205f20905f5b818110610a815750907f35f74699fa3697d4889e22029f27cbc067220118b1fb5fc5a60ab3f6058158c8979884610a009695949310610a68575b5050600182811b0190556109e2565b8401355f19600385901b60f8161c191690558880610a59565b858a013583556020998a019960019093019201610a1f565b84634a728ab760e11b5f526004523360245260445ffd5b34610251576020366003190112610251576004355f52600460205260405f20604051806020835491828152019081935f5260205f20905f5b818110610b495750505081610afe910382611809565b604051918291602083019060208452518091526040830191905f5b818110610b27575050500390f35b82516001600160a01b0316845285945060209384019390920191600101610b19565b82546001600160a01b0316845260209093019260019283019201610ae8565b34610251575f366003190112610251576040518060206002549283815201809260025f527f405787fa12a823e0f2b7631cc41b3ba8828b3321ca811111fa75cd3aa3bb5ace905f5b818110610c085750505081610bc6910382611809565b604051918291602083019060208452518091526040830191905f5b818110610bef575050500390f35b8251845285945060209384019390920191600101610be1565b8254845260209093019260019283019201610bb0565b34610251576020366003190112610251576004355f526001602052602060018060a01b03600360405f20015416604051908152f35b3461025157604036600319011261025157610c6c611632565b60243590610c786118ea565b6001600160a01b031680156106ba57805f5260056020528160405f20556040519182527f6f24f9d68e308ae3748666d9d047b01d8b1ece0ac69f929cefddfac54cffc36460203393a3005b34610251576020366003190112610251575f60e0604051610ce3816117d2565b828152606060208201528260408201528260608201528260808201528260a0820152606060c082015201526004355f52600160205260405f20604051610d28816117d2565b81548152610d386001830161182a565b91602082019283526002810154604083019161ffff60f01b8260f01b168352606084019160018060a01b039060101c16825260018060a01b03600382015416926080850193845260048201549160a0860192835260ff6006610d9c6005840161182a565b9260c089019384520154169260e0870195600385101561023d57610e3695610e29958852610de76040519a8b9a60208c525160208c01525161010060408c01526101208b019061165e565b94516001600160f01b03191660608a0152516001600160a01b0390811660808a015290511660a08801525160c087015251858203601f190160e087015261165e565b9151610100840190611682565b0390f35b34610251576020366003190112610251576001600160a01b03610e5b611632565b16805f52600360205260405f2060ff600382015416600481101561023d576001149081610eac575b5080610e97575b6020906040519015158152f35b505f526005602052602060405f205415610e8a565b9050545f52600160205260ff600660405f20015416600381101561023d5760011482610e83565b3461025157606036600319011261025157610eec611632565b6024359060048210156102515760018060a01b0316805f52600360205260405f2091600383019260ff84541690600482101561023d5781156110ac5754805f52600160205260018060a01b03600260405f20015460101c1633141580611087575b611071575081156108ab5760031461105e57335f9081525f516020611ac05f395f51905f52602090815260408083205485845260069092529091205460ff918216911680611056575b6110435790610ff091611020575b610fd960ff85541694610fb783826117ba565b805468ffffffffffffffff0019164260081b68ffffffffffffffff0016179055565b610fe660405180956116bc565b60208401906116bc565b60443560408301527f57bc831cbfbdc8f5cb8cfb8fa18e4c19626540a5d75e4b91abafbeb69b79ef3b60603393a3005b5f838152600660205260409020805460ff1916600183141560ff16179055610fa4565b82633c7f291b60e21b5f5260045260245ffd5b508015610f96565b50631d2ac3af60e01b5f5260045260245ffd5b634a728ab760e11b5f526004523360245260445ffd5b50335f9081525f516020611ac05f395f51905f52602052604090205460ff1615610f4d565b8363469f22fb60e11b5f5260045260245ffd5b34610251575f366003190112610251576020600854604051908152f35b34610251576040366003190112610251576110f5611648565b336001600160a01b03821603611111576102e390600435611a06565b63334bd91960e11b5f5260045ffd5b34610251576040366003190112610251576102e360043561113f611648565b906111586102d9825f525f602052600160405f20015490565b61197e565b346102515760203660031901126102515760206111876004355f525f602052600160405f20015490565b604051908152f35b34610251576020366003190112610251576001600160a01b036111b0611632565b165f526005602052602060405f2054604051908152f35b34610251576020366003190112610251576004356001600160401b0381116102515780600401610100600319833603011261025157335f9081527fad3228b676f7d3cd4284a5443f17f1962b36e491b30a40b2405849e597ba5fb5602052604090205460ff161561158e57803591821561157f57825f52600160205260ff600660405f20015416600381101561023d5761156c5760648101906001600160a01b03611271836116c9565b16158015611550575b6106ba57835f52600160205260405f2084815561129a60248301856116dd565b60018301916001600160401b038211610622576112bb82610500855461170f565b5f90601f83116001146114ec576112e892915f91836114e15750508160011b915f199060031b1c19161790565b90555b61137660448301946112fc866117a5565b60028401805490919062010000600160b01b03611318896116c9565b60101b169160f01c9069ffffffffffffffffffff60b01b161717905560c46084850194611344866116c9565b6003860180546001600160a01b0319166001600160a01b0390921691909117905560a4810135600486015501906116dd565b60058301916001600160401b0382116106225761139782610500855461170f565b5f90601f83116001146114795791806113c99260069695945f9261146e5750508160011b915f199060031b1c19161790565b90555b01805460ff1916600117905560025492600160401b841015610622576001840160025560025484101561060e5761144361143d611437606095887f22f6fa8346e728d03ec2d7296ec94afcc62185186e2394e86b521d07370aaf299860025f5260205f2001556116c9565b936116c9565b916117a5565b604080516001600160a01b0394851681529390921660208401526001600160f01b03191690820152a2005b013590508a80610526565b601f19831691845f5260205f20925f5b8181106114c95750916001939185600698979694106114b0575b505050811b0190556113cc565b01355f19600384901b60f8161c191690558980806114a3565b91936020600181928787013581550195019201611489565b013590508980610526565b601f19831691845f5260205f20925f5b818110611538575090846001959493921061151f575b505050811b0190556112eb565b01355f19600384901b60f8161c19169055888080611512565b919360206001819287870135815501950192016114fc565b506001600160a01b03611565608483016116c9565b161561127a565b82636406c83f60e11b5f5260045260245ffd5b631bf4348160e31b5f5260045ffd5b63e2517d3f60e01b5f52336004525f60245260445ffd5b34610251575f3660031901126102515760206040517f20b5f7ac978e5d6199de06401411960dfa81d2f762655f6206bdc61d46fc19e68152f35b34610251576020366003190112610251576004359063ffffffff60e01b821680920361025157602091637965db0b60e01b8114908115611621575b5015158152f35b6301ffc9a760e01b1490508361161a565b600435906001600160a01b038216820361025157565b602435906001600160a01b038216820361025157565b805180835260209291819084018484015e5f828201840152601f01601f1916010190565b90600382101561023d5752565b9181601f84011215610251578235916001600160401b038311610251576020838186019501011161025157565b90600482101561023d5752565b356001600160a01b03811681036102515790565b903590601e198136030182121561025157018035906001600160401b0382116102515760200191813603831361025157565b90600182811c9216801561173d575b602083101461172957565b634e487b7160e01b5f52602260045260245ffd5b91607f169161171e565b919091601f8311611758575b505050565b81831161176457505050565b5f5260205f206020601f830160051c921061179d575b81601f9101920160051c03905f5b82811015611753575f82820155600101611788565b5f915061177a565b356001600160f01b0319811681036102515790565b90600481101561023d5760ff80198354169116179055565b61010081019081106001600160401b0382111761062257604052565b60a081019081106001600160401b0382111761062257604052565b90601f801991011681019081106001600160401b0382111761062257604052565b9060405191825f82549261183d8461170f565b80845293600181169081156118a85750600114611864575b5061186292500383611809565b565b90505f9291925260205f20905f915b81831061188c575050906020611862928201015f611855565b6020919350806001915483858901015201910190918492611873565b90506020925061186294915060ff191682840152151560051b8201015f611855565b908060209392818452848401375f828201840152601f01601f1916010190565b335f9081525f516020611ac05f395f51905f52602052604090205460ff161561190f57565b63e2517d3f60e01b5f52336004527f20b5f7ac978e5d6199de06401411960dfa81d2f762655f6206bdc61d46fc19e660245260445ffd5b5f8181526020818152604080832033845290915290205460ff16156119685750565b63e2517d3f60e01b5f523360045260245260445ffd5b5f818152602081815260408083206001600160a01b038616845290915290205460ff16611a00575f818152602081815260408083206001600160a01b0395909516808452949091528120805460ff19166001179055339291907f2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d9080a4600190565b50505f90565b5f818152602081815260408083206001600160a01b038616845290915290205460ff1615611a00575f818152602081815260408083206001600160a01b0395909516808452949091528120805460ff19169055339291907ff6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b9080a4600190565b90815f52600160205260405f209160ff600684015416600381101561023d5715611aad5750565b63750f245360e01b5f5260045260245ffdfe30650aac40e464a35ed4b4e0e8da33cf5f26648287d41d74a88631d8361af835a264697066735822122050977414d4bfb681399ab9bf76fef0e32aeff9bd5e5c40ed802bd90d882975f064736f6c63430008240033",
+  "standardJsonInput": {
+    "language": "Solidity",
+    "sources": {
+      "node_modules/@openzeppelin/contracts/access/AccessControl.sol": {
+        "content": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v5.6.0) (access/AccessControl.sol)\n\npragma solidity ^0.8.20;\n\nimport {IAccessControl} from \"./IAccessControl.sol\";\nimport {Context} from \"../utils/Context.sol\";\nimport {ERC165} from \"../utils/introspection/ERC165.sol\";\n\n/**\n * @dev Contract module that allows children to implement role-based access\n * control mechanisms. This is a lightweight version that doesn't allow enumerating role\n * members except through off-chain means by accessing the contract event logs. Some\n * applications may benefit from on-chain enumerability, for those cases see\n * {AccessControlEnumerable}.\n *\n * Roles are referred to by their `bytes32` identifier. These should be exposed\n * in the external API and be unique. The best way to achieve this is by\n * using `public constant` hash digests:\n *\n * ```solidity\n * bytes32 public constant MY_ROLE = keccak256(\"MY_ROLE\");\n * ```\n *\n * Roles can be used to represent a set of permissions. To restrict access to a\n * function call, use {hasRole}:\n *\n * ```solidity\n * function foo() public {\n *     require(hasRole(MY_ROLE, msg.sender));\n *     ...\n * }\n * ```\n *\n * Roles can be granted and revoked dynamically via the {grantRole} and\n * {revokeRole} functions. Each role has an associated admin role, and only\n * accounts that have a role's admin role can call {grantRole} and {revokeRole}.\n *\n * By default, the admin role for all roles is `DEFAULT_ADMIN_ROLE`, which means\n * that only accounts with this role will be able to grant or revoke other\n * roles. More complex role relationships can be created by using\n * {_setRoleAdmin}.\n *\n * WARNING: The `DEFAULT_ADMIN_ROLE` is also its own admin: it has permission to\n * grant and revoke this role. Extra precautions should be taken to secure\n * accounts that have been granted it. We recommend using {AccessControlDefaultAdminRules}\n * to enforce additional security measures for this role.\n */\nabstract contract AccessControl is Context, IAccessControl, ERC165 {\n    struct RoleData {\n        mapping(address account => bool) hasRole;\n        bytes32 adminRole;\n    }\n\n    mapping(bytes32 role => RoleData) private _roles;\n\n    bytes32 public constant DEFAULT_ADMIN_ROLE = 0x00;\n\n    /**\n     * @dev Modifier that checks that an account has a specific role. Reverts\n     * with an {AccessControlUnauthorizedAccount} error including the required role.\n     */\n    modifier onlyRole(bytes32 role) {\n        _checkRole(role);\n        _;\n    }\n\n    /// @inheritdoc ERC165\n    function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\n        return interfaceId == type(IAccessControl).interfaceId || super.supportsInterface(interfaceId);\n    }\n\n    /**\n     * @dev Returns `true` if `account` has been granted `role`.\n     */\n    function hasRole(bytes32 role, address account) public view virtual returns (bool) {\n        return _roles[role].hasRole[account];\n    }\n\n    /**\n     * @dev Reverts with an {AccessControlUnauthorizedAccount} error if `_msgSender()`\n     * is missing `role`. Overriding this function changes the behavior of the {onlyRole} modifier.\n     */\n    function _checkRole(bytes32 role) internal view virtual {\n        _checkRole(role, _msgSender());\n    }\n\n    /**\n     * @dev Reverts with an {AccessControlUnauthorizedAccount} error if `account`\n     * is missing `role`.\n     */\n    function _checkRole(bytes32 role, address account) internal view virtual {\n        if (!hasRole(role, account)) {\n            revert AccessControlUnauthorizedAccount(account, role);\n        }\n    }\n\n    /**\n     * @dev Returns the admin role that controls `role`. See {grantRole} and\n     * {revokeRole}.\n     *\n     * To change a role's admin, use {_setRoleAdmin}.\n     */\n    function getRoleAdmin(bytes32 role) public view virtual returns (bytes32) {\n        return _roles[role].adminRole;\n    }\n\n    /**\n     * @dev Grants `role` to `account`.\n     *\n     * If `account` had not been already granted `role`, emits a {RoleGranted}\n     * event.\n     *\n     * Requirements:\n     *\n     * - the caller must have ``role``'s admin role.\n     *\n     * May emit a {RoleGranted} event.\n     */\n    function grantRole(bytes32 role, address account) public virtual onlyRole(getRoleAdmin(role)) {\n        _grantRole(role, account);\n    }\n\n    /**\n     * @dev Revokes `role` from `account`.\n     *\n     * If `account` had been granted `role`, emits a {RoleRevoked} event.\n     *\n     * Requirements:\n     *\n     * - the caller must have ``role``'s admin role.\n     *\n     * May emit a {RoleRevoked} event.\n     */\n    function revokeRole(bytes32 role, address account) public virtual onlyRole(getRoleAdmin(role)) {\n        _revokeRole(role, account);\n    }\n\n    /**\n     * @dev Revokes `role` from the calling account.\n     *\n     * Roles are often managed via {grantRole} and {revokeRole}: this function's\n     * purpose is to provide a mechanism for accounts to lose their privileges\n     * if they are compromised (such as when a trusted device is misplaced).\n     *\n     * If the calling account had been revoked `role`, emits a {RoleRevoked}\n     * event.\n     *\n     * Requirements:\n     *\n     * - the caller must be `callerConfirmation`.\n     *\n     * May emit a {RoleRevoked} event.\n     */\n    function renounceRole(bytes32 role, address callerConfirmation) public virtual {\n        if (callerConfirmation != _msgSender()) {\n            revert AccessControlBadConfirmation();\n        }\n\n        _revokeRole(role, callerConfirmation);\n    }\n\n    /**\n     * @dev Sets `adminRole` as ``role``'s admin role.\n     *\n     * Emits a {RoleAdminChanged} event.\n     */\n    function _setRoleAdmin(bytes32 role, bytes32 adminRole) internal virtual {\n        bytes32 previousAdminRole = getRoleAdmin(role);\n        _roles[role].adminRole = adminRole;\n        emit RoleAdminChanged(role, previousAdminRole, adminRole);\n    }\n\n    /**\n     * @dev Attempts to grant `role` to `account` and returns a boolean indicating if `role` was granted.\n     *\n     * Internal function without access restriction.\n     *\n     * May emit a {RoleGranted} event.\n     */\n    function _grantRole(bytes32 role, address account) internal virtual returns (bool) {\n        if (!hasRole(role, account)) {\n            _roles[role].hasRole[account] = true;\n            emit RoleGranted(role, account, _msgSender());\n            return true;\n        } else {\n            return false;\n        }\n    }\n\n    /**\n     * @dev Attempts to revoke `role` from `account` and returns a boolean indicating if `role` was revoked.\n     *\n     * Internal function without access restriction.\n     *\n     * May emit a {RoleRevoked} event.\n     */\n    function _revokeRole(bytes32 role, address account) internal virtual returns (bool) {\n        if (hasRole(role, account)) {\n            _roles[role].hasRole[account] = false;\n            emit RoleRevoked(role, account, _msgSender());\n            return true;\n        } else {\n            return false;\n        }\n    }\n}\n"
+      },
+      "node_modules/@openzeppelin/contracts/access/IAccessControl.sol": {
+        "content": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v5.4.0) (access/IAccessControl.sol)\n\npragma solidity >=0.8.4;\n\n/**\n * @dev External interface of AccessControl declared to support ERC-165 detection.\n */\ninterface IAccessControl {\n    /**\n     * @dev The `account` is missing a role.\n     */\n    error AccessControlUnauthorizedAccount(address account, bytes32 neededRole);\n\n    /**\n     * @dev The caller of a function is not the expected one.\n     *\n     * NOTE: Don't confuse with {AccessControlUnauthorizedAccount}.\n     */\n    error AccessControlBadConfirmation();\n\n    /**\n     * @dev Emitted when `newAdminRole` is set as ``role``'s admin role, replacing `previousAdminRole`\n     *\n     * `DEFAULT_ADMIN_ROLE` is the starting admin for all roles, despite\n     * {RoleAdminChanged} not being emitted to signal this.\n     */\n    event RoleAdminChanged(bytes32 indexed role, bytes32 indexed previousAdminRole, bytes32 indexed newAdminRole);\n\n    /**\n     * @dev Emitted when `account` is granted `role`.\n     *\n     * `sender` is the account that originated the contract call. This account bears the admin role (for the granted role).\n     * Expected in cases where the role was granted using the internal {AccessControl-_grantRole}.\n     */\n    event RoleGranted(bytes32 indexed role, address indexed account, address indexed sender);\n\n    /**\n     * @dev Emitted when `account` is revoked `role`.\n     *\n     * `sender` is the account that originated the contract call:\n     *   - if using `revokeRole`, it is the admin role bearer\n     *   - if using `renounceRole`, it is the role bearer (i.e. `account`)\n     */\n    event RoleRevoked(bytes32 indexed role, address indexed account, address indexed sender);\n\n    /**\n     * @dev Returns `true` if `account` has been granted `role`.\n     */\n    function hasRole(bytes32 role, address account) external view returns (bool);\n\n    /**\n     * @dev Returns the admin role that controls `role`. See {grantRole} and\n     * {revokeRole}.\n     *\n     * To change a role's admin, use {AccessControl-_setRoleAdmin}.\n     */\n    function getRoleAdmin(bytes32 role) external view returns (bytes32);\n\n    /**\n     * @dev Grants `role` to `account`.\n     *\n     * If `account` had not been already granted `role`, emits a {RoleGranted}\n     * event.\n     *\n     * Requirements:\n     *\n     * - the caller must have ``role``'s admin role.\n     */\n    function grantRole(bytes32 role, address account) external;\n\n    /**\n     * @dev Revokes `role` from `account`.\n     *\n     * If `account` had been granted `role`, emits a {RoleRevoked} event.\n     *\n     * Requirements:\n     *\n     * - the caller must have ``role``'s admin role.\n     */\n    function revokeRole(bytes32 role, address account) external;\n\n    /**\n     * @dev Revokes `role` from the calling account.\n     *\n     * Roles are often managed via {grantRole} and {revokeRole}: this function's\n     * purpose is to provide a mechanism for accounts to lose their privileges\n     * if they are compromised (such as when a trusted device is misplaced).\n     *\n     * If the calling account had been granted `role`, emits a {RoleRevoked}\n     * event.\n     *\n     * Requirements:\n     *\n     * - the caller must be `callerConfirmation`.\n     */\n    function renounceRole(bytes32 role, address callerConfirmation) external;\n}\n"
+      },
+      "node_modules/@openzeppelin/contracts/utils/Context.sol": {
+        "content": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v5.0.1) (utils/Context.sol)\n\npragma solidity ^0.8.20;\n\n/**\n * @dev Provides information about the current execution context, including the\n * sender of the transaction and its data. While these are generally available\n * via msg.sender and msg.data, they should not be accessed in such a direct\n * manner, since when dealing with meta-transactions the account sending and\n * paying for execution may not be the actual sender (as far as an application\n * is concerned).\n *\n * This contract is only required for intermediate, library-like contracts.\n */\nabstract contract Context {\n    function _msgSender() internal view virtual returns (address) {\n        return msg.sender;\n    }\n\n    function _msgData() internal view virtual returns (bytes calldata) {\n        return msg.data;\n    }\n\n    function _contextSuffixLength() internal view virtual returns (uint256) {\n        return 0;\n    }\n}\n"
+      },
+      "node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol": {
+        "content": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v5.4.0) (utils/introspection/ERC165.sol)\n\npragma solidity ^0.8.20;\n\nimport {IERC165} from \"./IERC165.sol\";\n\n/**\n * @dev Implementation of the {IERC165} interface.\n *\n * Contracts that want to implement ERC-165 should inherit from this contract and override {supportsInterface} to check\n * for the additional interface id that will be supported. For example:\n *\n * ```solidity\n * function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {\n *     return interfaceId == type(MyInterface).interfaceId || super.supportsInterface(interfaceId);\n * }\n * ```\n */\nabstract contract ERC165 is IERC165 {\n    /// @inheritdoc IERC165\n    function supportsInterface(bytes4 interfaceId) public view virtual returns (bool) {\n        return interfaceId == type(IERC165).interfaceId;\n    }\n}\n"
+      },
+      "node_modules/@openzeppelin/contracts/utils/introspection/IERC165.sol": {
+        "content": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v5.4.0) (utils/introspection/IERC165.sol)\n\npragma solidity >=0.4.16;\n\n/**\n * @dev Interface of the ERC-165 standard, as defined in the\n * https://eips.ethereum.org/EIPS/eip-165[ERC].\n *\n * Implementers can declare support of contract interfaces, which can then be\n * queried by others ({ERC165Checker}).\n *\n * For an implementation, see {ERC165}.\n */\ninterface IERC165 {\n    /**\n     * @dev Returns true if this contract implements the interface defined by\n     * `interfaceId`. See the corresponding\n     * https://eips.ethereum.org/EIPS/eip-165#how-interfaces-are-identified[ERC section]\n     * to learn more about how these ids are created.\n     *\n     * This function call must use less than 30 000 gas.\n     */\n    function supportsInterface(bytes4 interfaceId) external view returns (bool);\n}\n"
+      },
+      "src/TravelPassRegistry.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.36;\n\nimport {AccessControl} from \"@openzeppelin/contracts/access/AccessControl.sol\";\n\n/// @title TravelPassRegistry\n/// @notice Who the licensed institutions are, which AI agents act for which institution's customers,\n///         which agents are frozen, which addresses the regulator has deny-listed, and the regulator's\n///         encryption key. No personal data is stored: principals are referenced by a salted hash.\n/// @dev Part of TravelPass - the Know-Your-Agent Travel Rule for HashKey HSP (prototype, not legal compliance).\ncontract TravelPassRegistry is AccessControl {\n    /// @notice Role allowed to freeze any agent, suspend institutions and maintain the deny list.\n    bytes32 public constant REGULATOR_ROLE = keccak256(\"REGULATOR_ROLE\");\n\n    enum InstitutionStatus {\n        None,\n        Active,\n        Suspended\n    }\n\n    enum AgentStatus {\n        None,\n        Active,\n        Frozen,\n        Revoked\n    }\n\n    struct Institution {\n        bytes32 id;\n        string name;\n        bytes2 jurisdiction;\n        address admin;\n        address signer;\n        bytes32 encryptionKey;\n        string endpoint;\n        InstitutionStatus status;\n    }\n\n    struct Agent {\n        bytes32 institutionId;\n        bytes32 principalRef;\n        string agentCardUrl;\n        AgentStatus status;\n        uint64 updatedAt;\n    }\n\n    mapping(bytes32 => Institution) private _institutions;\n    bytes32[] private _institutionIds;\n    mapping(address => Agent) private _agents;\n    mapping(bytes32 => address[]) private _agentsOf;\n\n    /// @notice Non-zero when the regulator has deny-listed the account (the value is the reason code).\n    mapping(address => bytes32) public denyReason;\n    /// @notice True while a regulator-imposed freeze or revocation is in force; only the regulator can lift it.\n    mapping(address => bool) public regulatorHold;\n    /// @notice Institutions suspended by the regulator; the protocol admin cannot re-activate them.\n    mapping(bytes32 => bool) public regulatorInstitutionHold;\n\n    /// @notice X25519 public key used to seal Travel Rule envelopes for the regulator.\n    bytes32 public regulatorEncryptionKey;\n\n    event InstitutionRegistered(bytes32 indexed id, address admin, address signer, bytes2 jurisdiction);\n    event InstitutionUpdated(bytes32 indexed id, address signer, bytes32 encryptionKey, string endpoint);\n    event InstitutionStatusChanged(bytes32 indexed id, InstitutionStatus status, bytes32 reasonCode);\n    event AgentRegistered(address indexed agent, bytes32 indexed institutionId, bytes32 principalRef, string agentCardUrl);\n    event AgentStatusChanged(\n        address indexed agent, AgentStatus previous, AgentStatus current, bytes32 reasonCode, address indexed by\n    );\n    event DenyListUpdated(address indexed account, bytes32 reasonCode, address indexed by);\n    event RegulatorKeyUpdated(bytes32 encryptionKey);\n\n    error ZeroAddress();\n    error InvalidId();\n    error UnknownInstitution(bytes32 id);\n    error InstitutionExists(bytes32 id);\n    error InstitutionNotActive(bytes32 id);\n    error NotInstitutionAdmin(bytes32 id, address caller);\n    error Unauthorized(address caller);\n    error AgentAlreadyRegistered(address agent);\n    error UnknownAgent(address agent);\n    error InvalidStatus();\n    error AgentRevoked(address agent);\n    error RegulatorHold(address agent);\n    error RegulatorInstitutionHold(bytes32 id);\n\n    /// @param admin_ Protocol admin (deployer) - registers institutions.\n    /// @param regulator_ Regulator account - deny list, freezes, institution suspension.\n    constructor(address admin_, address regulator_) {\n        if (admin_ == address(0) || regulator_ == address(0)) revert ZeroAddress();\n        _grantRole(DEFAULT_ADMIN_ROLE, admin_);\n        _grantRole(REGULATOR_ROLE, regulator_);\n        // Registry-admin abuse: the protocol admin must not be able to make itself the regulator (and so read\n        // regulator-addressed Travel Rule data or override regulator holds). Only a regulator manages the role.\n        _setRoleAdmin(REGULATOR_ROLE, REGULATOR_ROLE);\n    }\n\n    // ------------------------------------------------------------------ institutions\n\n    /// @notice Register a licensed institution. Status becomes Active.\n    function registerInstitution(Institution calldata inst) external onlyRole(DEFAULT_ADMIN_ROLE) {\n        if (inst.id == bytes32(0)) revert InvalidId();\n        if (_institutions[inst.id].status != InstitutionStatus.None) revert InstitutionExists(inst.id);\n        if (inst.admin == address(0) || inst.signer == address(0)) revert ZeroAddress();\n        Institution storage s = _institutions[inst.id];\n        s.id = inst.id;\n        s.name = inst.name;\n        s.jurisdiction = inst.jurisdiction;\n        s.admin = inst.admin;\n        s.signer = inst.signer;\n        s.encryptionKey = inst.encryptionKey;\n        s.endpoint = inst.endpoint;\n        s.status = InstitutionStatus.Active;\n        _institutionIds.push(inst.id);\n        emit InstitutionRegistered(inst.id, inst.admin, inst.signer, inst.jurisdiction);\n    }\n\n    /// @notice Suspend or re-activate an institution (protocol admin or regulator). A regulator suspension can be\n    ///         lifted only by the regulator.\n    function setInstitutionStatus(bytes32 id, InstitutionStatus status, bytes32 reasonCode) external {\n        bool isRegulator = hasRole(REGULATOR_ROLE, msg.sender);\n        if (!hasRole(DEFAULT_ADMIN_ROLE, msg.sender) && !isRegulator) {\n            revert Unauthorized(msg.sender);\n        }\n        Institution storage inst = _requireInstitution(id);\n        if (status == InstitutionStatus.None) revert InvalidStatus();\n        if (regulatorInstitutionHold[id] && !isRegulator) revert RegulatorInstitutionHold(id);\n        if (isRegulator) regulatorInstitutionHold[id] = status != InstitutionStatus.Active;\n        inst.status = status;\n        emit InstitutionStatusChanged(id, status, reasonCode);\n    }\n\n    /// @notice Rotate the institution's attestation signer, encryption key or endpoint (institution admin only).\n    function updateInstitution(bytes32 id, address signer, bytes32 encryptionKey, string calldata endpoint) external {\n        Institution storage inst = _requireInstitution(id);\n        if (msg.sender != inst.admin) revert NotInstitutionAdmin(id, msg.sender);\n        if (signer == address(0)) revert ZeroAddress();\n        inst.signer = signer;\n        inst.encryptionKey = encryptionKey;\n        inst.endpoint = endpoint;\n        emit InstitutionUpdated(id, signer, encryptionKey, endpoint);\n    }\n\n    /// @notice Set the regulator's X25519 public key (regulator only: the key holder publishes its own key).\n    function setRegulatorEncryptionKey(bytes32 key) external onlyRole(REGULATOR_ROLE) {\n        regulatorEncryptionKey = key;\n        emit RegulatorKeyUpdated(key);\n    }\n\n    // ------------------------------------------------------------------ agents\n\n    /// @notice Register an AI agent acting for one of the institution's customers (institution admin only).\n    function registerAgent(address agent, bytes32 institutionId, bytes32 principalRef, string calldata agentCardUrl)\n        external\n    {\n        Institution storage inst = _requireInstitution(institutionId);\n        if (msg.sender != inst.admin) revert NotInstitutionAdmin(institutionId, msg.sender);\n        if (inst.status != InstitutionStatus.Active) revert InstitutionNotActive(institutionId);\n        if (agent == address(0)) revert ZeroAddress();\n        if (_agents[agent].status != AgentStatus.None) revert AgentAlreadyRegistered(agent);\n        _agents[agent] = Agent({\n            institutionId: institutionId,\n            principalRef: principalRef,\n            agentCardUrl: agentCardUrl,\n            status: AgentStatus.Active,\n            updatedAt: uint64(block.timestamp)\n        });\n        _agentsOf[institutionId].push(agent);\n        emit AgentRegistered(agent, institutionId, principalRef, agentCardUrl);\n    }\n\n    /// @notice Freeze, unfreeze or revoke an agent. Callable by the agent's institution admin or the regulator.\n    ///         One transaction stops the agent for every institution that checks this registry.\n    function setAgentStatus(address agent, AgentStatus status, bytes32 reasonCode) external {\n        Agent storage a = _agents[agent];\n        if (a.status == AgentStatus.None) revert UnknownAgent(agent);\n        if (msg.sender != _institutions[a.institutionId].admin && !hasRole(REGULATOR_ROLE, msg.sender)) {\n            revert NotInstitutionAdmin(a.institutionId, msg.sender);\n        }\n        if (status == AgentStatus.None) revert InvalidStatus();\n        if (a.status == AgentStatus.Revoked) revert AgentRevoked(agent);\n        bool isRegulator = hasRole(REGULATOR_ROLE, msg.sender);\n        // An institution admin cannot override a regulator freeze: only the regulator lifts its own hold.\n        if (regulatorHold[agent] && !isRegulator) revert RegulatorHold(agent);\n        if (isRegulator) regulatorHold[agent] = status != AgentStatus.Active;\n        AgentStatus previous = a.status;\n        a.status = status;\n        a.updatedAt = uint64(block.timestamp);\n        emit AgentStatusChanged(agent, previous, status, reasonCode, msg.sender);\n    }\n\n    /// @notice Add (non-zero reason) or clear (zero reason) a deny-list entry (regulator only).\n    function setDenied(address account, bytes32 reasonCode) external onlyRole(REGULATOR_ROLE) {\n        if (account == address(0)) revert ZeroAddress();\n        denyReason[account] = reasonCode;\n        emit DenyListUpdated(account, reasonCode, msg.sender);\n    }\n\n    // ------------------------------------------------------------------ views\n\n    /// @notice Full institution record.\n    function getInstitution(bytes32 id) external view returns (Institution memory) {\n        return _institutions[id];\n    }\n\n    /// @notice Full agent record.\n    function getAgent(address agent) external view returns (Agent memory) {\n        return _agents[agent];\n    }\n\n    /// @notice All registered institution ids.\n    function institutionIds() external view returns (bytes32[] memory) {\n        return _institutionIds;\n    }\n\n    /// @notice All agents registered by an institution.\n    function agentsOf(bytes32 institutionId) external view returns (address[] memory) {\n        return _agentsOf[institutionId];\n    }\n\n    /// @notice Institution an agent belongs to (zero if unregistered).\n    function agentInstitution(address agent) external view returns (bytes32) {\n        return _agents[agent].institutionId;\n    }\n\n    /// @notice Current attestation signer of an institution.\n    function institutionSigner(bytes32 id) external view returns (address) {\n        return _institutions[id].signer;\n    }\n\n    /// @notice Current admin of an institution.\n    function institutionAdmin(bytes32 id) external view returns (address) {\n        return _institutions[id].admin;\n    }\n\n    /// @notice True when the agent is Active, its institution is Active and the agent is not deny-listed.\n    function isAgentActive(address agent) public view returns (bool) {\n        Agent storage a = _agents[agent];\n        return a.status == AgentStatus.Active\n            && _institutions[a.institutionId].status == InstitutionStatus.Active && denyReason[agent] == bytes32(0);\n    }\n\n    function _requireInstitution(bytes32 id) private view returns (Institution storage inst) {\n        inst = _institutions[id];\n        if (inst.status == InstitutionStatus.None) revert UnknownInstitution(id);\n    }\n}\n"
+      }
+    },
+    "settings": {
+      "remappings": [
+        "@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/",
+        "forge-std/=lib/forge-std/src/"
+      ],
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "metadata": {
+        "bytecodeHash": "ipfs"
+      },
+      "evmVersion": "cancun",
+      "viaIR": true,
+      "libraries": {},
+      "outputSelection": {
+        "*": {
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "metadata"
+          ]
+        }
+      }
+    }
+  }
+}

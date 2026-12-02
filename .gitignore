@@ -1,0 +1,58 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# node
+node_modules/
+.pnpm-store/
+dist/
+.next/
+out-web/
+coverage/
+*.tsbuildinfo
+
+# foundry
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+out/
+cache/
+broadcast/
+
+# data
+data/*.db
+data/*.db-*
+services/node/data/*.db
+
+# test artifacts
+pitch/video/out/
+e2e/artifacts/
+playwright-report/
+test-results/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+
+# generated / local
+deployments/31337.json
+/data/
+.vite/
+apps/web/dist/
+apps/web/dist-site/
+*.log
+pitch/video/out/
+pitch/demo-sandbox.webm
+tmp/
+
+# design study: screenshots and caches stay local (third-party visuals)
+docs/design/research/**/screens/
+docs/design/research/**/_cache/
+
+# design study: cloned reference repos (read-only, never committed)
+.design-cache/
+.claude/worktrees/

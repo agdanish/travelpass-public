@@ -1,0 +1,1323 @@
+{
+  "schema": "travelpass/benchmarks/v1",
+  "measuredAt": "2026-11-28T20:30:20.585Z",
+  "durationS": 45.96,
+  "scope": "LOCAL ONLY: anvil (chain 31337) + mock HSP with accelerated progression (safe after 250 ms) and auto approvals. No live HSP, no public chain write, no real key. Prototype overhead, not a production or live-network latency claim.",
+  "environment": {
+    "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logicalCores": 4,
+    "ramMiB": 16087,
+    "swapMiB": 0,
+    "os": "linux 6.18.44-fc-v880",
+    "node": "v22.23.5",
+    "anvil": "anvil Version: 1.5.1-v1.5.1",
+    "commit": "16cdab80358d97b0004234f02877cab382ba3ffb",
+    "workingTreeDirty": false,
+    "loadAverageAtStart": [
+      5.09,
+      2.94,
+      1.3
+    ],
+    "note": "Shared machine: other workloads may run concurrently; treat absolute latencies as indicative and compare p50/p95 spread."
+  },
+  "config": {
+    "sequential": 8,
+    "concurrency": [
+      4,
+      10
+    ],
+    "isolatedSequential": 3,
+    "isolatedConcurrent": 3,
+    "signerDuplicates": 4,
+    "proofIterations": 20,
+    "recoveryIterations": 3,
+    "lowMemory": true,
+    "lowMemoryHeapMb": 384
+  },
+  "inProcess": {
+    "topology": "in-process: coordinator, both institutions and the sandbox payer signer in one Node process + anvil",
+    "startupMs": 573,
+    "sequential": {
+      "attempted": 8,
+      "settled": 8,
+      "byState": {
+        "DONE": 8
+      },
+      "reasons": {},
+      "wallS": 10.59,
+      "settledPerMinute": 45.3,
+      "intentAcceptMs": {
+        "n": 8,
+        "min": 2.2,
+        "p50": 2.6,
+        "p95": 30,
+        "max": 30,
+        "mean": 5.9,
+        "stdev": 9.7
+      },
+      "perFlowTotalMs": {
+        "n": 8,
+        "min": 1269.3,
+        "p50": 1288.6,
+        "p95": 1486.7,
+        "max": 1486.7,
+        "mean": 1324.3,
+        "stdev": 72.2
+      },
+      "stageLatencyMs": {
+        "discovery+selection": {
+          "n": 8,
+          "min": 4,
+          "p50": 5,
+          "p95": 26,
+          "max": 26,
+          "mean": 7.9,
+          "stdev": 7.4
+        },
+        "terms (vendor HSP order + registry checks)": {
+          "n": 8,
+          "min": 5,
+          "p50": 6,
+          "p95": 13,
+          "max": 13,
+          "mean": 7.4,
+          "stdev": 2.5
+        },
+        "clearance total (TR exchange + screening + co-signed attest)": {
+          "n": 8,
+          "min": 86,
+          "p50": 95,
+          "p95": 165,
+          "max": 165,
+          "mean": 108.6,
+          "stdev": 28.1
+        },
+        "clearance: Travel Rule exchange": {
+          "n": 8,
+          "min": 30,
+          "p50": 33,
+          "p95": 80,
+          "max": 80,
+          "mean": 42.6,
+          "stdev": 18.6
+        },
+        "clearance: originator screening": {
+          "n": 8,
+          "min": 7,
+          "p50": 10,
+          "p95": 14,
+          "max": 14,
+          "mean": 10.6,
+          "stdev": 2.6
+        },
+        "clearance: co-signed attest on HSK": {
+          "n": 8,
+          "min": 36,
+          "p50": 42,
+          "p95": 67,
+          "max": 67,
+          "mean": 44.8,
+          "stdev": 9.7
+        },
+        "HSP prepare + verify-before-sign": {
+          "n": 8,
+          "min": 4,
+          "p50": 6,
+          "p95": 15,
+          "max": 15,
+          "mean": 7.5,
+          "stdev": 3.5
+        },
+        "fee check + institutional exact-payment consent": {
+          "n": 8,
+          "min": 55,
+          "p50": 74,
+          "p95": 103,
+          "max": 103,
+          "mean": 76.4,
+          "stdev": 14.5
+        },
+        "pre-sign approval (auto mode)": {
+          "n": 8,
+          "min": 0,
+          "p50": 0,
+          "p95": 1,
+          "max": 1,
+          "mean": 0.5,
+          "stdev": 0.5
+        },
+        "consent re-check + payer signing": {
+          "n": 8,
+          "min": 363,
+          "p50": 383,
+          "p95": 404,
+          "max": 404,
+          "mean": 386,
+          "stdev": 14.6
+        },
+        "finalize + pre-submit approval + submit": {
+          "n": 8,
+          "min": 360,
+          "p50": 384,
+          "p95": 407,
+          "max": 407,
+          "mean": 384.3,
+          "stdev": 13.9
+        },
+        "settlement confirmation (mock HSP + own on-chain check)": {
+          "n": 8,
+          "min": 308,
+          "p50": 310,
+          "p95": 313,
+          "max": 313,
+          "mean": 310.3,
+          "stdev": 2
+        },
+        "settlement anchoring (countersign + settle on HSK)": {
+          "n": 8,
+          "min": 22,
+          "p50": 22,
+          "p95": 32,
+          "max": 32,
+          "mean": 25.5,
+          "stdev": 4.1
+        },
+        "delivery": {
+          "n": 8,
+          "min": 5,
+          "p50": 5,
+          "p95": 8,
+          "max": 8,
+          "mean": 5.9,
+          "stdev": 1.1
+        },
+        "end-to-end (created to done)": {
+          "n": 8,
+          "min": 1268,
+          "p50": 1287,
+          "p95": 1466,
+          "max": 1466,
+          "mean": 1320.1,
+          "stdev": 66.2
+        }
+      }
+    },
+    "concurrent": [
+      {
+        "concurrency": 4,
+        "attempted": 4,
+        "settled": 4,
+        "byState": {
+          "DONE": 4
+        },
+        "reasons": {},
+        "wallS": 2.13,
+        "settledPerMinute": 112.8,
+        "perFlowTotalMs": {
+          "n": 4,
+          "min": 1972.6,
+          "p50": 1993.1,
+          "p95": 2128,
+          "max": 2128,
+          "mean": 2048,
+          "stdev": 76.7
+        },
+        "stageLatencyMs": {
+          "discovery+selection": {
+            "n": 4,
+            "min": 14,
+            "p50": 18,
+            "p95": 30,
+            "max": 30,
+            "mean": 22,
+            "stdev": 7.3
+          },
+          "terms (vendor HSP order + registry checks)": {
+            "n": 4,
+            "min": 21,
+            "p50": 23,
+            "p95": 41,
+            "max": 41,
+            "mean": 27.8,
+            "stdev": 9.1
+          },
+          "clearance total (TR exchange + screening + co-signed attest)": {
+            "n": 4,
+            "min": 321,
+            "p50": 326,
+            "p95": 458,
+            "max": 458,
+            "mean": 367.8,
+            "stdev": 63.4
+          },
+          "clearance: Travel Rule exchange": {
+            "n": 4,
+            "min": 95,
+            "p50": 121,
+            "p95": 156,
+            "max": 156,
+            "mean": 124,
+            "stdev": 25
+          },
+          "clearance: originator screening": {
+            "n": 4,
+            "min": 38,
+            "p50": 44,
+            "p95": 61,
+            "max": 61,
+            "mean": 46.8,
+            "stdev": 9.9
+          },
+          "clearance: co-signed attest on HSK": {
+            "n": 4,
+            "min": 119,
+            "p50": 141,
+            "p95": 219,
+            "max": 219,
+            "mean": 156.3,
+            "stdev": 43.4
+          },
+          "HSP prepare + verify-before-sign": {
+            "n": 4,
+            "min": 16,
+            "p50": 18,
+            "p95": 84,
+            "max": 84,
+            "mean": 45.8,
+            "stdev": 34.1
+          },
+          "fee check + institutional exact-payment consent": {
+            "n": 4,
+            "min": 160,
+            "p50": 255,
+            "p95": 283,
+            "max": 283,
+            "mean": 243.5,
+            "stdev": 56.9
+          },
+          "pre-sign approval (auto mode)": {
+            "n": 4,
+            "min": 0,
+            "p50": 0,
+            "p95": 1,
+            "max": 1,
+            "mean": 0.3,
+            "stdev": 0.5
+          },
+          "consent re-check + payer signing": {
+            "n": 4,
+            "min": 531,
+            "p50": 550,
+            "p95": 595,
+            "max": 595,
+            "mean": 566,
+            "stdev": 30.6
+          },
+          "finalize + pre-submit approval + submit": {
+            "n": 4,
+            "min": 403,
+            "p50": 417,
+            "p95": 427,
+            "max": 427,
+            "mean": 417.8,
+            "stdev": 10.7
+          },
+          "settlement confirmation (mock HSP + own on-chain check)": {
+            "n": 4,
+            "min": 307,
+            "p50": 307,
+            "p95": 311,
+            "max": 311,
+            "mean": 308.5,
+            "stdev": 1.9
+          },
+          "settlement anchoring (countersign + settle on HSK)": {
+            "n": 4,
+            "min": 27,
+            "p50": 29,
+            "p95": 41,
+            "max": 41,
+            "mean": 32.8,
+            "stdev": 6.2
+          },
+          "delivery": {
+            "n": 4,
+            "min": 5,
+            "p50": 6,
+            "p95": 9,
+            "max": 9,
+            "mean": 7.3,
+            "stdev": 2.1
+          },
+          "end-to-end (created to done)": {
+            "n": 4,
+            "min": 1965,
+            "p50": 1979,
+            "p95": 2118,
+            "max": 2118,
+            "mean": 2039.3,
+            "stdev": 78.4
+          }
+        }
+      },
+      {
+        "concurrency": 10,
+        "attempted": 10,
+        "settled": 10,
+        "byState": {
+          "DONE": 10
+        },
+        "reasons": {},
+        "wallS": 3.12,
+        "settledPerMinute": 192.3,
+        "perFlowTotalMs": {
+          "n": 10,
+          "min": 2778,
+          "p50": 2948.4,
+          "p95": 3119.1,
+          "max": 3119.1,
+          "mean": 2950.2,
+          "stdev": 145.6
+        },
+        "stageLatencyMs": {
+          "discovery+selection": {
+            "n": 10,
+            "min": 12,
+            "p50": 36,
+            "p95": 105,
+            "max": 105,
+            "mean": 44.1,
+            "stdev": 31.7
+          },
+          "terms (vendor HSP order + registry checks)": {
+            "n": 10,
+            "min": 17,
+            "p50": 42,
+            "p95": 89,
+            "max": 89,
+            "mean": 53,
+            "stdev": 25.4
+          },
+          "clearance total (TR exchange + screening + co-signed attest)": {
+            "n": 10,
+            "min": 471,
+            "p50": 557,
+            "p95": 665,
+            "max": 665,
+            "mean": 575.1,
+            "stdev": 57.4
+          },
+          "clearance: Travel Rule exchange": {
+            "n": 10,
+            "min": 151,
+            "p50": 176,
+            "p95": 242,
+            "max": 242,
+            "mean": 198.2,
+            "stdev": 36.4
+          },
+          "clearance: originator screening": {
+            "n": 10,
+            "min": 58,
+            "p50": 86,
+            "p95": 113,
+            "max": 113,
+            "mean": 90.1,
+            "stdev": 16.4
+          },
+          "clearance: co-signed attest on HSK": {
+            "n": 10,
+            "min": 193,
+            "p50": 241,
+            "p95": 270,
+            "max": 270,
+            "mean": 240.5,
+            "stdev": 28.2
+          },
+          "HSP prepare + verify-before-sign": {
+            "n": 10,
+            "min": 19,
+            "p50": 68,
+            "p95": 110,
+            "max": 110,
+            "mean": 67.3,
+            "stdev": 35.7
+          },
+          "fee check + institutional exact-payment consent": {
+            "n": 10,
+            "min": 351,
+            "p50": 422,
+            "p95": 466,
+            "max": 466,
+            "mean": 408.5,
+            "stdev": 42.7
+          },
+          "pre-sign approval (auto mode)": {
+            "n": 10,
+            "min": 0,
+            "p50": 1,
+            "p95": 1,
+            "max": 1,
+            "mean": 0.6,
+            "stdev": 0.5
+          },
+          "consent re-check + payer signing": {
+            "n": 10,
+            "min": 373,
+            "p50": 764,
+            "p95": 855,
+            "max": 855,
+            "mean": 723.9,
+            "stdev": 147.1
+          },
+          "finalize + pre-submit approval + submit": {
+            "n": 10,
+            "min": 481,
+            "p50": 656,
+            "p95": 727,
+            "max": 727,
+            "mean": 629.3,
+            "stdev": 88.8
+          },
+          "settlement confirmation (mock HSP + own on-chain check)": {
+            "n": 10,
+            "min": 308,
+            "p50": 316,
+            "p95": 418,
+            "max": 418,
+            "mean": 349.6,
+            "stdev": 49.6
+          },
+          "settlement anchoring (countersign + settle on HSK)": {
+            "n": 10,
+            "min": 21,
+            "p50": 49,
+            "p95": 218,
+            "max": 218,
+            "mean": 76.9,
+            "stdev": 64.9
+          },
+          "delivery": {
+            "n": 10,
+            "min": 4,
+            "p50": 5,
+            "p95": 16,
+            "max": 16,
+            "mean": 7.7,
+            "stdev": 4.4
+          },
+          "end-to-end (created to done)": {
+            "n": 10,
+            "min": 2759,
+            "p50": 2937,
+            "p95": 3103,
+            "max": 3103,
+            "mean": 2936,
+            "stdev": 146.7
+          }
+        }
+      }
+    ],
+    "authorizationOverhead": {
+      "flows": 22,
+      "meanEndToEndMs": 2185.4,
+      "meanMsPerFlow": {
+        "institution": 625.3,
+        "anchoring": 32,
+        "signer": 4,
+        "hsp": 6.1
+      },
+      "shareOfEndToEndPct": {
+        "institution": 28.6,
+        "anchoring": 1.5,
+        "signer": 0.2,
+        "hsp": 0.3
+      },
+      "perCallMs": {
+        "hsp:getOrder": {
+          "n": 44,
+          "min": 0.1,
+          "p50": 0.2,
+          "p95": 0.3,
+          "max": 0.7,
+          "mean": 0.2,
+          "stdev": 0.1
+        },
+        "institution:clear": {
+          "n": 22,
+          "min": 86.3,
+          "p50": 365.1,
+          "p95": 638.7,
+          "max": 664,
+          "mean": 367.5,
+          "stdev": 219.7
+        },
+        "hsp:preparePayment": {
+          "n": 22,
+          "min": 0.3,
+          "p50": 0.4,
+          "p95": 1.1,
+          "max": 3.2,
+          "mean": 0.6,
+          "stdev": 0.6
+        },
+        "hsp:estimateFee": {
+          "n": 22,
+          "min": 0.1,
+          "p50": 0.2,
+          "p95": 0.4,
+          "max": 0.6,
+          "mean": 0.2,
+          "stdev": 0.1
+        },
+        "institution:consentPayment": {
+          "n": 99,
+          "min": 12.7,
+          "p50": 48.9,
+          "p95": 208.4,
+          "max": 266.4,
+          "mean": 80.7,
+          "stdev": 66.8
+        },
+        "signer:sign": {
+          "n": 22,
+          "min": 2.8,
+          "p50": 4.1,
+          "p95": 5.1,
+          "max": 5.1,
+          "mean": 4,
+          "stdev": 0.8
+        },
+        "hsp:finalizePayment": {
+          "n": 22,
+          "min": 2.4,
+          "p50": 3.4,
+          "p95": 3.9,
+          "max": 4.4,
+          "mean": 3.3,
+          "stdev": 0.6
+        },
+        "hsp:submitPayment": {
+          "n": 22,
+          "min": 0.3,
+          "p50": 0.5,
+          "p95": 0.8,
+          "max": 1.7,
+          "mean": 0.6,
+          "stdev": 0.3
+        },
+        "hsp:queryPayment": {
+          "n": 110,
+          "min": 0,
+          "p50": 0.2,
+          "p95": 0.4,
+          "max": 1,
+          "mean": 0.2,
+          "stdev": 0.1
+        },
+        "institution:countersignSettlement": {
+          "n": 22,
+          "min": 4.5,
+          "p50": 7.6,
+          "p95": 70.7,
+          "max": 74.6,
+          "mean": 17.5,
+          "stdev": 22.3
+        },
+        "anchoring:settle": {
+          "n": 22,
+          "min": 14.7,
+          "p50": 22.1,
+          "p95": 83.2,
+          "max": 143.1,
+          "mean": 32,
+          "stdev": 29.2
+        }
+      }
+    },
+    "anchorRecovery": {
+      "method": "settle() made to fail once before the ledger write (as in test/integration/anchor-recovery.test.ts); recoverAnchor dry run, then execute with the dry run's record id and plan hash",
+      "iterations": 3,
+      "outcomes": [
+        "dry-run->anchored (ledger Settled)",
+        "dry-run->anchored (ledger Settled)",
+        "dry-run->anchored (ledger Settled)"
+      ],
+      "dryRunMs": {
+        "n": 3,
+        "min": 6.2,
+        "p50": 9,
+        "p95": 10.6,
+        "max": 10.6,
+        "mean": 8.6,
+        "stdev": 2.3
+      },
+      "executeMs": {
+        "n": 3,
+        "min": 21.7,
+        "p50": 27.7,
+        "p95": 33.8,
+        "max": 33.8,
+        "mean": 27.7,
+        "stdev": 6
+      }
+    },
+    "resources": {
+      "wallS": 20.45,
+      "coordinator": {
+        "note": "coordinator runs inside the benchmark process; includes harness overhead",
+        "peakRssMiB": 302.1,
+        "cpuUserS": 10.74,
+        "cpuSystemS": 0.49,
+        "cpuUtilPctOfOneCore": 54.9
+      },
+      "children": [
+        {
+          "label": "esbuild (tsx transpiler service)",
+          "peakRssMiB": 14.2,
+          "lastRssMiB": 14.2,
+          "cpuTotalS": 0.03
+        },
+        {
+          "label": "anvil",
+          "peakRssMiB": 41.3,
+          "lastRssMiB": 41.3,
+          "cpuTotalS": 1.4
+        }
+      ],
+      "sumPeakRssMiB": 357.6
+    }
+  },
+  "isolated": {
+    "topology": "isolated: coordinator (this process) + HANGANG-KR and HARBOUR-HK institution processes + payer-signer process + anvil; owner device simulated by the harness",
+    "startupMs": 2131,
+    "sequential": {
+      "attempted": 3,
+      "settled": 2,
+      "byState": {
+        "DONE": 2,
+        "REFUSED": 1
+      },
+      "reasons": {
+        "STRUCTURING": 1
+      },
+      "sequence": [
+        "DONE",
+        "DONE",
+        "REFUSED:STRUCTURING"
+      ],
+      "wallS": 3.77,
+      "perFlowTotalMs": {
+        "n": 2,
+        "min": 1756.8,
+        "p50": 1756.8,
+        "p95": 1869,
+        "max": 1869,
+        "mean": 1812.9,
+        "stdev": 79.3
+      },
+      "refusalTotalMs": {
+        "n": 1,
+        "min": 140.2,
+        "p50": 140.2,
+        "p95": 140.2,
+        "max": 140.2,
+        "mean": 140.2,
+        "stdev": 0
+      },
+      "stageLatencyMs": {
+        "discovery+selection": {
+          "n": 2,
+          "min": 3,
+          "p50": 3,
+          "p95": 5,
+          "max": 5,
+          "mean": 4,
+          "stdev": 1.4
+        },
+        "terms (vendor HSP order + registry checks)": {
+          "n": 2,
+          "min": 8,
+          "p50": 8,
+          "p95": 17,
+          "max": 17,
+          "mean": 12.5,
+          "stdev": 6.4
+        },
+        "clearance total (TR exchange + screening + co-signed attest)": {
+          "n": 2,
+          "min": 129,
+          "p50": 129,
+          "p95": 250,
+          "max": 250,
+          "mean": 189.5,
+          "stdev": 85.6
+        },
+        "clearance: Travel Rule exchange": {
+          "n": 2,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "mean": 0,
+          "stdev": 0
+        },
+        "clearance: originator screening": {
+          "n": 2,
+          "min": 0,
+          "p50": 0,
+          "p95": 0,
+          "max": 0,
+          "mean": 0,
+          "stdev": 0
+        },
+        "clearance: co-signed attest on HSK": {
+          "n": 2,
+          "min": 0,
+          "p50": 0,
+          "p95": 1,
+          "max": 1,
+          "mean": 0.5,
+          "stdev": 0.7
+        },
+        "HSP prepare + verify-before-sign": {
+          "n": 2,
+          "min": 5,
+          "p50": 5,
+          "p95": 9,
+          "max": 9,
+          "mean": 7,
+          "stdev": 2.8
+        },
+        "fee check + institutional exact-payment consent": {
+          "n": 2,
+          "min": 67,
+          "p50": 67,
+          "p95": 77,
+          "max": 77,
+          "mean": 72,
+          "stdev": 7.1
+        },
+        "pre-sign approval (auto mode)": {
+          "n": 2,
+          "min": 0,
+          "p50": 0,
+          "p95": 1,
+          "max": 1,
+          "mean": 0.5,
+          "stdev": 0.7
+        },
+        "consent re-check + payer signing": {
+          "n": 2,
+          "min": 759,
+          "p50": 759,
+          "p95": 767,
+          "max": 767,
+          "mean": 763,
+          "stdev": 5.7
+        },
+        "finalize + pre-submit approval + submit": {
+          "n": 2,
+          "min": 395,
+          "p50": 395,
+          "p95": 422,
+          "max": 422,
+          "mean": 408.5,
+          "stdev": 19.1
+        },
+        "settlement confirmation (mock HSP + own on-chain check)": {
+          "n": 2,
+          "min": 309,
+          "p50": 309,
+          "p95": 310,
+          "max": 310,
+          "mean": 309.5,
+          "stdev": 0.7
+        },
+        "settlement anchoring (countersign + settle on HSK)": {
+          "n": 2,
+          "min": 36,
+          "p50": 36,
+          "p95": 43,
+          "max": 43,
+          "mean": 39.5,
+          "stdev": 4.9
+        },
+        "delivery": {
+          "n": 2,
+          "min": 5,
+          "p50": 5,
+          "p95": 6,
+          "max": 6,
+          "mean": 5.5,
+          "stdev": 0.7
+        },
+        "end-to-end (created to done)": {
+          "n": 2,
+          "min": 1755,
+          "p50": 1755,
+          "p95": 1868,
+          "max": 1868,
+          "mean": 1811.5,
+          "stdev": 79.9
+        }
+      }
+    },
+    "authorizationOverhead": {
+      "flows": 2,
+      "meanEndToEndMs": 1811.5,
+      "meanMsPerFlow": {
+        "institution": 293.1,
+        "anchoring": 26.7,
+        "signer": 376.7,
+        "hsp": 6.1
+      },
+      "shareOfEndToEndPct": {
+        "institution": 16.2,
+        "anchoring": 1.5,
+        "signer": 20.8,
+        "hsp": 0.3
+      },
+      "perCallMs": {
+        "hsp:getOrder": {
+          "n": 4,
+          "min": 0.1,
+          "p50": 0.1,
+          "p95": 0.3,
+          "max": 0.3,
+          "mean": 0.2,
+          "stdev": 0.1
+        },
+        "institution:clear": {
+          "n": 2,
+          "min": 128.1,
+          "p50": 128.1,
+          "p95": 250.3,
+          "max": 250.3,
+          "mean": 189.2,
+          "stdev": 86.4
+        },
+        "hsp:preparePayment": {
+          "n": 2,
+          "min": 0.4,
+          "p50": 0.4,
+          "p95": 0.8,
+          "max": 0.8,
+          "mean": 0.6,
+          "stdev": 0.3
+        },
+        "hsp:estimateFee": {
+          "n": 2,
+          "min": 0.2,
+          "p50": 0.2,
+          "p95": 0.3,
+          "max": 0.3,
+          "mean": 0.2,
+          "stdev": 0
+        },
+        "institution:consentPayment": {
+          "n": 12,
+          "min": 19.8,
+          "p50": 25.2,
+          "p95": 47.4,
+          "max": 47.4,
+          "mean": 29,
+          "stdev": 9.2
+        },
+        "signer:sign": {
+          "n": 2,
+          "min": 370.6,
+          "p50": 370.6,
+          "p95": 382.8,
+          "max": 382.8,
+          "mean": 376.7,
+          "stdev": 8.7
+        },
+        "hsp:finalizePayment": {
+          "n": 2,
+          "min": 3.4,
+          "p50": 3.4,
+          "p95": 3.5,
+          "max": 3.5,
+          "mean": 3.5,
+          "stdev": 0.1
+        },
+        "hsp:submitPayment": {
+          "n": 2,
+          "min": 0.4,
+          "p50": 0.4,
+          "p95": 0.6,
+          "max": 0.6,
+          "mean": 0.5,
+          "stdev": 0.1
+        },
+        "hsp:queryPayment": {
+          "n": 10,
+          "min": 0.1,
+          "p50": 0.2,
+          "p95": 0.3,
+          "max": 0.3,
+          "mean": 0.2,
+          "stdev": 0.1
+        },
+        "institution:countersignSettlement": {
+          "n": 2,
+          "min": 9.5,
+          "p50": 9.5,
+          "p95": 15.1,
+          "max": 15.1,
+          "mean": 12.3,
+          "stdev": 3.9
+        },
+        "anchoring:settle": {
+          "n": 2,
+          "min": 26.2,
+          "p50": 26.2,
+          "p95": 27.1,
+          "max": 27.1,
+          "mean": 26.7,
+          "stdev": 0.7
+        }
+      }
+    },
+    "proof": {
+      "bundleVersion": 4,
+      "bundleBytes": 6685,
+      "iterations": 20,
+      "exportInProcessMs": {
+        "n": 20,
+        "min": 6.6,
+        "p50": 8.7,
+        "p95": 19.9,
+        "max": 48.5,
+        "mean": 11.7,
+        "stdev": 9.2
+      },
+      "exportOverHttpMs": {
+        "n": 20,
+        "min": 7.6,
+        "p50": 10.2,
+        "p95": 18.7,
+        "max": 20.2,
+        "mean": 11.7,
+        "stdev": 3.5
+      },
+      "verifyOfflineMs": {
+        "n": 20,
+        "min": 18.5,
+        "p50": 26.4,
+        "p95": 38.3,
+        "max": 38.8,
+        "mean": 27.2,
+        "stdev": 5.8
+      },
+      "verifyOnchainMs": {
+        "n": 20,
+        "min": 43.3,
+        "p50": 55.7,
+        "p95": 68.8,
+        "max": 71.9,
+        "mean": 56.8,
+        "stdev": 7.9
+      },
+      "allOfflineOk": true,
+      "allOnchainOk": true,
+      "onchainChecks": 29,
+      "note": "export includes the authenticated session read from the HANGANG-KR process and registry reads at the observed block; on-chain verification reads anvil"
+    },
+    "resources": {
+      "wallS": 8.07,
+      "coordinator": {
+        "note": "coordinator runs inside the benchmark process; includes harness overhead",
+        "peakRssMiB": 317.2,
+        "cpuUserS": 3.04,
+        "cpuSystemS": 0.16,
+        "cpuUtilPctOfOneCore": 39.6
+      },
+      "children": [
+        {
+          "label": "esbuild (tsx transpiler service)",
+          "peakRssMiB": 14.2,
+          "lastRssMiB": 14.2,
+          "cpuTotalS": 0.04
+        },
+        {
+          "label": "anvil",
+          "peakRssMiB": 30,
+          "lastRssMiB": 30,
+          "cpuTotalS": 0.42
+        },
+        {
+          "label": "institution HANGANG-KR",
+          "peakRssMiB": 170.9,
+          "lastRssMiB": 164.4,
+          "cpuTotalS": 2.49
+        },
+        {
+          "label": "institution HARBOUR-HK",
+          "peakRssMiB": 170.9,
+          "lastRssMiB": 162.1,
+          "cpuTotalS": 2.28
+        },
+        {
+          "label": "payer-signer",
+          "peakRssMiB": 169.6,
+          "lastRssMiB": 159.8,
+          "cpuTotalS": 2.27
+        }
+      ],
+      "sumPeakRssMiB": 872.8
+    },
+    "heapLimitMiB": 8240
+  },
+  "isolatedConcurrent": {
+    "attempted": 3,
+    "settled": 3,
+    "byState": {
+      "DONE": 3
+    },
+    "reasons": {},
+    "wallS": 2.31,
+    "perFlowTotalMs": {
+      "n": 3,
+      "min": 2196.9,
+      "p50": 2293.8,
+      "p95": 2310.3,
+      "max": 2310.3,
+      "mean": 2267,
+      "stdev": 61.2
+    },
+    "expectedBySequentialRule": "at most 2 of 3 (3rd sub-limit payment to one payee within 120 s is STRUCTURING)",
+    "structuringHeldUnderConcurrency": false,
+    "resources": {
+      "wallS": 4.99,
+      "coordinator": {
+        "note": "coordinator runs inside the benchmark process; includes harness overhead",
+        "peakRssMiB": 317.7,
+        "cpuUserS": 0.99,
+        "cpuSystemS": 0.08,
+        "cpuUtilPctOfOneCore": 21.5
+      },
+      "children": [
+        {
+          "label": "esbuild (tsx transpiler service)",
+          "peakRssMiB": 14.2,
+          "lastRssMiB": 14.2,
+          "cpuTotalS": 0.05
+        },
+        {
+          "label": "anvil",
+          "peakRssMiB": 29.9,
+          "lastRssMiB": 29.9,
+          "cpuTotalS": 0.28
+        },
+        {
+          "label": "institution HANGANG-KR",
+          "peakRssMiB": 168,
+          "lastRssMiB": 158.8,
+          "cpuTotalS": 2.33
+        },
+        {
+          "label": "institution HARBOUR-HK",
+          "peakRssMiB": 164.5,
+          "lastRssMiB": 155.8,
+          "cpuTotalS": 2.33
+        },
+        {
+          "label": "payer-signer",
+          "peakRssMiB": 163.4,
+          "lastRssMiB": 155.3,
+          "cpuTotalS": 2.18
+        }
+      ],
+      "sumPeakRssMiB": 857.7
+    }
+  },
+  "signer": {
+    "config": {
+      "dailyBudgetRaw": "600000",
+      "maxPerPaymentRaw": "1100000",
+      "concurrentFlows": 2,
+      "duplicateDirectRequestsPerSign": 4
+    },
+    "flows": [
+      "DONE",
+      "VOIDED:MANDATE_EXCEEDED"
+    ],
+    "directRequests": 11,
+    "directResponseCounts": {
+      "signed": 4,
+      "approval-required": 3,
+      "refused:BUDGET_EXCEEDED": 4
+    },
+    "directSignRoundTripMs": {
+      "n": 11,
+      "min": 72.6,
+      "p50": 237.4,
+      "p95": 386.6,
+      "max": 386.6,
+      "mean": 223.6,
+      "stdev": 106.4
+    },
+    "issuedSignatures": 1,
+    "issuedSumRaw": "501650",
+    "spentTodayRaw": "501650",
+    "perPaymentProbe": "409 refused:BUDGET_EXCEEDED",
+    "assertions": {
+      "issuedSumWithinDailyBudget": true,
+      "spentTodayWithinDailyBudget": true,
+      "uniqueDigests": true,
+      "uniqueNonces": true,
+      "oneSignaturePerDigest": true,
+      "perPaymentCeilingRefused": true,
+      "atMostOnePaymentSettled": true
+    },
+    "allAssertionsHold": true
+  },
+  "lowMemory": {
+    "ok": true,
+    "heapCapMiB": 384,
+    "wallS": 7.77,
+    "heapLimitMiBObservedInCoordinator": 432,
+    "sequence": [
+      "DONE",
+      "DONE",
+      "REFUSED:STRUCTURING"
+    ],
+    "settled": 2,
+    "perFlowTotalMs": {
+      "n": 2,
+      "min": 1704.8,
+      "p50": 1704.8,
+      "p95": 1966.6,
+      "max": 1966.6,
+      "mean": 1835.7,
+      "stdev": 185.1
+    },
+    "proofVerifiedOnchain": true,
+    "resources": {
+      "wallS": 6.59,
+      "coordinator": {
+        "note": "coordinator runs inside the benchmark process; includes harness overhead",
+        "peakRssMiB": 164.3,
+        "cpuUserS": 1.87,
+        "cpuSystemS": 0.13,
+        "cpuUtilPctOfOneCore": 30.3
+      },
+      "children": [
+        {
+          "label": "anvil",
+          "peakRssMiB": 29.4,
+          "lastRssMiB": 29.4,
+          "cpuTotalS": 0.24
+        },
+        {
+          "label": "institution HANGANG-KR",
+          "peakRssMiB": 163.5,
+          "lastRssMiB": 156,
+          "cpuTotalS": 2.42
+        },
+        {
+          "label": "institution HARBOUR-HK",
+          "peakRssMiB": 163.6,
+          "lastRssMiB": 157.4,
+          "cpuTotalS": 2.48
+        },
+        {
+          "label": "payer-signer",
+          "peakRssMiB": 161,
+          "lastRssMiB": 153.4,
+          "cpuTotalS": 2.18
+        }
+      ],
+      "sumPeakRssMiB": 681.8
+    }
+  },
+  "gasFromReceipts": {
+    "note": "gasUsed from executed local anvil receipts of this run (max used in the cost model). 'settlement' is the token transfer on the settlement chain, paid by the HSP gateway in production, not by TravelPass.",
+    "byKind": {
+      "attest": {
+        "samples": 32,
+        "min": 407502,
+        "median": 411526,
+        "max": 428650
+      },
+      "settlement": {
+        "samples": 31,
+        "min": 65487,
+        "median": 65523,
+        "max": 82623
+      },
+      "settle": {
+        "samples": 28,
+        "min": 172253,
+        "median": 172301,
+        "max": 172301
+      },
+      "settle (anchor recovery)": {
+        "samples": 3,
+        "min": 172277,
+        "median": 172289,
+        "max": 172301
+      },
+      "refuse": {
+        "samples": 1,
+        "min": 266213,
+        "median": 266213,
+        "max": 266213
+      },
+      "void": {
+        "samples": 1,
+        "min": 86017,
+        "median": 86017,
+        "max": 86017
+      }
+    }
+  },
+  "costModel": {
+    "gasPriceWei": "500001000000",
+    "gasPriceSource": "live read-only HSK mainnet eth_gasPrice (recorded in docs/research/funding/hsk-mainnet-budget-2026-11-28-t76.json, generated 2026-11-28T06:19:34.758Z)",
+    "l1FeeSource": "representative read-only HSK mainnet L1-fee oracle quotes per operation in docs/research/funding/hsk-mainnet-budget-2026-11-28-t76.json (unsigned synthetic bytes)",
+    "measuredGasUsed": {
+      "attest": 428650,
+      "settle": 172301,
+      "refuse": 266213,
+      "void": 86017
+    },
+    "perPath": {
+      "settled payment (attest + settle)": {
+        "operations": [
+          "attest",
+          "settle"
+        ],
+        "gas": 600951,
+        "l2Wei": "300476100951000000",
+        "l1Wei": "17053173191654",
+        "l2Hsk": "0.300476100951",
+        "totalHsk": "0.300493154124191654"
+      },
+      "refusal anchored before clearance (refuse)": {
+        "operations": [
+          "refuse"
+        ],
+        "gas": 266213,
+        "l2Wei": "133106766213000000",
+        "l1Wei": "3925445516192",
+        "l2Hsk": "0.133106766213",
+        "totalHsk": "0.133110691658516192"
+      },
+      "voided after clearance (attest + void)": {
+        "operations": [
+          "attest",
+          "void"
+        ],
+        "gas": 514667,
+        "l2Wei": "257334014667000000",
+        "l1Wei": "13716081859172",
+        "l2Hsk": "0.257334014667",
+        "totalHsk": "0.257347730748859172"
+      }
+    },
+    "fiat": "not computed: cost_fiat = totalHsk x P, where P is a fiat price per HSK supplied and sourced by the reader"
+  }
+}

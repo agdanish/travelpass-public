@@ -1,0 +1,485 @@
+/*
+ * Regulation map scene (template "Data Signal"): a full-bleed cinematic video (a mosaic flower on black, re-coloured to the brand
+ * violet and teal, self-hosted), a two-tone headline squeezed to a narrow face, three lines of copy and a white CTA at the bottom
+ * left, and glass cards at the bottom right (here: the jurisdictions). Dark in both themes (the scene carries data-theme="dark").
+ * Not in a cascade layer on purpose (see cyber.css). Sizes follow the scene's own height and width (container query units), as
+ * the template's follow the viewport.
+ */
+.rg :where(*) {
+  line-height: inherit;
+}
+.rg {
+  --rg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --rg-ease-line: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter-start: clamp(36px, 4.177cqw, 96px);
+  --gutter-end: clamp(36px, 4.04cqw, 96px);
+  --hero-bottom: clamp(34px, 5.19cqh, 64px);
+  --display-size: clamp(58px, 7.64cqh, 88px);
+  --display-leading: clamp(72px, 9.34cqh, 106px);
+  --copy-size: clamp(14px, 1.7cqh, 19px);
+  --copy-leading: clamp(19px, 2.17cqh, 24px);
+  --title-copy-gap: clamp(15px, 2.08cqh, 24px);
+  --copy-cta-gap: clamp(24px, 3.11cqh, 36px);
+  --cta-width: clamp(142px, 15.09cqh, 168px);
+  --cta-height: clamp(38px, 3.96cqh, 44px);
+  --card-width: clamp(150px, 18.96cqh, 215px);
+  --scene-bg: #000;
+  --scene-min: 600px;
+  container-type: size;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
+/* The plate: the poster and the video share one box (full bleed, centred); the video fades in over the poster. */
+.rg-plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rg-still,
+.rg-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+.rg-video {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.rg[data-ready] .rg-video {
+  opacity: 1;
+}
+/* The template's vignette, a little stronger where the text sits, and the foot of the scene settles into black so the seam into
+   the page has no edge. */
+.rg-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.55) 14%, transparent 34%),
+    linear-gradient(to right, rgb(0 0 0 / 0.5), transparent 48%),
+    linear-gradient(180deg, rgb(0 0 0 / 0.03), transparent 24%),
+    radial-gradient(ellipse at 44% 54%, transparent 30%, rgb(0 0 0 / 0.1) 100%);
+  pointer-events: none;
+}
+
+/* The template's timezone panel: here, the date the sources were checked. */
+.rg-time {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--tp-stack-h, 96px) + 10px);
+  right: var(--gutter-end);
+  width: 211px;
+  padding-left: 8px;
+  border-left: 2px solid rgb(230 230 230 / 0.52);
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+}
+.rg-time p {
+  margin: 0;
+  font-size: 15px;
+}
+.rg-time-l {
+  color: rgb(240 240 240 / 0.8);
+  font-weight: 420;
+}
+.rg-time-v {
+  color: rgb(255 255 255 / 0.95);
+  font-weight: 440;
+}
+
+/* Hero: bottom left. */
+.rg-hero {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter-start);
+  bottom: var(--hero-bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+/* A soft dark pool behind the words (and behind the date panel), so a bright block of the video never sits under a letter. */
+.rg-hero::before,
+.rg-time::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.rg-hero::before {
+  inset: -9cqh -12cqw -6cqh -12cqw;
+  background: radial-gradient(ellipse at 40% 56%, rgb(0 0 0 / 0.84), rgb(0 0 0 / 0.6) 54%, transparent 80%);
+}
+.rg-time::before {
+  inset: -16px -28px -16px -20px;
+  background: radial-gradient(ellipse at 50% 50%, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.45) 55%, transparent 80%);
+}
+.rg-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--display-size);
+  line-height: var(--display-leading);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  text-shadow: 0 2px 2px rgb(0 0 0 / 0.44);
+}
+.rg-line {
+  display: block;
+  overflow: hidden;
+  transform-origin: left center;
+}
+.rg-line-1 {
+  color: #fff;
+  transform: scaleX(0.84);
+}
+.rg-line-2 {
+  color: rgb(211 207 207 / 0.78);
+  transform: scaleX(0.86);
+}
+.rg-reveal {
+  display: block;
+}
+/* Korean keeps its natural width: squeezing the syllable blocks would make them hard to read. */
+.rg-h1:lang(ko) {
+  letter-spacing: -0.03em;
+}
+.rg-h1:lang(ko) .rg-line {
+  transform: none;
+}
+.rg-copy {
+  width: clamp(390px, 31.67cqw, 500px);
+  margin: var(--title-copy-gap) 0 0;
+  color: rgb(226 229 228 / 0.88);
+  font-size: var(--copy-size);
+  font-weight: 350;
+  line-height: var(--copy-leading);
+  letter-spacing: 0.13px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.7);
+}
+.rg-copy:lang(ko) {
+  word-break: keep-all;
+}
+.rg-copy-l {
+  display: block;
+}
+.rg-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: var(--cta-width);
+  height: var(--cta-height);
+  margin-top: var(--copy-cta-gap);
+  padding: 0 calc(var(--cta-height) * 0.14) 0 14px;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 1px 5px rgb(0 0 0 / 0.38);
+  color: #111;
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 1.78cqh, 17.5px);
+  font-weight: 450;
+  letter-spacing: -0.3px;
+  text-decoration: none;
+  transition: filter 140ms ease;
+}
+.rg-arrow {
+  display: grid;
+  place-items: center;
+  height: calc(var(--cta-height) * 0.714);
+  aspect-ratio: 1.2;
+  border-radius: 7px;
+  background: #070909;
+  color: #fff;
+}
+.rg-cta:hover,
+.rg-btn:hover {
+  filter: brightness(1.08);
+}
+.rg-cta:focus-visible,
+.rg-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* The cards: glass, bottom right. */
+.rg-cards {
+  position: absolute;
+  z-index: 2;
+  right: var(--gutter-end);
+  bottom: var(--hero-bottom);
+}
+.rg-cards ul {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rg-card {
+  display: flex;
+  flex-direction: column;
+  width: var(--card-width);
+  aspect-ratio: 201 / 265;
+  container-type: inline-size;
+  border: 1px solid rgb(255 255 255 / 0.13);
+  border-radius: clamp(12px, 1.52cqh, 18px);
+  background: linear-gradient(145deg, rgb(24 22 30 / 0.8), rgb(7 10 18 / 0.86));
+  box-shadow:
+    0 2px 10px rgb(0 0 0 / 0.44),
+    0 0 0 3px rgb(255 255 255 / 0.035) inset,
+    0 0 0 1px rgb(0 0 0 / 0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(108%);
+  backdrop-filter: blur(14px) saturate(108%);
+}
+/* The card is the size container, so its own padding cannot use the container units: the inner box does. */
+.rg-inner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3cqw;
+  min-height: 0;
+  padding: 4cqw 3.5cqw 3.5cqw;
+}
+.rg-visual {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 6cqw;
+  overflow: hidden;
+  border-radius: 4cqw;
+  background:
+    radial-gradient(circle at 78% 22%, rgb(130 72 243 / 0.5), transparent 58%),
+    linear-gradient(160deg, #15102c, #0a1418);
+  text-align: left;
+}
+.rg-visual[data-j="hong-kong"] {
+  background:
+    radial-gradient(circle at 78% 22%, rgb(45 212 191 / 0.4), transparent 58%),
+    linear-gradient(160deg, #0b1a1f, #0e0c24);
+}
+/* A faint mosaic, the same square dots as the video. */
+.rg-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1.4px);
+  background-size: 7cqw 7cqw;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 70%);
+  mask-image: linear-gradient(to bottom, #000, transparent 70%);
+  pointer-events: none;
+}
+.rg-vname,
+.rg-vcode,
+.rg-vsub,
+.rg-vstatus {
+  margin: 0;
+}
+/* Positioned, so the text paints above the mosaic. */
+.rg-vname,
+.rg-vcode,
+.rg-vsub {
+  position: relative;
+}
+.rg-vname {
+  max-width: 60cqw;
+  color: rgb(255 255 255 / 0.88);
+  font-size: clamp(11px, 7.4cqw, 17px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.rg-vicon {
+  position: absolute;
+  top: 5cqw;
+  right: 5cqw;
+  display: grid;
+  place-items: center;
+  width: 17cqw;
+  height: 17cqw;
+  border: 1px solid rgb(255 255 255 / 0.34);
+  border-radius: 50%;
+  background: rgb(3 5 7 / 0.47);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  color: #fff;
+}
+.rg-vicon svg {
+  width: 52%;
+  height: 52%;
+}
+.rg-vcode {
+  margin-top: 2cqw;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 25cqw, 54px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+.rg-vsub {
+  margin-top: 1cqw;
+  color: rgb(226 229 228 / 0.82);
+  font-size: clamp(11px, 7.4cqw, 16px);
+}
+.rg-vstatus {
+  position: absolute;
+  left: 6cqw;
+  right: 6cqw;
+  bottom: 5.5cqw;
+  display: flex;
+  align-items: flex-start;
+  gap: 2cqw;
+  color: #fff;
+  font-size: clamp(11px, 7cqw, 15px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.rg-dot {
+  flex: none;
+  width: 2.6cqw;
+  height: 2.6cqw;
+  min-width: 7px;
+  min-height: 7px;
+  margin-top: 0.3em;
+  border-radius: 50%;
+  background: var(--tp-st-cleared-fg, #4ade80);
+}
+.rg-visual[data-j="korea"] .rg-dot {
+  background: var(--tp-st-pending-approval-fg, #f5b942);
+}
+.rg-btn {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid rgb(255 255 255 / 0.21);
+  border-radius: 7px;
+  background: linear-gradient(145deg, rgb(26 34 36 / 0.86), rgb(16 29 33 / 0.9));
+  color: #fff;
+  font-size: clamp(13px, 7.6cqw, 17px);
+  font-weight: 430;
+  text-decoration: none;
+  transition: filter 140ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rg-cta,
+  .rg-btn {
+    transition: none;
+  }
+}
+html[data-motion="off"] .rg-cta,
+html[data-motion="off"] .rg-btn {
+  transition: none;
+}
+
+/* The entrance (about 2 s): the title lines rise out of their clip, then the copy, the CTA and the cards. */
+@keyframes rg-line {
+  from {
+    transform: translate3d(0, 110%, 0) skewY(2deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rg-card {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.968);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rg[data-intro="play"] .rg-reveal {
+  animation: rg-line 800ms var(--rg-ease-line) both;
+  animation-delay: calc(300ms + var(--i, 0) * 140ms);
+}
+.rg[data-intro="play"] .rg-r {
+  animation: rg-rise 620ms var(--rg-ease) both;
+}
+.rg[data-intro="play"] .rg-time {
+  animation-delay: 180ms;
+}
+.rg[data-intro="play"] .rg-copy {
+  animation-delay: 740ms;
+}
+.rg[data-intro="play"] .rg-cta {
+  animation-duration: 560ms;
+  animation-delay: 960ms;
+}
+.rg[data-intro="play"] .rg-card-in {
+  transform-origin: 82% 50%;
+  animation: rg-card 920ms var(--rg-ease-line) 1040ms both;
+}
+
+/* A narrow or portrait scene (a tablet, a phone): the text spans the width at the bottom on a darker pool, the headline gives way
+   to plain sizes and the date panel is dropped. A narrow one also moves the cards to the top in a row; a portrait one keeps them
+   at the right, under the header. */
+@media (max-width: 779px) {
+  .rg {
+    --scene-min: 700px;
+  }
+}
+@container (max-width: 779px) or (max-aspect-ratio: 1 / 1) {
+  .rg-time {
+    display: none;
+  }
+  .rg-hero {
+    right: var(--gutter-start);
+  }
+  .rg-hero::before {
+    inset: -20cqh -10cqw -8cqh -10cqw;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.78) 55%, transparent);
+  }
+  .rg-h1 {
+    font-size: clamp(40px, 12.6cqw, 62px);
+    line-height: 1.08;
+  }
+  .rg-copy {
+    width: auto;
+    max-width: 440px;
+    font-size: 15px;
+    line-height: 21px;
+  }
+  .rg-copy-l {
+    display: inline;
+  }
+  .rg-cards {
+    top: calc(var(--tp-stack-h, 96px) + 16px);
+    bottom: auto;
+  }
+}
+@container (max-width: 779px) {
+  .rg-cards {
+    right: auto;
+    left: 0;
+    width: 100%;
+    padding: 0 var(--gutter-start);
+  }
+  .rg-cards ul {
+    justify-content: flex-start;
+  }
+  .rg-card {
+    width: min(calc((100cqw - 2 * var(--gutter-start) - 12px) / 2), 215px);
+  }
+}
+@container (max-width: 1099px) {
+  .rg-time {
+    display: none;
+  }
+}

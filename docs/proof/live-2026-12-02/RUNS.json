@@ -1,0 +1,384 @@
+{
+  "schema": "travelpass.live-runs/1",
+  "summary": "Live runs of 2 Dec 2026 on the OCI VM through the approval-gated deployment controller. Payments are HSP QA (test USDC on Sepolia, chain 11155111); clearance, refusal and countersigned settlement records are on HSK Chain testnet (133) and HSK mainnet (177).",
+  "contracts": {
+    "hsk-mainnet-177": "deployments/177.json",
+    "hsk-testnet-133": "deployments/133.json"
+  },
+  "runs": [
+    {
+      "stage": "s1-testnet",
+      "status": "done",
+      "releaseCommit": "5d7882c",
+      "startedAt": "2026-12-02T07:52:21.272Z",
+      "endedAt": "2026-12-02T08:19:15.259Z",
+      "outputs": {
+        "scenario": "S1",
+        "flowId": "01a235cf-9ae0-7910-bc84-7da705cf4484",
+        "state": "DONE",
+        "generation": 4
+      },
+      "transactions": [
+        {
+          "label": "attest (133)",
+          "kind": "clearance",
+          "hash": "0xed4cbc680e81f5a65eeb571787c992d0cf0e94cf2837e67ede104da37dbaa50d",
+          "chainId": 133
+        },
+        {
+          "label": "settlement (11155111)",
+          "kind": "settlement",
+          "hash": "0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892",
+          "chainId": 11155111
+        },
+        {
+          "label": "settle (133)",
+          "kind": "countersigned-settlement",
+          "hash": "0xaba71eb189bc646e05cf42bd52a63297f9fa004796ec87e4fca9951fff2eb2f3",
+          "chainId": 133
+        }
+      ]
+    },
+    {
+      "stage": "audit-testnet",
+      "status": "done",
+      "releaseCommit": "5d7882c",
+      "startedAt": "2026-12-02T08:19:22.337Z",
+      "endedAt": "2026-12-02T08:19:25.081Z",
+      "outputs": {
+        "ok": true,
+        "matched": 1,
+        "unexplained": 0,
+        "outstanding": 2
+      },
+      "transactions": []
+    },
+    {
+      "stage": "proof-testnet",
+      "status": "done",
+      "releaseCommit": "5d7882c",
+      "startedAt": "2026-12-02T08:19:31.713Z",
+      "endedAt": "2026-12-02T08:19:51.195Z",
+      "outputs": {
+        "version": "v4",
+        "assurance": "full",
+        "checksPassed": 31,
+        "checksTotal": 31,
+        "sha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea"
+      },
+      "transactions": []
+    },
+    {
+      "stage": "s2-testnet",
+      "status": "done",
+      "releaseCommit": "5d7882c",
+      "startedAt": "2026-12-02T08:20:26.668Z",
+      "endedAt": "2026-12-02T08:23:20.061Z",
+      "outputs": {
+        "flowId": "01a235d7-78ad-716b-b593-fd9749af7da2",
+        "state": "REFUSED",
+        "reason": "DENYLIST_BENEFICIARY",
+        "noSignature": true,
+        "noHspCalls": false,
+        "noBalanceMovement": true
+      },
+      "transactions": [
+        {
+          "label": "refuse (133)",
+          "kind": "refuse",
+          "hash": "0x3ea829eef9745078c5d1ab4d630027846f71dbb7f8fd8bcce032e910221b8267",
+          "chainId": 133
+        }
+      ]
+    },
+    {
+      "stage": "s3-testnet",
+      "status": "done",
+      "releaseCommit": "5d7882c",
+      "startedAt": "2026-12-02T08:24:40.313Z",
+      "endedAt": "2026-12-02T08:27:38.054Z",
+      "outputs": {
+        "flowId": "01a235db-5bcd-7a51-aee2-ded20e1c257b",
+        "state": "REFUSED",
+        "reason": "PAYEE_MISMATCH",
+        "noSignature": true,
+        "noHspCalls": false,
+        "noBalanceMovement": true
+      },
+      "transactions": []
+    },
+    {
+      "stage": "ai-procure-testnet",
+      "status": "done",
+      "releaseCommit": "5d7882c",
+      "startedAt": "2026-12-02T08:29:05.888Z",
+      "endedAt": "2026-12-02T08:35:48.204Z",
+      "outputs": {
+        "scenario": "PROCURE",
+        "flowId": "01a235df-635e-777f-91d7-279462df695e",
+        "state": "DONE",
+        "hspStatus": "payment-safe",
+        "modelDriven": true,
+        "selectedVendor": "kowloon",
+        "responseModel": "gemini-3.5-flash-lite",
+        "responseId": "4dYPa8DmI7DKv_gP-LDsoAo",
+        "defaultWeightsPick": "kowloon:ev-battery-q4-2026",
+        "consentingInstitutions": 2
+      },
+      "transactions": [
+        {
+          "label": "attest (133)",
+          "kind": "clearance",
+          "hash": "0x9c293960e5b1d933e955bd6062744c19475e3fa8b5ec6fa33a7283831950fd65",
+          "chainId": 133
+        },
+        {
+          "label": "settlement (11155111)",
+          "kind": "settlement",
+          "hash": "0x1a9b91d44f4f3bb2bb69d5b49c82328d6f7bdcda999a74a96d102dfb8418e32c",
+          "chainId": 11155111
+        },
+        {
+          "label": "settle (133)",
+          "kind": "countersigned-settlement",
+          "hash": "0x5a480dd98c9548ddc549d14422f904f4ad439d7026fd902bc5c0871af51cac35",
+          "chainId": 133
+        }
+      ]
+    },
+    {
+      "stage": "ai-audit-testnet",
+      "status": "done",
+      "releaseCommit": "5d7882c",
+      "startedAt": "2026-12-02T08:35:55.316Z",
+      "endedAt": "2026-12-02T08:35:58.061Z",
+      "outputs": {
+        "ok": true,
+        "matched": 2,
+        "unexplained": 0,
+        "outstanding": 2
+      },
+      "transactions": []
+    },
+    {
+      "stage": "ai-proof-testnet",
+      "status": "done",
+      "releaseCommit": "5d7882c",
+      "startedAt": "2026-12-02T08:36:05.849Z",
+      "endedAt": "2026-12-02T08:36:24.559Z",
+      "outputs": {
+        "version": "v4",
+        "assurance": "full",
+        "checksPassed": 31,
+        "checksTotal": 31,
+        "sha256": "d23096ed5b71581a77ac55d333a3c8475778d8f96beaa13c4ccf10f5355183cb"
+      },
+      "transactions": []
+    },
+    {
+      "stage": "mainnet-deploy",
+      "status": "done",
+      "releaseCommit": "b02322b",
+      "startedAt": "2026-12-02T08:57:21.687Z",
+      "endedAt": "2026-12-02T08:57:58.374Z",
+      "outputs": {
+        "registry": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+        "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "gitCommit": "b02322b"
+      },
+      "transactions": [
+        {
+          "label": "Registry deployment",
+          "kind": "deploy",
+          "hash": "0xf8584113678c6161a406742b8c8852b787ae901ca72ac87575528c77e026a540",
+          "chainId": 177
+        },
+        {
+          "label": "Ledger deployment",
+          "kind": "deploy",
+          "hash": "0x1a0236db0ea7a09131ef016423f01574980ad3df30b972181ecb64ac158fbf5a",
+          "chainId": 177
+        }
+      ]
+    },
+    {
+      "stage": "s1-mainnet",
+      "status": "done",
+      "releaseCommit": "b02322b",
+      "startedAt": "2026-12-02T09:11:07.571Z",
+      "endedAt": "2026-12-02T09:15:48.684Z",
+      "outputs": {
+        "scenario": "PROCURE",
+        "flowId": "01a23605-e480-7960-ba43-575f27384c99",
+        "state": "DONE",
+        "hspStatus": "payment-safe",
+        "modelDriven": true,
+        "selectedVendor": "kowloon",
+        "responseModel": "gemini-3.5-flash-lite",
+        "responseId": "veAPa4bOAd-k0r4P2aavqQo",
+        "defaultWeightsPick": "kowloon:ev-battery-q4-2026",
+        "consentingInstitutions": 2
+      },
+      "transactions": [
+        {
+          "label": "attest (177)",
+          "kind": "clearance",
+          "hash": "0xc853d60c1587ed72e0f0dbdd0324b4ff0f4de20b298f343378fe404c9ce99a16",
+          "chainId": 177
+        },
+        {
+          "label": "settlement (11155111)",
+          "kind": "settlement",
+          "hash": "0xf659bbb20b199f7a53882f15a9b24d43b0e1fe5ffb3635a79c961ef69517f829",
+          "chainId": 11155111
+        },
+        {
+          "label": "settle (177)",
+          "kind": "countersigned-settlement",
+          "hash": "0x07cca599bb3b6d3cb69bc9d147cbd47d2ecc18162ce9b555e55dca55e69658ac",
+          "chainId": 177
+        }
+      ]
+    },
+    {
+      "stage": "audit-mainnet",
+      "status": "done",
+      "releaseCommit": "b02322b",
+      "startedAt": "2026-12-02T09:15:56.166Z",
+      "endedAt": "2026-12-02T09:15:57.453Z",
+      "outputs": {
+        "ok": true,
+        "matched": 1,
+        "unexplained": 0,
+        "outstanding": 0
+      },
+      "transactions": []
+    },
+    {
+      "stage": "proof-mainnet",
+      "status": "done",
+      "releaseCommit": "b02322b",
+      "startedAt": "2026-12-02T09:16:04.343Z",
+      "endedAt": "2026-12-02T09:16:19.279Z",
+      "outputs": {
+        "version": "v4",
+        "assurance": "full",
+        "checksPassed": 31,
+        "checksTotal": 31,
+        "sha256": "42488cf416fda2c4edc0c2050e36b364f2a018ab52f86832c9af9329a8e64975"
+      },
+      "transactions": []
+    },
+    {
+      "stage": "s2-mainnet",
+      "status": "done",
+      "releaseCommit": "b02322b",
+      "startedAt": "2026-12-02T09:17:03.909Z",
+      "endedAt": "2026-12-02T09:36:09.680Z",
+      "outputs": {
+        "flowId": "01a2360b-51c3-72f6-b8c9-bbc6813505f8",
+        "state": "REFUSED",
+        "reason": "DENYLIST_BENEFICIARY",
+        "noSignature": true,
+        "noHspCalls": false,
+        "noBalanceMovement": true
+      },
+      "transactions": [
+        {
+          "label": "refuse (177)",
+          "kind": "refuse",
+          "hash": "0x7aa4ec4c3fc5cbaf375aa477dac697a80680e75fbfd6a7427471048f211d23d7",
+          "chainId": 177
+        }
+      ]
+    },
+    {
+      "stage": "s3-mainnet",
+      "status": "done",
+      "releaseCommit": "b02322b",
+      "startedAt": "2026-12-02T09:38:20.928Z",
+      "endedAt": "2026-12-02T09:39:49.775Z",
+      "outputs": {
+        "flowId": "01a2361e-cae2-78fa-be89-9965b354d273",
+        "state": "REFUSED",
+        "reason": "PAYEE_MISMATCH",
+        "noSignature": true,
+        "noHspCalls": false,
+        "noBalanceMovement": true
+      },
+      "transactions": []
+    },
+    {
+      "stage": "ledger-mainnet",
+      "status": "done",
+      "releaseCommit": "b02322b",
+      "startedAt": "2026-12-02T09:40:10.656Z",
+      "endedAt": "2026-12-02T09:40:20.797Z",
+      "outputs": {
+        "refusedRecords": 2,
+        "settledRecords": 2
+      },
+      "transactions": []
+    },
+    {
+      "stage": "measure-after-mainnet",
+      "status": "done",
+      "releaseCommit": "b02322b",
+      "startedAt": "2026-12-02T09:40:35.274Z",
+      "endedAt": "2026-12-02T09:41:07.290Z",
+      "outputs": {
+        "rssMiB": {
+          "hangang": 107,
+          "harbour": 80,
+          "payerSigner": 78,
+          "vendorSigner": 75,
+          "coordinator": 122,
+          "total": 462
+        },
+        "peakRssMiB": {
+          "hangang": 160,
+          "harbour": 164,
+          "payerSigner": 160,
+          "vendorSigner": 154,
+          "coordinator": 165,
+          "total": 803
+        },
+        "memTotalMiB": 952,
+        "memAvailableMiB": 405,
+        "verdict": "PASS"
+      },
+      "transactions": []
+    },
+    {
+      "stage": "independent-verify",
+      "status": "done",
+      "releaseCommit": "b02322b",
+      "startedAt": "2026-12-02T09:50:06.857Z",
+      "endedAt": "2026-12-02T09:50:40.856Z",
+      "outputs": {
+        "testnet": {
+          "exit": 0,
+          "assurance": "full",
+          "passed": 31,
+          "total": 31,
+          "sha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea"
+        },
+        "mainnet": {
+          "exit": 0,
+          "assurance": "full",
+          "passed": 31,
+          "total": 31,
+          "sha256": "42488cf416fda2c4edc0c2050e36b364f2a018ab52f86832c9af9329a8e64975"
+        }
+      },
+      "transactions": []
+    }
+  ],
+  "notes": [
+    "noHspCalls is false for every refusal because the vendor creates its HSP order (flow step 5, services/node/src/flow.ts) before the coordinator checks the registry and the payee (step 6). The refusals happened before any payer-signer signature, HSP payment preparation or settlement: noSignature and noBalanceMovement are true, and the payer's Sepolia USDC balance is unchanged across S2 and S3 (13199016 raw).",
+    "S3 (testnet and mainnet) is a coordinator cancellation: HANGANG-KR anchors a refusal only when its own evidence shows the mismatch; here it did not, so S3 left no ledger record and this file is its artifact.",
+    "Testnet S1 (flow 01a235cf) was run with the guarded direct procedure after an HSP MCP session expiry, then adopted into the controller; its HSP status string was not recorded.",
+    "ledger-mainnet outputs count words, not records: ledger-check-mainnet.txt shows 2 records (Settled 1, Refused 1).",
+    "independent-verify on the VM used deployments/177.json copied into the clean clone after its SHA-256 (1bd98712...) was matched to the deploy-time record and its addresses to the deploy receipts on chain 177."
+  ]
+}

@@ -1,0 +1,74 @@
+name: CI
+# Public repository CI: every push to main and every pull request runs the whole suite (lint, types, contracts,
+# unit, integration, browser suites, evidence manifest, controller simulation and release attestation).
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    # Whole suite: unit ~2 min, integration ~16 min, browser suites ~25 min (a 45-minute cap cancelled the 1 Dec run).
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: corepack enable && corepack prepare pnpm@10.28.0 --activate
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - name: Contracts (Foundry)
+        run: cd contracts && FOUNDRY_OFFLINE=false forge build && FOUNDRY_OFFLINE=false FOUNDRY_PROFILE=ci forge test
+      # From here on every suite runs even if an earlier one failed (a single run reports every failure; the job still fails).
+      - name: Unit tests
+        run: pnpm test
+      - name: Integration (anvil + guide-faithful mock HSP)
+        if: ${{ !cancelled() }}
+        run: pnpm test:int
+      - name: Web build
+        if: ${{ !cancelled() }}
+        run: pnpm web:build
+      - name: E2E (Playwright, system Chrome)
+        if: ${{ !cancelled() }}
+        run: pnpm test:e2e --grep-invert @timing
+      # Keep the longer browser checks separate, but required: this group also asserts scene lifecycle and theme correctness.
+      - name: E2E timing and scene lifecycle
+        if: ${{ !cancelled() }}
+        run: pnpm test:e2e --grep @timing
+      # The default project skips the static-site specs (evidence, links, README claims) by design; run them here
+      # so no browser spec is skipped in every project.
+      - name: E2E static site project
+        if: ${{ !cancelled() }}
+        run: pnpm exec playwright test -c playwright.ui.config.ts --project static
+      # Release validation: the checkout is exactly the pushed commit, the evidence manifest verifies, and the OCI
+      # controller completes its simulated end-to-end run. Emits a sanitized attestation of the exact commit.
+      - name: Release identity, evidence check and controller simulation
+        if: ${{ !cancelled() }}
+        run: |
+          pnpm -s evidence:check
+          pnpm -s ops:deploy simulate
+          node scripts/ci/release-attestation.mjs | tee "$RUNNER_TEMP/release-attestation.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-attestation
+          path: ${{ runner.temp }}/release-attestation.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: e2e-artifacts
+          path: |
+            e2e/artifacts/**/*.png
+            e2e/artifacts/**/error-context.md
+          if-no-files-found: ignore

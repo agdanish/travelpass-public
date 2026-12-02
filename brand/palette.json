@@ -1,0 +1,11 @@
+{
+  "$comment": "TravelPass brand palette. Edit and run `pnpm brand:build` to regenerate every logo file. The mark's tile is a gradient primary -> primaryDeep (the owner's kit: #9F6FFD -> #8248F3); the white check must stay >= 3:1 against both ends (a graphic, not text: 3.41:1 and 5.04:1). `accent` is the arrow (the app's \"verified\" teal), `ink` the dark ground. Shapes live in brand/TravelPass_Logo_Kit and are never redrawn here.",
+  "ink": "#101012",
+  "inkSoft": "#1C1C20",
+  "paper": "#FFFFFF",
+  "primary": "#9F6FFD",
+  "primaryDeep": "#8248F3",
+  "accent": "#2DD4BF",
+  "mutedOnDark": "#9898A2",
+  "mutedOnLight": "#51515C"
+}

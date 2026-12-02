@@ -1,0 +1,447 @@
+/*
+ * Proof scene "Facet": a slab of smoked-glass shards on black (dark in both themes). The DOM layer here is real text and real
+ * controls. In WebGL mode the engine sizes it, warps it onto the tilted slab (matrix3d) and prints the same text on the glass,
+ * so the DOM copy turns transparent; without WebGL (or with reduced motion / ?motion=off) it is shown as written, over SVG shards.
+ * Sizes use one unit, --fc (1 px at the reference width 1730 px), exactly like the engine's scale S.
+ * Not in a cascade layer on purpose: display type keeps its own leading in Korean too (theme.css gives :lang(ko) an unlayered
+ * line-height of 1.6, which would beat any layered rule), and nothing here shares an element with a Tailwind utility.
+ */
+
+/* Inside the scene every element takes its leading from its parent (theme.css sets 1.6 on each :lang(ko) element directly). */
+.fc :where(*) {
+  line-height: inherit;
+}
+.fc {
+  --fc-bg: #050507;
+  --fc-glass: #17171b;
+  --fc-ink: rgb(255 255 255 / 0.92);
+  container-type: size;
+  background: var(--fc-bg);
+  color: var(--fc-ink);
+  font-family: var(--font-sans);
+}
+.fc-canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+.fc-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fc[data-gl] .fc-canvas {
+  opacity: 1;
+}
+
+/* The DOM layer. Defaults reproduce the engine's layout in CSS (container units); the engine overrides them inline. */
+.fc-block {
+  --bw: 89cqw;
+  --top: max(8.5cqh, calc(var(--tp-stack-h, 96px) + 10px));
+  --bh: calc(100cqh - var(--top) - 8.5cqh);
+  --fc: clamp(0.42px, calc(var(--bw) / 1730), 1px);
+  --nav-h: max(40px, calc(0.108 * var(--bh)));
+  --panel-top: calc(var(--nav-h) + 14 * var(--fc));
+  --panel-h: calc(var(--bh) - var(--nav-h) - 14 * var(--fc));
+  position: absolute;
+  left: 5.5cqw;
+  top: var(--top);
+  width: var(--bw);
+  height: var(--bh);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.fc[data-gl] .fc-block {
+  left: 0;
+  top: 0;
+}
+.fc-nav {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--fc));
+  width: 100%;
+  height: var(--nav-h);
+  padding: 0 calc(34 * var(--fc));
+}
+.fc-mark {
+  flex: none;
+  width: max(24px, calc(28 * var(--fc)));
+  height: max(24px, calc(28 * var(--fc)));
+}
+.fc-brand,
+.fc-link,
+.fc-mode {
+  --print: rgb(255 255 255 / 0.66);
+  margin: 0;
+  font-size: max(13px, calc(15 * var(--fc)));
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--print);
+  text-decoration: none;
+}
+.fc-brand {
+  --print: rgb(255 255 255 / 0.92);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.fc-links {
+  display: flex;
+  gap: calc(34 * var(--fc));
+  margin-inline: auto;
+}
+.fc-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(28px, var(--tp-hit, 0px));
+  pointer-events: auto;
+}
+.fc-link:hover,
+.fc-link[data-hover] {
+  --print: rgb(255 255 255 / 1);
+}
+.fc-mode {
+  --print: rgb(255 255 255 / 0.56);
+  margin-left: auto;
+  font-family: var(--font-scene-mono);
+  font-size: max(11px, calc(12 * var(--fc)));
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.fc-panel {
+  position: absolute;
+  left: 0;
+  top: var(--panel-top);
+  width: 100%;
+  height: var(--panel-h);
+  container-type: size;
+}
+.fc-copy {
+  position: absolute;
+  left: 5.2%;
+  top: 13.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.fc-eyebrow {
+  --print: rgb(255 255 255 / 0.62);
+  margin: 0;
+  font-size: max(11px, calc(11 * var(--fc)));
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--print);
+}
+.fc-h1 {
+  margin: calc(14 * var(--fc)) 0 0;
+  font-size: min(7.8cqw, 20cqh);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.97;
+}
+.fc-h1 span {
+  --print: #dcdce0;
+  --print-from: #dcdce0;
+  --print-to: #bdbdc3;
+  display: block;
+  white-space: nowrap;
+  background: linear-gradient(to bottom, #dcdce0, #bdbdc3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.fc-sub {
+  margin: calc(22 * var(--fc)) 0 0;
+  font-size: max(14px, calc(16 * var(--fc)));
+  line-height: 1.5;
+}
+.fc-sub span {
+  --print: rgb(255 255 255 / 0.72);
+  display: block;
+  white-space: nowrap;
+  color: var(--print);
+}
+.fc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(12 * var(--fc)) calc(26 * var(--fc));
+  margin-top: calc(30 * var(--fc));
+}
+.fc-pill {
+  --print: #0b0b0d;
+  --print-bg: #ececf0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(40px, calc(40 * var(--fc)), var(--tp-hit, 0px));
+  padding: 0 calc(22 * var(--fc));
+  border-radius: calc(6 * var(--fc));
+  background: var(--print-bg);
+  color: var(--print);
+  font-size: max(14px, calc(15 * var(--fc)));
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.fc-pill:hover,
+.fc-pill[data-hover] {
+  --print-bg: var(--color-teal-500);
+}
+.fc-terms {
+  --print: rgb(255 255 255 / 0.9);
+  min-height: max(28px, var(--tp-hit, 0px));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--print);
+  font: inherit;
+  font-size: max(14px, calc(15 * var(--fc)));
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.fc-terms:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fc-foot {
+  --print: rgb(255 255 255 / 0.58);
+  position: absolute;
+  bottom: 4%;
+  margin: 0;
+  font-size: max(11px, calc(11 * var(--fc)));
+  line-height: 1.4;
+  color: var(--print);
+}
+.fc-foot-l {
+  left: 3%;
+}
+.fc-foot-r {
+  right: 3%;
+  font-family: var(--font-scene-mono);
+}
+
+/* WebGL mode: the glass carries the print, the DOM copy stays for selection, focus and screen readers. */
+.fc[data-gl] .fc-block :is(.fc-brand, .fc-link, .fc-mode, .fc-eyebrow, .fc-sub span, .fc-foot, .fc-terms) {
+  color: transparent;
+}
+.fc[data-gl] .fc-h1 span {
+  background: none;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.fc[data-gl] .fc-pill {
+  background: transparent;
+  color: transparent;
+}
+.fc[data-gl] .fc-mark {
+  opacity: 0;
+}
+.fc-block ::selection {
+  background: rgb(70 120 255 / 0.55);
+  -webkit-text-fill-color: var(--color-white);
+}
+.fc-block :focus-visible,
+.fc-back:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+/* Static shards (no WebGL, reduced motion, ?motion=off, first paint). */
+.fc-shards {
+  position: absolute;
+  left: 5.5cqw;
+  top: max(8.5cqh, calc(var(--tp-stack-h, 96px) + 10px));
+  width: 89cqw;
+  height: calc(100cqh - max(8.5cqh, calc(var(--tp-stack-h, 96px) + 10px)) - 8.5cqh);
+  --fc: clamp(0.42px, calc(89cqw / 1730), 1px);
+  --nav-h: max(40px, calc(0.108 * (100cqh - max(8.5cqh, calc(var(--tp-stack-h, 96px) + 10px)) - 8.5cqh)));
+}
+.fc-shard-nav {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--nav-h);
+  border-radius: calc(20 * var(--fc));
+  background: linear-gradient(160deg, #1d1d22, var(--fc-glass));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.13),
+    inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+.fc-shard-panel {
+  position: absolute;
+  left: 0;
+  top: calc(var(--nav-h) + 14 * var(--fc));
+  width: 100%;
+  height: calc(100% - var(--nav-h) - 14 * var(--fc));
+  overflow: visible;
+}
+.fc-rim {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.2);
+  stroke-width: calc(14 * var(--fc) + 2px);
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.fc-glass {
+  fill: var(--fc-glass);
+  stroke: var(--fc-bg);
+  stroke-width: calc(14 * var(--fc));
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Definitions view (after "Read the terms"): the glass has flown off, the terms fade in on black. */
+.fc-defs {
+  position: absolute;
+  left: 32.4%;
+  top: 24%;
+  width: min(40%, 34rem);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+  pointer-events: none;
+}
+.fc[data-view="defs"] .fc-defs {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 400ms ease 280ms,
+    transform 400ms ease 280ms;
+  pointer-events: auto;
+}
+.fc-defs-title {
+  margin: 0 0 calc(22 * var(--fc, 1px));
+  color: var(--color-white);
+  font-size: clamp(24px, 1.9vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  outline: none;
+}
+.fc-def {
+  margin-bottom: clamp(12px, 1.05vw, 18px);
+}
+.fc-def dt {
+  display: inline;
+  color: var(--color-white);
+  font-weight: 600;
+  font-family: var(--font-scene-mono);
+  font-size: clamp(13px, 0.9vw, 16px);
+}
+.fc-def dt::after {
+  content: " - ";
+  color: rgb(255 255 255 / 0.6);
+}
+.fc-def dd {
+  display: inline;
+  margin: 0;
+  color: rgb(255 255 255 / 0.72);
+  font-size: clamp(14px, 0.95vw, 17px);
+  line-height: 1.72;
+}
+.fc-back {
+  position: absolute;
+  left: 21.9%;
+  top: 23.8%;
+  display: grid;
+  place-items: center;
+  width: clamp(110px, 11vw, 190px);
+  height: clamp(44px, 5vw, 70px);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 0.9vw, 17px);
+  font-weight: 500;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+.fc[data-view="defs"] .fc-back {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity 300ms ease 300ms;
+}
+.fc-back:hover {
+  color: var(--color-violet-300);
+}
+.fc-back-shape,
+.fc-back-label {
+  grid-area: 1 / 1;
+}
+.fc-back-shape {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #202026, var(--fc-glass));
+  clip-path: polygon(0 62%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  border-radius: 10px;
+}
+/* In WebGL mode the 3D sliver is the shape; the DOM shape is only the static look. */
+.fc[data-gl] .fc-back-shape {
+  display: none;
+}
+.fc[data-view="defs"] .fc-shards,
+.fc[data-view="defs"] .fc-block {
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+.fc[data-gl][data-view="defs"] .fc-block {
+  opacity: 1;
+}
+
+/* Portrait: the pattern is transposed (the hero cell is a band on top), so the copy runs in short lines. */
+@container (max-aspect-ratio: 20 / 21) {
+  .fc-nav {
+    gap: 10px;
+    padding: 0 14px;
+  }
+  .fc-brand {
+    display: none;
+  }
+  .fc-links {
+    gap: 14px;
+    margin-inline: 0;
+  }
+  .fc-link {
+    font-size: 13px;
+  }
+  .fc-mode {
+    display: none;
+  }
+  .fc-copy {
+    left: 7%;
+    top: 9%;
+  }
+  .fc-h1 {
+    font-size: min(13cqw, 14cqh);
+  }
+  .fc-foot-r {
+    display: none;
+  }
+  .fc-defs {
+    left: 7%;
+    top: 22%;
+    width: 86%;
+  }
+  .fc-back {
+    left: 22%;
+    top: 15%;
+  }
+}

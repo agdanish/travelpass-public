@@ -1,0 +1,492 @@
+/*
+ * Audit-log scene (template "Scanner Comparison"): a pale page, a two-line headline, a short paragraph and one pill button above
+ * a belt of cards that drift left past a glowing scanner line. Right of the line a card is the readable log entry, at the line it
+ * dissolves into particles (a canvas, belt.ts), left of the line the same area is that entry's JSON. The template's orange is
+ * re-tinted to the brand violet. The scene follows the theme: the template's own pale ground in light, the page's ground in dark.
+ * The template's serif and Plex Mono are not used (Poppins, Inter and JetBrains Mono stand in). Not in a cascade layer on
+ * purpose (see cyber.css). Sizes follow the scene (container query units), as the template's follow the viewport.
+ */
+.ad :where(*) {
+  line-height: inherit;
+}
+.ad {
+  --ad-bg: #eef0f2;
+  --ad-ink: #0f1115;
+  --ad-body: #2a2e35;
+  --ad-muted: #565c66;
+  --ad-code: #565c66;
+  --ad-comment: #656b76;
+  --ad-hot: #8248f3;
+  --ad-spark: #c8b0ff;
+  --ad-hot-soft: #ece4ff;
+  --ad-hot-ink: #5b2fc2;
+  --ad-btn: #8248f3;
+  --ad-card: #fff;
+  --ad-card-ink: #14161c;
+  --ad-card-muted: #565c66;
+  --ad-card-line: rgb(15 17 21 / 0.1);
+  --ad-glow: 130 72 243;
+  --ad-cw: 46cqw;
+  /* The belt starts at the template's 40.2% of the height, or below the hero (--ad-need, measured by the scene), whichever is
+     lower; the card takes the room that is left and the scene grows when there is too little. */
+  --ad-top: max(40.2cqh, var(--ad-need, 0px));
+  --ad-ch: min(52cqh, calc(100cqh - var(--ad-top) - 28px));
+  --scene-bg: var(--ad-bg);
+  --scene-ink: var(--ad-ink);
+  --scene-min: max(600px, calc(var(--ad-need, 0px) + 360px));
+  container-type: size;
+  background: var(--ad-bg);
+  color: var(--ad-ink);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+.ad[data-ad-theme="dark"] {
+  --ad-bg: var(--tp-bg);
+  --ad-ink: var(--tp-text);
+  --ad-body: var(--tp-text-muted);
+  --ad-muted: var(--tp-text-muted);
+  --ad-code: var(--tp-text-muted);
+  --ad-comment: var(--tp-text-subtle);
+  --ad-hot: #9f6ffd;
+  --ad-spark: #d4bffe;
+  --ad-hot-soft: rgb(159 111 253 / 0.22);
+  --ad-hot-ink: #c9b2fe;
+  --ad-card: var(--tp-surface);
+  --ad-card-ink: var(--tp-text);
+  --ad-card-muted: var(--tp-text-muted);
+  --ad-card-line: var(--tp-line);
+  --ad-glow: 159 111 253;
+}
+
+/* Hero: the headline on the left, the paragraph and the button on the right. */
+.ad-hero {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 34cqw;
+  gap: 4cqw;
+  align-items: start;
+  padding: calc(var(--tp-stack-h, 96px) + 26px) 8.9cqw 0;
+  pointer-events: none;
+}
+.ad-hero > * {
+  pointer-events: auto;
+}
+.ad-eyebrow {
+  margin: 0;
+  font-family: var(--font-scene-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ad-body);
+}
+.ad-eyebrow:lang(ko) {
+  letter-spacing: 0;
+}
+.ad-h1 {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3cqw, 58px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ad-ink);
+}
+.ad-h1:lang(ko) {
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.ad-ln {
+  display: block;
+}
+.ad-ln-2 {
+  color: var(--ad-hot-ink);
+  font-weight: 300;
+}
+.ad-lead {
+  max-width: 34cqw;
+  margin: 0;
+  font-size: clamp(14px, 1.05cqw, 19px);
+  line-height: 1.55;
+  color: var(--ad-body);
+}
+.ad-lead:lang(ko) {
+  word-break: keep-all;
+}
+.ad-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(40px, var(--tp-hit, 0px));
+  margin-top: 20px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--ad-btn);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    translate 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 350ms ease;
+}
+.ad-cta:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 22px rgb(130 72 243 / 0.35);
+}
+.ad-cta:focus-visible,
+.ad-pause:focus-visible {
+  outline: 2px solid var(--ad-ink);
+  outline-offset: 3px;
+}
+
+/* The belt: the code layer (it fades out towards the left edge), the cards and the canvas. */
+.ad-belt {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: calc(var(--ad-top) - 70px);
+  height: calc(var(--ad-ch) + 140px);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.ad-belt[data-drag] {
+  cursor: grabbing;
+}
+.ad-codes,
+.ad-cards {
+  position: absolute;
+  inset: 0;
+}
+.ad-codes {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24cqw);
+  mask-image: linear-gradient(90deg, transparent 0, #000 24cqw);
+}
+.ad-card,
+.ad-code {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  width: var(--ad-cw);
+  height: var(--ad-ch);
+  will-change: transform;
+}
+.ad-code {
+  visibility: hidden;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.ad-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The JSON: set on the children (the container is .ad-code, so cqw on .ad-code itself would resolve against the scene). */
+.ad-json,
+.ad-meta {
+  position: absolute;
+  top: 0;
+  margin: 0;
+  padding: 2.4cqw 2cqw;
+  overflow: hidden;
+  font-family: var(--font-scene-mono);
+  font-size: max(10px, 1.56cqw);
+  font-weight: 400;
+  line-height: 1.39;
+  white-space: pre;
+}
+.ad-json {
+  left: 0;
+  width: 50%;
+  color: var(--ad-code);
+}
+.ad-meta {
+  left: 51%;
+  width: 49%;
+  color: var(--ad-comment);
+}
+
+/* The readable card. */
+.ad-card {
+  container-type: inline-size;
+  overflow: hidden;
+  border: 1px solid var(--ad-card-line);
+  border-radius: 1.6cqw;
+  background: var(--ad-card);
+  box-shadow:
+    0 1px 2px rgb(15 17 21 / 0.05),
+    0 18px 40px rgb(15 17 21 / 0.08);
+  color: var(--ad-card-ink);
+  will-change: transform, clip-path;
+  --k: var(--ad-card-muted);
+}
+.ad-card[data-tone="cleared"] {
+  --k: var(--tp-st-cleared-fg);
+}
+.ad-card[data-tone="refused"] {
+  --k: var(--tp-st-refused-fg);
+}
+.ad-card[data-tone="pending"] {
+  --k: var(--tp-st-pending-approval-fg);
+}
+.ad-card[data-tone="frozen"] {
+  --k: var(--tp-st-frozen-fg);
+}
+.ad-card[data-tone="warning"] {
+  --k: var(--tp-st-pending-approval-fg);
+}
+.ad-k {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 4.4cqw;
+  box-shadow: inset 0.8cqw 0 0 var(--k);
+}
+.ad-k-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+.ad-k-time,
+.ad-k-kick,
+.ad-k-foot {
+  margin: 0;
+  font-family: var(--font-scene-mono);
+  font-size: max(10px, 1.5cqw);
+  color: var(--ad-card-muted);
+}
+.ad-k-state {
+  padding: 0.5cqw 1.6cqw;
+  border: 1px solid color-mix(in oklab, var(--k) 45%, transparent);
+  border-radius: 999px;
+  font-family: var(--font-scene-mono);
+  font-size: max(10px, 1.4cqw);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--k);
+}
+.ad-k-state:empty {
+  display: none;
+}
+.ad-k-kick {
+  margin-top: 5.5cqw;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ad-k-title {
+  margin: 1.6cqw 0 0;
+  max-width: 88%;
+  font-family: var(--font-display);
+  font-size: max(16px, 4.4cqw);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ad-card-ink);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.ad-k-detail {
+  margin: 2.4cqw 0 0;
+  max-width: 82%;
+  font-size: max(11px, 2cqw);
+  line-height: 1.5;
+  color: var(--ad-card-muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.ad-k-foot {
+  margin-top: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The scanner line and its badge. */
+.ad-scan {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(var(--ad-top) - 14px);
+  width: 0;
+  height: calc(var(--ad-ch) + 40px);
+  pointer-events: none;
+}
+.ad-scan i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  width: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to bottom, #a37bff, var(--ad-hot) 12%, var(--ad-hot) 88%, #a37bff);
+  box-shadow:
+    0 0 10px 2px rgb(var(--ad-glow) / 0.85),
+    0 0 34px 10px rgb(var(--ad-glow) / 0.38);
+}
+.ad-scan b {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  left: 0;
+  width: 42px;
+  background: linear-gradient(90deg, rgb(var(--ad-glow) / 0.55), transparent);
+  filter: blur(6px);
+}
+.ad-badge {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: calc(var(--ad-top) - 62px);
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.ad-badge-l {
+  font-size: 11.5px;
+  color: var(--ad-muted);
+}
+.ad-pill {
+  display: inline-flex;
+  height: 26px;
+  overflow: hidden;
+  border-radius: 999px;
+  box-shadow: 0 0 18px rgb(var(--ad-glow) / 0.35);
+  font-family: var(--font-scene-mono);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ad-pill-n,
+.ad-pill-p {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.ad-pill-n {
+  justify-content: flex-end;
+  min-width: 12ch;
+  padding: 0 11px 0 13px;
+  background: #8248f3;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.ad-pill-p {
+  padding: 0 12px 0 10px;
+  background: var(--ad-hot-soft);
+  color: var(--ad-hot-ink);
+  font-size: 11px;
+}
+.ad-pause {
+  position: absolute;
+  z-index: 4;
+  right: 20px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: max(32px, var(--tp-hit, 0px));
+  padding: 0 12px;
+  border: 1px solid var(--ad-card-line);
+  border-radius: 999px;
+  background: var(--ad-card);
+  color: var(--ad-ink);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.ad-pause:hover {
+  border-color: var(--ad-hot);
+}
+
+/* The entrance (about 1.3 s): the headline lines, the paragraph and the belt come in one after the other. */
+@keyframes ad-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ad-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.ad[data-intro="play"] .ad-eyebrow,
+.ad[data-intro="play"] .ad-ln,
+.ad[data-intro="play"] .ad-hero-r {
+  animation: ad-rise 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.ad[data-intro="play"] .ad-eyebrow {
+  animation-delay: 80ms;
+}
+.ad[data-intro="play"] .ad-ln-1 {
+  animation-delay: 160ms;
+}
+.ad[data-intro="play"] .ad-ln-2 {
+  animation-delay: 260ms;
+}
+.ad[data-intro="play"] .ad-hero-r {
+  animation-delay: 340ms;
+}
+.ad[data-intro="play"] .ad-belt {
+  animation: ad-fade 900ms ease 420ms both;
+}
+
+/* A phone: a single column, a wide card and a lower belt. */
+@media (max-width: 759px) {
+  .ad {
+    --ad-cw: 84cqw;
+    --ad-ch: 54cqw;
+    --ad-top: max(54cqh, var(--ad-need, 0px));
+    --scene-min: calc(var(--ad-need, 0px) + 54vw + 56px);
+  }
+  .ad-hero {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: calc(var(--tp-stack-h, 96px) + 18px) 20px 0;
+  }
+  .ad-h1 {
+    font-size: clamp(30px, 8.6cqw, 44px);
+  }
+  .ad-lead {
+    max-width: none;
+    font-size: 14px;
+  }
+  .ad-codes {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30cqw);
+    mask-image: linear-gradient(90deg, transparent 0, #000 30cqw);
+  }
+  .ad-pause {
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-cta {
+    transition: none;
+  }
+}
+html[data-motion="off"] .ad-cta {
+  transition: none;
+}

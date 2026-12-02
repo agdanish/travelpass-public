@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TravelPass - the Know-Your-Agent Travel Rule for HashKey HSP. Prototype; all entities fictional." />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#101012" />
+    <title>TravelPass - Know-Your-Agent Travel Rule for HSP</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="TravelPass - the Know-Your-Agent Travel Rule for HSP" />
+    <meta property="og:description" content="Travel Rule + signed agent mandate between licensed institutions, paid through HashKey HSP, anchored on HSK Chain." />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Before first paint (no flash): resolve the theme (the saved choice, else the OS preference), write it to <html data-theme>,
+      // color-scheme and the browser UI colour, and apply the saved language. The same logic lives in src/theme-provider.tsx.
+      (function () {
+        try {
+          var root = document.documentElement;
+          var saved = localStorage.getItem("travelpass.theme");
+          var light = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+          var theme = saved === "dark" || saved === "light" ? saved : light ? "light" : "dark";
+          root.setAttribute("data-theme", theme);
+          root.style.colorScheme = theme;
+          var ui = document.querySelector('meta[name="theme-color"]');
+          if (ui) ui.setAttribute("content", theme === "light" ? "#ffffff" : "#101012");
+          if (localStorage.getItem("travelpass.lang") === "ko") root.lang = "ko";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-fg antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

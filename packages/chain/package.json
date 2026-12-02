@@ -1,0 +1,14 @@
+{
+  "name": "@travelpass/chain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "viem": "2.58.4",
+    "@travelpass/config": "workspace:*",
+    "@travelpass/core": "workspace:*"
+  }
+}

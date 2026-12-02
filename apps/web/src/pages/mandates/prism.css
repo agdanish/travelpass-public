@@ -1,0 +1,323 @@
+/* Mandates (template "Halo Prism"): a glass prism that splits one white beam into a rainbow, on a dark gray page. The scene is
+   dark in both themes. The wordmark is Poppins (the template's serif is not used) and the muted greys are lifted a little so
+   every line of text reaches 4.5:1 on the page colour. */
+
+.pr {
+  --scene-h: auto;
+  --scene-min: max(100svh, 640px);
+  --scene-bg: #151517;
+  --scene-ink: #ededed;
+  --pr-ink: #ededed;
+  --pr-muted: #b9b9be;
+  --pr-dim: #a8a8b0;
+  --pr-line: rgb(255 255 255 / 0.14);
+  --pr-chip: rgb(21 21 23 / 0.8);
+  --pr-gutter: clamp(16px, 2.6vw, 28px);
+  font-family: var(--font-sans);
+}
+
+.pr-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  touch-action: pan-y;
+  opacity: 0;
+  animation: pr-fade 1.6s 0.2s ease forwards;
+}
+.pr-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* WebGL composes the light itself; without it the light canvas is shown as it is, screened over the page */
+.pr[data-mode="pending"] .pr-gl,
+.pr[data-mode="pending"] .pr-fx,
+.pr[data-mode="webgl"] .pr-fx,
+.pr[data-mode="canvas"] .pr-gl {
+  display: none;
+}
+.pr[data-mode="canvas"] .pr-fx {
+  mix-blend-mode: screen;
+}
+
+.pr-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: max(100svh, 640px);
+  max-width: 600px;
+  /* clear the shell's floating banner and header, whatever height they are on this screen */
+  padding: calc(var(--tp-stack-h, 97px) + 36px) var(--pr-gutter) 64px;
+  pointer-events: none;
+}
+.pr-in > * {
+  pointer-events: auto;
+}
+.pr-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+/* The rainbow runs behind the words (as in the template, which has no scrim): a soft pool of the page colour behind the copy
+   keeps every line at 4.5:1 or better however the beam is aimed. */
+.pr-in::before {
+  content: "";
+  position: absolute;
+  inset: -96px -64px -44px -96px;
+  z-index: -1;
+  border-radius: 64px;
+  background: rgb(21 21 23 / 0.88);
+  filter: blur(40px);
+  pointer-events: none;
+}
+
+.pr-word {
+  margin-bottom: clamp(14px, 1.8vw, 22px);
+  font-family: var(--font-display);
+  font-size: clamp(60px, 7.4vw, 112px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--pr-ink);
+}
+.pr-lede {
+  margin-bottom: clamp(24px, 2.6vw, 36px);
+  font-size: clamp(26px, 2.8vw, 42px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--pr-ink);
+}
+.pr-lede span {
+  display: block;
+}
+.pr-lede:lang(ko) {
+  word-break: keep-all;
+}
+
+.pr-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+.pr-tabwrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pr-tab {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: var(--pr-dim);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.pr-tab:hover {
+  color: var(--pr-muted);
+}
+.pr-tab[aria-selected="true"] {
+  color: var(--pr-ink);
+}
+.pr-tab:focus-visible,
+.pr-copybtn:focus-visible,
+.pr-field:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.pr-dot {
+  color: var(--pr-dim);
+  font-size: 11px;
+}
+
+.pr-cmd {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 460px;
+  padding-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.pr-cmd::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.08) 70%, transparent);
+}
+.pr-cmd-text {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-scene-mono);
+  font-size: 13px;
+  color: var(--pr-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+}
+.pr-cmd-text.swap {
+  opacity: 0;
+  transform: translateY(3px);
+}
+.pr-copybtn {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--pr-dim);
+  cursor: pointer;
+}
+.pr-copybtn:hover {
+  background: rgb(255 255 255 / 0.06);
+  color: var(--pr-ink);
+}
+
+/* The legend: each of the six colours of the light is one field. */
+.pr-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 460px;
+  margin-top: 22px;
+  padding: 0;
+  list-style: none;
+}
+.pr-field {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 9px;
+  align-items: center;
+  height: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--pr-line);
+  border-radius: 8px;
+  background: var(--pr-chip);
+  color: var(--pr-ink);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.pr-field:hover,
+.pr-field:focus-visible {
+  border-color: rgb(255 255 255 / 0.3);
+  background: rgb(255 255 255 / 0.09);
+}
+.pr-swatch {
+  grid-row: 1 / span 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  box-shadow: 0 0 10px 1px currentColor;
+}
+.pr-fname {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.pr-fval {
+  overflow: hidden;
+  font-family: var(--font-scene-mono);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--pr-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pr-note {
+  max-width: 460px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--pr-muted);
+}
+
+/* The entrance (about 1.1 s): the wordmark, the headline, the tabs, the copy line and the legend rise one after another. */
+.pr-rise {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: pr-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.pr-lede.pr-rise {
+  animation-delay: 0.08s;
+}
+.pr-tabs.pr-rise {
+  animation-delay: 0.16s;
+}
+.pr-cmd.pr-rise {
+  animation-delay: 0.24s;
+}
+.pr-fields.pr-rise {
+  animation-delay: 0.32s;
+}
+.pr-note.pr-rise {
+  animation-delay: 0.4s;
+}
+@keyframes pr-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pr-fade {
+  to {
+    opacity: 1;
+  }
+}
+.pr.is-still .pr-rise,
+.pr.is-still .pr-stage {
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+@media (max-width: 820px) {
+  .pr {
+    --scene-min: max(100svh, 720px);
+  }
+  .pr-copy {
+    justify-content: flex-start;
+    min-height: 0;
+    max-width: 100%;
+    padding-top: calc(var(--tp-stack-h, 97px) + 28px);
+    padding-bottom: calc(var(--pr-s, 300px) * 1.15 + 24px);
+  }
+  .pr-fields {
+    max-width: 100%;
+  }
+  .pr-cmd {
+    max-width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .pr-tabs {
+    gap: 6px;
+    font-size: 14px;
+  }
+  .pr-cmd {
+    font-size: 14px;
+  }
+  .pr-fname {
+    font-size: 13px;
+  }
+}

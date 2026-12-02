@@ -1,0 +1,14 @@
+{
+  "name": "@travelpass/config",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./addresses": "./src/addresses.ts"
+  },
+  "dependencies": {
+    "viem": "2.58.4",
+    "zod": "^4.6.7"
+  }
+}

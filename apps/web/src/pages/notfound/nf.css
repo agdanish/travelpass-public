@@ -1,0 +1,318 @@
+/*
+ * Not-found scene (template "Nexto"): a pale page with a small spaceship in the middle, a lost line, a big title with two
+ * floating ornaments, a short text with two highlighted links and a column of white cards at the bottom. The scene follows the
+ * theme: in dark, the same picture is inverted (the pale ground becomes the page's own, the dark dome turns to silver) and
+ * blended onto the page. The template's grey text is darkened (its #888 is 3.4:1 on this ground). Not in a cascade layer on
+ * purpose (see cyber.css).
+ */
+.nf :where(*) {
+  line-height: inherit;
+}
+.nf {
+  --nf-ground: #f7f7f7;
+  --nf-ink: #0f0f0f;
+  --nf-sub: #5d5f66;
+  --nf-card: #fff;
+  --nf-card-line: rgb(0 0 0 / 0.06);
+  --nf-card-shadow: 0 2px 12px rgb(0 0 0 / 0.05);
+  --nf-ico: #eaecf0;
+  --nf-tag: #e0e2e7;
+  /* the ornaments' gradient: the template's pink to violet to blue, in the brand violets */
+  --nf-g1: #d4bffe;
+  --nf-g2: #9f6ffd;
+  --nf-g3: #8248f3;
+  --scene-bg: var(--nf-ground);
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: max(100svh, 800px);
+  background: var(--nf-ground);
+  color: var(--nf-ink);
+  font-family: var(--font-sans);
+}
+.nf[data-nf-theme="dark"] {
+  --nf-ground: var(--tp-bg);
+  --nf-ink: var(--tp-text);
+  --nf-sub: var(--tp-text-muted);
+  --nf-card: rgb(24 24 28 / 0.94);
+  --nf-card-line: rgb(255 255 255 / 0.1);
+  --nf-card-shadow: none;
+  --nf-ico: rgb(255 255 255 / 0.1);
+  --nf-tag: rgb(255 255 255 / 0.12);
+  /* darker, so the title stays legible where an ornament touches it */
+  --nf-g1: #8248f3;
+  --nf-g2: #673abd;
+  --nf-g3: #4c2c8a;
+}
+
+/* The picture: the template's own placement, as large as the scene allows. */
+.nf-art {
+  position: absolute;
+  inset: 0;
+  background-position: center 40%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  mix-blend-mode: darken;
+  pointer-events: none;
+}
+.nf[data-nf-theme="dark"] .nf-art {
+  filter: invert(1) hue-rotate(180deg) brightness(1.08);
+  mix-blend-mode: lighten;
+}
+.nf-defs {
+  position: absolute;
+}
+
+.nf-in {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: calc(var(--tp-stack-h, 96px) + 24px) 20px 30px;
+}
+.nf-top {
+  text-align: center;
+}
+.nf-lost {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--nf-sub);
+}
+.nf-title-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+.nf-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--nf-ink);
+}
+.nf-deco {
+  position: absolute;
+  z-index: 0;
+  filter: drop-shadow(0 1px 2px rgb(70 50 140 / 0.3));
+  animation: nf-float 5s ease-in-out 0.3s infinite;
+}
+.nf-cloud {
+  top: -30px;
+  left: -16px;
+}
+.nf-heart {
+  right: 6px;
+  bottom: -26px;
+  animation-duration: 4.5s;
+  animation-delay: 1s;
+}
+@keyframes nf-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+.nf-path {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--nf-sub);
+}
+.nf-path code {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--nf-tag);
+  color: var(--nf-ink);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+.nf-sub {
+  max-width: 470px;
+  margin: 0 auto 28px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--nf-sub);
+}
+.nf-also {
+  display: block;
+  margin-top: 8px;
+}
+.nf-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 12px;
+  border-radius: 6px;
+  background: var(--nf-tag);
+  color: var(--nf-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+}
+.nf-tag:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* The cards at the bottom. */
+.nf-cards {
+  width: 100%;
+  max-width: 460px;
+  margin-top: auto;
+  padding-top: 24px;
+}
+.nf-cards ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nf-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 1px solid var(--nf-card-line);
+  border-radius: 18px;
+  background: var(--nf-card);
+  box-shadow: var(--nf-card-shadow);
+  color: var(--nf-ink);
+  text-decoration: none;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease;
+}
+.nf-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--nf-ico);
+  transition: transform 250ms ease;
+}
+.nf-ct {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.nf-cn {
+  font-size: 15px;
+  font-weight: 600;
+}
+.nf-cs {
+  font-size: 12px;
+  color: var(--nf-sub);
+}
+.nf-chev {
+  flex: none;
+  color: var(--nf-sub);
+  transition: transform 250ms ease;
+}
+.nf-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 0.08);
+}
+.nf-card:hover .nf-ico {
+  transform: scale(1.05);
+}
+.nf-card:hover .nf-chev {
+  transform: translateX(6px);
+}
+.nf-card:focus-visible,
+.nf-tag:focus-visible {
+  outline: 2px solid var(--tp-primary);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-deco {
+    animation: none;
+  }
+  .nf-card,
+  .nf-ico,
+  .nf-chev {
+    transition: none;
+  }
+}
+
+/* A short desktop window: tighter cards, so the ship still has its own room between the text and the cards. */
+@media (min-width: 769px) and (max-height: 860px) {
+  .nf-card {
+    padding: 12px 20px;
+  }
+  .nf-ico {
+    width: 40px;
+    height: 40px;
+  }
+  .nf-cards ul {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* A phone: the picture is scaled up so the ship stays a ship, and sits between the text and the cards. */
+  .nf-art {
+    background-size: 220% auto;
+    background-position: center 45%;
+  }
+  .nf-in {
+    padding-inline: 20px;
+  }
+  .nf-title {
+    font-size: 30px;
+  }
+  .nf-cloud {
+    top: -24px;
+    left: -10px;
+  }
+  .nf-heart {
+    right: 2px;
+    bottom: -22px;
+  }
+  .nf-cloud,
+  .nf-heart {
+    width: 30px;
+    height: 30px;
+  }
+  /* room for the ornaments above and below the title */
+  .nf-lost {
+    margin-bottom: 26px;
+  }
+  .nf-title-wrap {
+    margin-bottom: 28px;
+  }
+  .nf-card {
+    padding: 14px 16px;
+  }
+  .nf-ico {
+    width: 42px;
+    height: 42px;
+  }
+  .nf-cards ul {
+    gap: 10px;
+  }
+}
+@media (max-width: 480px) {
+  .nf-title {
+    font-size: 26px;
+  }
+  .nf-art {
+    background-size: 240% auto;
+  }
+}

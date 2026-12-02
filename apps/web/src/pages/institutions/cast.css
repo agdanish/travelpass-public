@@ -1,0 +1,391 @@
+/* Institutions (template "Cast and Render"): a clip scrubbed by the scroll with three panels cross-fading over it.
+   The scene is a tall track; its stage is sticky, so the page itself never moves for the clip. Light is the template's own
+   look (a warm white studio); dark takes the same clip through a negative and a violet tint, so one file serves both themes. */
+
+.ci {
+  --ci-ground: #f2f0ec;
+  --ci-fg: #0d0c0b;
+  --ci-soft: rgb(13 12 11 / 0.72);
+  --ci-wash: 242 240 236;
+  --ci-grade: none;
+  --ci-tint: transparent;
+  --ci-btn: #8248f3;
+  --ci-dot: rgb(13 12 11 / 0.3);
+  --ci-v-top: 0.66;
+  --ci-v-edge: 0.12;
+  --ci-v-bot: 0.7;
+  --ci-v-rad: 0.34;
+  --ci-v-flat: 0.2;
+  --scene-bg: var(--ci-ground);
+  --scene-ink: var(--ci-fg);
+  --scene-h: max(500svh, 3000px);
+  --scene-min: 0px;
+  font-family: var(--font-sans);
+}
+.ci[data-ci-theme="dark"] {
+  --ci-ground: #101012;
+  --ci-fg: #f5f3ff;
+  --ci-soft: rgb(245 243 255 / 0.8);
+  --ci-wash: 16 16 18;
+  --ci-grade: invert(1) contrast(1.12) brightness(0.94);
+  --ci-tint: rgb(112 80 245 / 0.62);
+  --ci-dot: rgb(245 243 255 / 0.34);
+}
+
+/* The stage: the full screen while the track scrolls under it. */
+.ci-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* The picture behind the words. */
+.ci-bd {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+  overflow: clip;
+  pointer-events: none;
+}
+.ci-media,
+.ci-tint,
+.ci-veil {
+  position: absolute;
+  inset: 0;
+}
+.ci-media video,
+.ci-media img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%) scale(1.02);
+  filter: var(--ci-grade);
+  will-change: transform;
+}
+.ci-tint {
+  background: var(--ci-tint);
+  mix-blend-mode: color;
+}
+/* Fine noise over the picture (under the tint and the wash, so the seam stays clean): it breaks up the banding that a smooth studio
+   gradient shows, most of all in the negative. */
+.ci-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  opacity: var(--ci-grain, 0.09);
+}
+/* The footage is bright and the type is dark (light theme) or the other way round: a wash, heavier at the top and bottom where
+   the header and the footer sit, keeps the words legible on every frame. Its last rows are the wash colour itself, which is
+   what the seam below starts from. */
+.ci-veil {
+  background:
+    linear-gradient(to top, rgb(var(--ci-wash)) 0%, rgb(var(--ci-wash) / 0) 16%),
+    linear-gradient(
+      to bottom,
+      rgb(var(--ci-wash) / var(--ci-v-top)) 0%,
+      rgb(var(--ci-wash) / var(--ci-v-edge)) 22%,
+      rgb(var(--ci-wash) / var(--ci-v-edge)) 78%,
+      rgb(var(--ci-wash) / var(--ci-v-bot)) 100%
+    ),
+    radial-gradient(100% 80% at 50% 48%, rgb(var(--ci-wash) / 0) 0%, rgb(var(--ci-wash) / var(--ci-v-rad)) 100%),
+    rgb(var(--ci-wash) / var(--ci-v-flat));
+}
+
+/* The panels. */
+.ci-panels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ci-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(104px, calc(env(safe-area-inset-top, 0px) + 88px)) clamp(20px, 5vw, 60px)
+    max(96px, calc(env(safe-area-inset-bottom, 0px) + 80px));
+  text-align: center;
+  color: var(--ci-fg);
+  opacity: 0;
+  will-change: opacity, transform;
+}
+.ci-panel[data-i="0"] {
+  opacity: 1;
+}
+.ci-in {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+}
+/* The footage has bright and dark blocks that move under the words (the template has no scrim): a soft pool of the wash colour
+   behind each text block keeps every letter at 4.5:1 or better while the picture still shows around it. */
+.ci-in::before {
+  content: "";
+  position: absolute;
+  inset: -9% -12%;
+  z-index: -1;
+  border-radius: 48px;
+  background: rgb(var(--ci-wash) / 0.62);
+  filter: blur(34px);
+  pointer-events: none;
+}
+.ci-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  max-width: min(52ch, 100%);
+  margin-bottom: clamp(16px, 2vw, 22px);
+  font-size: 12.5px;
+  letter-spacing: 0.045em;
+  font-weight: 500;
+  color: var(--ci-soft);
+}
+.ci-eyebrow:lang(ko) {
+  letter-spacing: 0;
+}
+/* "Fictional" is a label, not a third item in the line, so it wraps cleanly on a narrow screen. */
+.ci-fic {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ci-fic:lang(ko) {
+  letter-spacing: 0;
+}
+.ci-h {
+  max-width: 15ch;
+  font-size: clamp(34px, 7.1vw, 104px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.036em;
+  text-wrap: balance;
+}
+.ci-sub {
+  max-width: min(50ch, 100%);
+  margin-top: clamp(18px, 2.2vw, 28px);
+  font-size: clamp(15px, 1.28vw, 19px);
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+  color: var(--ci-soft);
+  text-wrap: pretty;
+}
+.ci-sub:lang(ko) {
+  word-break: keep-all;
+}
+.ci-cta {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: clamp(28px, 3.4vw, 44px);
+  pointer-events: none;
+}
+.ci-panel[data-live] .ci-cta {
+  pointer-events: auto;
+}
+.ci-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  max-width: min(100%, 320px);
+  padding: 0 27px;
+  border-radius: 999px;
+  background: var(--ci-btn);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 400ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 400ms ease;
+}
+.ci-pill:hover,
+.ci-pill:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(130 72 243 / 0.3);
+}
+.ci-pill:focus-visible {
+  outline: 2px solid var(--ci-fg);
+  outline-offset: 3px;
+}
+
+/* A small guide to where the page is: three dots at the edge (pointer only; the keyboard stacks the panels instead). */
+.ci-rail {
+  position: absolute;
+  z-index: 3;
+  right: clamp(12px, 2.4vw, 32px);
+  top: 50%;
+  display: grid;
+  gap: 12px;
+  translate: 0 -50%;
+}
+.ci-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ci-dot);
+  cursor: pointer;
+  transition:
+    height 350ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background 250ms ease;
+}
+.ci-dot[data-on] {
+  height: 26px;
+  background: var(--ci-fg);
+}
+/* a larger hit area than the dot */
+.ci-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px -10px;
+}
+
+.ci-foot {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 14px clamp(16px, 4vw, 24px) max(16px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--ci-soft);
+  pointer-events: none;
+}
+
+/* Stacked: reduced motion, ?motion=off, or the keyboard has moved focus in. Each panel is a block over its own still. */
+.ci[data-stack] {
+  --scene-h: auto;
+}
+.ci[data-stack] .ci-stage {
+  position: relative;
+  height: auto;
+  overflow: visible;
+}
+.ci[data-stack] .ci-panels {
+  position: static;
+}
+.ci[data-stack] .ci-panel {
+  position: relative;
+  isolation: isolate;
+  min-height: min(88svh, 780px);
+  overflow: clip;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+.ci[data-stack] .ci-cta {
+  pointer-events: auto;
+}
+/* each still starts and ends in the wash colour, so the panels meet like sections and the last one meets the seam */
+.ci[data-stack] .ci-veil {
+  background:
+    linear-gradient(to bottom, rgb(var(--ci-wash)) 0%, rgb(var(--ci-wash) / 0) 14%),
+    linear-gradient(to top, rgb(var(--ci-wash)) 0%, rgb(var(--ci-wash) / 0) 16%),
+    linear-gradient(
+      to bottom,
+      rgb(var(--ci-wash) / var(--ci-v-top)) 0%,
+      rgb(var(--ci-wash) / var(--ci-v-edge)) 22%,
+      rgb(var(--ci-wash) / var(--ci-v-edge)) 78%,
+      rgb(var(--ci-wash) / var(--ci-v-bot)) 100%
+    ),
+    radial-gradient(100% 80% at 50% 48%, rgb(var(--ci-wash) / 0) 0%, rgb(var(--ci-wash) / var(--ci-v-rad)) 100%),
+    rgb(var(--ci-wash) / var(--ci-v-flat));
+}
+.ci[data-stack] .ci-foot {
+  position: static;
+}
+
+/* On small screens the picture is washed a little more, so dark type stays legible on a bright, small screen. */
+@media (max-width: 900px) {
+  .ci {
+    --ci-v-top: 0.72;
+    --ci-v-edge: 0.18;
+    --ci-v-bot: 0.74;
+    --ci-v-rad: 0.4;
+    --ci-v-flat: 0.24;
+  }
+}
+@media (max-width: 720px) {
+  .ci-panel {
+    padding: max(92px, calc(env(safe-area-inset-top, 0px) + 76px)) 18px
+      max(88px, calc(env(safe-area-inset-bottom, 0px) + 72px));
+  }
+  .ci-h {
+    max-width: 12ch;
+    font-size: clamp(30px, 9.8vw, 52px);
+  }
+  .ci-sub {
+    max-width: 34ch;
+    font-size: 15px;
+  }
+  .ci-foot {
+    font-size: 11px;
+  }
+  .ci-rail {
+    right: 8px;
+  }
+}
+@media (max-width: 420px) {
+  .ci-h {
+    max-width: 11ch;
+    font-size: clamp(28px, 10.5vw, 40px);
+  }
+  .ci-eyebrow {
+    max-width: 30ch;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+  .ci-pill {
+    width: 100%;
+    max-width: 280px;
+    height: 44px;
+    padding: 0 20px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .ci-panel {
+    padding: max(72px, calc(env(safe-area-inset-top, 0px) + 56px)) 24px
+      max(64px, calc(env(safe-area-inset-bottom, 0px) + 48px));
+  }
+  .ci-h {
+    font-size: clamp(28px, 8vh, 44px);
+  }
+  .ci-sub {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .ci-cta {
+    margin-top: 16px;
+  }
+}

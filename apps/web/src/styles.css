@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@import "./fonts-scene.css";
+@import "./theme.css";
+@import "./scene.css";
+
+/* Base: page ground, text, focus, borders. All values are tokens from theme.css (docs/design/hashkey-cookbook.md). */
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--tp-line);
+  }
+  html {
+    background: var(--tp-bg);
+    color: var(--tp-text);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--tp-header-h) + 16px);
+  }
+  body {
+    min-height: 100vh;
+    font-size: var(--text-body);
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: var(--font-mono);
+  }
+  :focus-visible {
+    outline: 2px solid var(--tp-focus-ring);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--tp-primary) 40%, transparent);
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Touch floor (WCAG 2.5.5): on a touch screen or a narrow window everything that can be pressed is at least 44 px each way.
+   Unlayered on purpose, so it wins over the utility classes (min-h-6, size-6 ...). A link inside a sentence is an inline box,
+   and min-height does not apply to those, so running text keeps its size; an inline-flex one in a sentence (a citation
+   marker) opts out with .tp-inline, since 44 px would stretch its line. Standalone inline links opt in with .tp-tap. A hit
+   area drawn by a pseudo-element (the how-it-works dots) is fine too: e2e/a11y.spec.ts measures where the pointer lands. */
+@media (pointer: coarse), (max-width: 767px) {
+  :root {
+    --tp-hit: 44px;
+  }
+  :where(
+    :is(
+      a[href],
+      button,
+      summary,
+      select,
+      textarea,
+      input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="range"]),
+      [role="button"],
+      [role="tab"],
+      [role="menuitem"]
+    ):not(.sr-only, .tp-inline)
+  ) {
+    min-width: var(--tp-hit);
+    min-height: var(--tp-hit);
+  }
+  .tp-tap {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Hero wash behind the About headline: a lavender tint (light) or a violet glow (dark), from the theme token. */
+.tp-hero {
+  background-image: var(--tp-wash);
+}
+
+/* Legacy class names kept until the components in ui.tsx replace them (D3–D7). */
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md border border-line-control bg-hover px-3 py-1.5 text-sm font-medium text-fg transition-colors duration-200 hover:bg-line disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-accent {
+    @apply border-primary-line bg-primary-subtle text-primary-fg hover:bg-primary-line;
+  }
+  .btn-bad {
+    @apply border-danger-line bg-transparent text-danger hover:bg-danger-bg;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-sm border border-line bg-hover px-1.5 py-0.5 font-mono text-caption text-fg-muted;
+  }
+  .label {
+    @apply text-overline font-semibold uppercase text-fg-subtle;
+  }
+}

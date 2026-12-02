@@ -1,0 +1,138 @@
+/** Compliance scene and page copy, EN + KO. The Korean is a draft: listed in docs/design/ko-review.md. */
+const en = {
+  sceneLabel: "Compliance console introduction",
+  h1: "Compliance Console",
+  blur: ["Compliance console,", "for two institutions and one regulator"],
+  type: "Both institutions screen every payment. A person makes every call. So, which agent are we looking at?",
+  goConsole: "Go to Console",
+  goWatch: "See the Watchlist",
+  goFreeze: "Freeze an Agent",
+  goRecord: "Open a Record",
+  typeRecorded:
+    "Both institutions screen every payment. A person makes every call. This copy shows a recorded snapshot, and nothing here can be run.",
+  goRecorded: "See the Recording",
+  ledger: "Ledger",
+  copyLedger: "Copy the Ledger Address",
+  copied: "Copied",
+  eyebrow: "Console",
+  title: ["Two Institutions,", "One Regulator"],
+  lead: "Everything below is the live node. Freezing an agent, reading a screening result and opening a record are buttons a person presses: nothing here acts on its own, and AI text never freezes, deny-lists or changes a verdict.",
+  watchEyebrow: "Watchlist",
+  watchTitle: ["Who Is Stopped,", "and Why"],
+  watchLead:
+    "Read from the registry and the ledger (HSK Chain, or the local chain in the sandbox), not from a list kept on this page.",
+  denyTitle: "Deny List",
+  denyHint: "Agents the regulator has deny-listed. A payment to one is refused before anything is signed.",
+  denyNone: "No agent is deny-listed.",
+  frozenTitle: "Frozen",
+  frozenHint:
+    "Frozen agents are refused at the next controlled signing/submission check. Issued token signatures cannot be recalled.",
+  frozenNone: "No agent is frozen.",
+  frozenAt: "frozen",
+  alertsTitle: "Alerts",
+  alertsHint: "Payments the ledger recorded as refused or voided, with the reason code.",
+  alertsNone: "No payment has been refused yet.",
+  gateEyebrow: "Human Gate",
+  gateTitle: ["Every Call", "Is a Person's"],
+  gateLead: "The console has four kinds of action. Each one waits for a human.",
+  gate: [
+    [
+      "Freeze or Unfreeze",
+      "One registry transaction per press. Participating controlled signers recheck the status before signing and submission; already-issued token signatures remain a limitation.",
+    ],
+    [
+      "Screening Result",
+      "Each institution screens before anything is signed. Open a record to see every check, its result and the reason. The checks are deterministic rules over fictional demonstration lists, not a commercial AML or sanctions screening provider.",
+    ],
+    [
+      "Regulator View",
+      "The API returns a selected record only after integrity checks pass and logs access. The shared regulator key can decrypt other available records; selection is not cryptographic per-record authorization.",
+    ],
+    ["No AI Decisions", "AI may draft and explain. It cannot freeze, deny-list, approve, sign or change a verdict."],
+  ] as [string, string][],
+  loadError: "The node did not answer",
+  staticEyebrow: "Static Site",
+  staticTitle: "Recorded Snapshot",
+  staticLead:
+    "The live console needs the node service, so freezing and record access are switched off here. These are the numbers from the run recorded in proof.json; the badge beside them says whether that run used the sandbox rail or live HSP QA.",
+  screeningTitle: "Screening Reports",
+  screeningNote:
+    "Deterministic checks over a fictional deny list and watch-list kept by this prototype. This is a simulation of institutional screening, not an integration with a commercial AML, sanctions or KYC provider.",
+  screeningFailed: "The screening report could not be read from the node.",
+  staticCounters: "Counters in the Recording",
+  staticContracts: "Contracts",
+  staticProof: "Open Proof",
+  staticMissing: "The recorded proof snapshot is not available.",
+  registry: "Registry",
+};
+
+const ko: typeof en = {
+  sceneLabel: "컴플라이언스 콘솔 소개",
+  h1: "컴플라이언스 콘솔",
+  blur: ["컴플라이언스 콘솔,", "두 기관과 감독기관을 위한"],
+  type: "두 기관이 모든 결제를 심사합니다. 모든 결정은 사람이 내립니다. 어떤 에이전트를 살펴볼까요?",
+  goConsole: "콘솔로 이동",
+  goWatch: "감시 목록 보기",
+  goFreeze: "에이전트 동결",
+  goRecord: "기록 열기",
+  typeRecorded:
+    "두 기관이 모든 결제를 심사합니다. 모든 결정은 사람이 내립니다. 이 화면은 기록된 스냅샷이며 여기서는 아무것도 실행할 수 없습니다.",
+  goRecorded: "기록 보기",
+  ledger: "원장",
+  copyLedger: "원장 주소 복사",
+  copied: "복사됨",
+  eyebrow: "콘솔",
+  title: ["두 기관,", "감독기관 하나"],
+  lead: "아래는 모두 실제 노드입니다. 에이전트 동결, 심사 결과 확인, 기록 열기는 사람이 누르는 버튼이며, 이 화면은 스스로 아무것도 하지 않습니다. AI가 쓴 글은 동결, 거래금지 등록, 판정 변경을 하지 못합니다.",
+  watchEyebrow: "감시 목록",
+  watchTitle: ["누가 멈췄고,", "왜 멈췄는가"],
+  watchLead:
+    "이 화면에서 따로 관리하는 목록이 아니라 레지스트리와 원장(HSK 체인, 샌드박스에서는 로컬 체인)에서 읽어 옵니다.",
+  denyTitle: "거래금지 목록",
+  denyHint: "감독기관이 거래금지로 등록한 에이전트입니다. 이런 에이전트로의 결제는 서명 전에 거절됩니다.",
+  denyNone: "거래금지된 에이전트가 없습니다.",
+  frozenTitle: "동결",
+  frozenHint: "통제된 서명·제출 단계에서 동결 상태를 다시 확인합니다. 이미 발급한 토큰 서명은 회수할 수 없습니다.",
+  frozenNone: "동결된 에이전트가 없습니다.",
+  frozenAt: "동결 시각",
+  alertsTitle: "경보",
+  alertsHint: "원장에 거절 또는 무효로 기록된 결제와 사유 코드입니다.",
+  alertsNone: "아직 거절된 결제가 없습니다.",
+  gateEyebrow: "사람의 결정",
+  gateTitle: ["모든 결정은", "사람의 몫"],
+  gateLead: "콘솔의 동작은 네 가지이며, 모두 사람을 기다립니다.",
+  gate: [
+    [
+      "동결·동결 해제",
+      "레지스트리 상태를 변경하며 참여 서명 서비스가 서명·제출 전에 다시 확인합니다. 이미 발급한 토큰 서명은 회수할 수 없습니다.",
+    ],
+    [
+      "심사 결과",
+      "서명 전에 각 기관이 심사합니다. 기록을 열면 모든 검사와 결과, 사유를 볼 수 있습니다. 검사는 가상의 시연용 목록에 대한 결정적 규칙이며, 상용 AML·제재 심사 업체가 아닙니다.",
+    ],
+    [
+      "감독기관 보기",
+      "API는 무결성 확인 후 선택한 기록을 반환하고 접근을 기록합니다. 공유 감독기관 키는 다른 기록도 복호화할 수 있어 기록별 암호학적 권한 제한은 아닙니다.",
+    ],
+    [
+      "AI는 결정하지 않습니다",
+      "AI는 초안을 쓰고 설명할 수 있습니다. 동결, 거래금지 등록, 승인, 서명, 판정 변경은 할 수 없습니다.",
+    ],
+  ],
+  loadError: "노드가 응답하지 않았습니다",
+  staticEyebrow: "정적 사이트",
+  staticTitle: "기록된 스냅샷",
+  staticLead:
+    "실시간 콘솔은 노드 서비스가 필요해서 동결과 기록 열람은 여기서 꺼져 있습니다. 아래는 proof.json에 기록된 실행의 수치이며, 옆의 표시가 그 실행이 샌드박스 결제망인지 라이브 HSP QA인지 알려 줍니다.",
+  screeningTitle: "심사 보고서",
+  screeningNote:
+    "이 프로토타입이 보관하는 가상의 거래금지 목록과 감시 목록에 대한 결정적 검사입니다. 기관 심사를 모사한 것이며 상용 AML, 제재, KYC 업체와 연동한 것이 아닙니다.",
+  screeningFailed: "노드에서 심사 보고서를 읽지 못했습니다.",
+  staticCounters: "기록된 집계",
+  staticContracts: "컨트랙트",
+  staticProof: "증빙 보기",
+  staticMissing: "기록된 증빙 스냅샷이 없습니다.",
+  registry: "레지스트리",
+};
+
+export const CF = { en, ko };

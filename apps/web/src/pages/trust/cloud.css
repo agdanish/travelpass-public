@@ -1,0 +1,311 @@
+/*
+ * Trust and limits scene (template "Axon"): a pure black page with a GPU particle cloud and a thin monospace layer on top.
+ * The scene stays black in both themes. UI text is 13 px mono (uppercase for Latin text), the accent is the page's own
+ * lavender. The template blends the text additively over the cloud; here it is drawn normally with a dark halo, because
+ * additive text washes out where the cloud is bright. Not in a cascade layer on purpose (see cyber.css).
+ */
+.tc :where(*) {
+  line-height: inherit;
+}
+.tc {
+  --tc-ink: #dddddd;
+  --tc-dim: #8a8a8a;
+  --tc-accent: #c099ff;
+  --tc-chip: #1c1c1c;
+  --tc-line: #2a2a2a;
+  --scene-bg: #000;
+  --scene-min: 640px;
+  background: #000;
+  color: var(--tc-ink);
+  font-family: var(--font-scene-mono);
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.tc-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  /* The free band between the text columns (the same numbers as freeBand() in CloudScene.tsx). */
+  --tc-left: 344px;
+  --tc-right: 470px;
+  /* The cloud never reaches the text: it fades out before each column, so the text's contrast does not depend on where
+     the particles happen to be. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--tc-left) - 8px),
+    #000 calc(var(--tc-left) + 60px),
+    #000 calc(100% - var(--tc-right) - 60px),
+    transparent calc(100% - var(--tc-right) + 8px)
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent calc(var(--tc-left) - 8px),
+    #000 calc(var(--tc-left) + 60px),
+    #000 calc(100% - var(--tc-right) - 60px),
+    transparent calc(100% - var(--tc-right) + 8px)
+  );
+}
+@media (max-width: 1100px) {
+  .tc-canvas-wrap {
+    --tc-right: 344px;
+  }
+}
+.tc-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* The still stands in for the cloud (reduced motion, ?motion=off, no WebGL): a square render (the ring's centre at 40 % of
+   its width), as tall as the scene and centred in the same free band the live cloud uses. */
+.tc-still {
+  position: absolute;
+  top: 0;
+  left: calc((var(--tc-left) + 100% - var(--tc-right)) / 2 - 0.4 * var(--scene-h, 100svh));
+  width: var(--scene-h, 100svh);
+  height: var(--scene-h, 100svh);
+  max-height: 100%;
+  background-color: #000;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.tc-ui {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.tc-ui a {
+  pointer-events: auto;
+}
+.tc-brand {
+  position: absolute;
+  top: calc(var(--tp-stack-h, 96px) + 12px);
+  left: 24px;
+  text-shadow: 0 0 8px #000;
+}
+.tc-name {
+  margin: 0;
+  font-family: var(--font-scene-mono);
+  font-size: 20px;
+  font-weight: 400;
+  color: #fff;
+}
+.tc-sub {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--tc-dim);
+}
+.tc-counter {
+  position: absolute;
+  top: calc(var(--tp-stack-h, 96px) + 12px);
+  right: 24px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--tc-line);
+  border-radius: 50%;
+  background: #0a0a0a;
+  font-size: 14px;
+  color: #fff;
+}
+
+.tc-tags {
+  position: absolute;
+  top: calc(var(--tp-stack-h, 96px) + 76px);
+  left: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 320px;
+}
+.tc-chip {
+  padding: 5px 9px;
+  border-radius: 2px;
+  background: var(--tc-chip);
+  font-size: 11px;
+  color: #cfcfcf;
+  text-decoration: none;
+  transition: background-color 200ms;
+}
+.tc-chip:hover {
+  background: #2a2a2a;
+}
+.tc-chip[aria-current="true"] {
+  background: #e6e6e6;
+  color: #000;
+}
+.tc-chip:focus-visible,
+.tc-card:focus-visible,
+.tc-about a:focus-visible {
+  outline: 2px solid var(--tc-accent);
+  outline-offset: 2px;
+}
+.tc-list {
+  position: absolute;
+  top: calc(var(--tp-stack-h, 96px) + 150px);
+  bottom: 0;
+  left: 20px;
+  width: 328px;
+  margin: 0;
+  /* Room for the focus ring: the list scrolls, so it clips whatever sticks out of its box. */
+  padding: 4px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: none;
+  pointer-events: auto;
+}
+.tc-list::-webkit-scrollbar {
+  display: none;
+}
+.tc-card {
+  display: block;
+  padding: 18px 0;
+  border-top: 1px solid var(--tc-line);
+  color: inherit;
+  text-decoration: none;
+}
+.tc-thumb {
+  height: 160px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #0a0a0a;
+  --tc-ink: #e8e8e8;
+}
+.tc-thumb-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.tc-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+.tc-meta span {
+  white-space: pre-line;
+  color: #fff;
+}
+.tc-meta span:last-child {
+  color: var(--tc-dim);
+  text-align: right;
+}
+.tc-card:hover .tc-meta span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tc-about {
+  position: absolute;
+  /* Centred in the visible area, i.e. below the header and the counter. */
+  top: calc(50% + var(--tp-stack-h, 96px) / 2);
+  right: 90px;
+  width: 380px;
+  max-height: calc(100% - var(--tp-stack-h, 96px) - 80px);
+  overflow: auto;
+  text-shadow: 0 0 8px #000;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  scrollbar-width: none;
+}
+.tc-about h2 {
+  margin: 2.2em 0 1em;
+  font-family: var(--font-scene-mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--tc-accent);
+}
+.tc-about h2:first-child {
+  margin-top: 0;
+}
+.tc-about p {
+  margin: 0 0 1em;
+  text-align: justify;
+}
+.tc-about ul {
+  margin: 0;
+  padding: 0;
+  list-style: inside;
+}
+.tc-about a {
+  display: flex;
+  align-items: center;
+  /* a 44 px target (it was a 17 px line) */
+  min-height: 44px;
+  color: var(--tc-ink);
+  text-decoration: underline;
+  transition: opacity 300ms;
+}
+.tc-about a:hover {
+  opacity: 0.7;
+}
+@media (max-width: 1100px) {
+  .tc-about {
+    right: 24px;
+    width: 320px;
+  }
+}
+/* Below 1000 px the cards go and the scene stacks: the title (and the chips from 761 px), then the cloud in its own band,
+   then the text column. The scene grows taller than the screen instead of letting the ring sit under the words. */
+@media (max-width: 999px) {
+  .tc {
+    --tc-top: calc(var(--tp-stack-h, 96px) + 140px);
+    --tc-band: 50svh;
+    height: auto;
+    min-height: 100svh;
+  }
+  .tc-canvas-wrap {
+    inset: var(--tc-top) 0 auto;
+    height: var(--tc-band);
+    --tc-left: 0px;
+    --tc-right: 0px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 80%, transparent);
+  }
+  .tc-still {
+    left: calc(50% - 0.4 * var(--tc-band));
+    width: var(--tc-band);
+    height: var(--tc-band);
+  }
+  .tc-ui {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: calc(var(--tc-top) + var(--tc-band)) 24px 32px;
+  }
+  .tc-about {
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    transform: none;
+  }
+  .tc-about p {
+    text-align: left;
+  }
+}
+/* Phones: the chips go too (as in the template), so the band starts higher. */
+@media (max-width: 760px) {
+  .tc {
+    --tc-top: calc(var(--tp-stack-h, 96px) + 64px);
+    --tc-band: 46svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-chip,
+  .tc-about a {
+    transition: none;
+  }
+}

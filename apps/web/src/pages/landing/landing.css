@@ -1,0 +1,646 @@
+/*
+ * Landing page (ported from the standalone landing.html into the shared Shell): a fixed layer behind the page (guides, the 3D
+ * robot, the section rail) and three full-screen sections over it. Everything is scoped under .lp and takes its colours from the
+ * theme tokens, so the page follows the dark and the light theme from one set of variables. Not in a cascade layer on purpose:
+ * display type keeps its own leading in Korean too (theme.css gives :lang(ko) an unlayered line-height of 1.6).
+ */
+.lp {
+  --bg: var(--tp-bg);
+  --ink: var(--tp-text);
+  --dim: color-mix(in srgb, var(--tp-text) 68%, transparent);
+  --faint: color-mix(in srgb, var(--tp-text) 18%, transparent);
+  --line: color-mix(in srgb, var(--tp-text) 11%, transparent);
+  --panel: color-mix(in srgb, var(--tp-bg) 88%, transparent);
+  --violet: var(--tp-primary);
+  --grad-lin: linear-gradient(90deg, #9f6ffd, #8248f3 45%, #2dd4bf);
+  --col: 17%;
+  --display: var(--font-display);
+  --mono: var(--font-scene-mono);
+  --ease: cubic-bezier(0.6, 0, 0.2, 1);
+  position: relative;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: normal;
+}
+.lp :where(*) {
+  line-height: inherit;
+}
+.lp :lang(ko) {
+  word-break: keep-all;
+}
+.lp [hidden] {
+  display: none;
+}
+.lp .mono {
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* The fixed layer: it sticks to the screen while the sections scroll over it (sticky, not fixed, so a page transition's
+   transform cannot move it). */
+.lp .layer {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lp .guides {
+  position: absolute;
+  inset: 0;
+}
+.lp .guides i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+}
+.lp .guides i:nth-child(1) {
+  left: var(--col);
+}
+.lp .guides i:nth-child(2) {
+  left: 50%;
+}
+.lp .guides i:nth-child(3) {
+  left: calc(100% - var(--col));
+}
+.lp .stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lp .fallback-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(30vw, 260px);
+  transform: translate(-50%, -46%);
+}
+
+/* The right rail: fourteen dots and a dial that follows the section in view. */
+.lp .rail {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 120px;
+  height: 270px;
+  transform: translateY(-50%);
+  font-size: 10px;
+}
+.lp .rail .dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.lp .rail .dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0.35;
+}
+.lp .rail .label {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: top 0.7s var(--ease);
+}
+.lp .rail .dial {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+.lp .rail .dial::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  width: 1px;
+  height: 4px;
+  background: var(--ink);
+}
+
+/* Sections. */
+.lp section {
+  position: relative;
+  z-index: 2;
+  height: 100svh;
+  min-height: 620px;
+}
+.lp .rv {
+  opacity: 0;
+  transform: translateY(26px);
+}
+.lp .in .rv {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lp .in .d1 {
+  transition-delay: 0.1s;
+}
+.lp .in .d2 {
+  transition-delay: 0.2s;
+}
+.lp .in .d3 {
+  transition-delay: 0.3s;
+}
+.lp .in .d4 {
+  transition-delay: 0.4s;
+}
+.lp .brk {
+  position: relative;
+}
+.lp .brk::before,
+.lp .brk::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ink);
+}
+.lp .brk::before {
+  top: -4px;
+  left: -4px;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 3px;
+}
+.lp .brk::after {
+  right: -4px;
+  bottom: -4px;
+  border-top: 0;
+  border-left: 0;
+  border-bottom-right-radius: 3px;
+}
+
+/* 1 Intro */
+.lp .prompt {
+  position: absolute;
+  top: 30%;
+  left: var(--col);
+  width: 24.4%;
+}
+.lp .prompt .tab {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--ink);
+  border-bottom: 0;
+  background: var(--bg);
+  font:
+    700 26px / 1 Georgia,
+    "Times New Roman",
+    serif;
+}
+.lp .prompt .box {
+  min-height: 84px;
+  padding: 12px 14px;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.lp .caret {
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  margin-left: 2px;
+  background: var(--ink);
+  vertical-align: -1px;
+  animation: lp-blink 1s steps(1) infinite;
+}
+@keyframes lp-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.lp .prompt .next {
+  margin-top: 10px;
+  color: var(--dim);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.lp .hrule {
+  position: absolute;
+  height: 1px;
+  background: var(--line);
+}
+.lp .intro .hrule.top {
+  top: calc(30% + 42px);
+  right: var(--col);
+  left: calc(var(--col) + 24.4%);
+}
+.lp .feats {
+  position: absolute;
+  top: calc(30% + 42px);
+  right: var(--col);
+  width: 23%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 10.5px;
+}
+.lp .feats li {
+  position: relative;
+  height: 21px;
+  padding-left: calc(18% + 12px);
+  border-bottom: 1px solid var(--line);
+  line-height: 21px;
+}
+.lp .feats li::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 18%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+.lp .feats li.dim {
+  color: var(--dim);
+}
+.lp .feats li.dim::before {
+  background: var(--dim);
+}
+.lp .hero {
+  position: absolute;
+  bottom: 9%;
+  left: 3vw;
+}
+.lp .hero .kick {
+  margin: 0 0 14px;
+  font-size: 12px;
+}
+.lp .h-xl {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(42px, 5.25vw, 92px);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+.lp .frame {
+  position: relative;
+  display: inline-block;
+  padding: 0.06em 0.22em 0.1em;
+}
+.lp .frame svg.f {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.lp .h-xl .frame {
+  display: table;
+  margin-top: -2px;
+}
+.lp .sub {
+  position: absolute;
+  bottom: 3.6%;
+  left: calc(62% + 18px);
+  width: min(300px, 20vw);
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.lp .scroll {
+  position: absolute;
+  right: calc(var(--col) * 0.5);
+  bottom: 5%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+.lp .scroll svg {
+  width: 13px;
+  height: 13px;
+  animation: lp-bob 2s ease-in-out infinite;
+}
+@keyframes lp-bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
+.lp .intro .hrule.bottom {
+  right: 0;
+  bottom: 14%;
+  left: 50%;
+}
+
+/* 2 Product */
+.lp .tabs {
+  position: absolute;
+  top: 15vh;
+  right: 0;
+  left: var(--col);
+  height: 74px;
+  overflow: hidden;
+}
+.lp .strip {
+  display: flex;
+  height: 100%;
+  transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+}
+.lp .tabc {
+  display: flex;
+  flex: 0 0 33vw;
+  align-items: center;
+  height: 100%;
+  padding-right: 18px;
+  color: var(--dim);
+  transition:
+    color 0.6s,
+    opacity 0.6s;
+}
+.lp .tabc .n {
+  width: 68px;
+  text-align: center;
+  font-size: 11px;
+}
+.lp .tabc .t {
+  font-family: var(--display);
+  font-size: clamp(15px, 1.45vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.lp .tabc .inner {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  height: 100%;
+}
+.lp .tabc.on {
+  color: var(--ink);
+}
+.lp .tabc.on .inner {
+  outline: 1px solid var(--ink);
+  outline-offset: -1px;
+}
+.lp .tabc.past {
+  opacity: 0;
+}
+.lp .product .hero .h-l {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(30px, 3.05vw, 54px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.lp .product .box1 {
+  display: inline-block;
+  margin: 6px 0 4px;
+  padding: 0.02em 0.3em 0.08em;
+  border: 1px solid var(--ink);
+  border-radius: 14px;
+}
+.lp .product .lede {
+  position: absolute;
+  right: var(--col);
+  bottom: 12%;
+  width: 23%;
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--panel);
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 3 Questions */
+.lp .qhead {
+  position: absolute;
+  top: 13vh;
+  right: var(--col);
+  left: var(--col);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 60px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+}
+.lp .qhead .num {
+  padding: 3px 8px;
+}
+.lp .qhead .avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--faint);
+  background: var(--bg);
+}
+.lp .qhead .avatar svg {
+  width: 28px;
+  height: 28px;
+}
+.lp .qhead .who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 500;
+}
+.lp .qhead .who i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+.lp .qhead .role {
+  color: var(--dim);
+}
+.lp .quote {
+  position: absolute;
+  top: 26%;
+  left: var(--col);
+  width: 23vw;
+  min-width: 280px;
+}
+.lp .quote blockquote {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(20px, 2.3vw, 40px);
+  font-weight: 500;
+  line-height: 1.19;
+  letter-spacing: -0.015em;
+}
+.lp .quote .ans {
+  margin: 22px 0 0;
+  padding: 6px 8px 6px 14px;
+  border-left: 1px solid var(--ink);
+  background: var(--panel);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.lp .quote .try {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lp .swap {
+  transition:
+    opacity 0.45s,
+    transform 0.45s;
+}
+.lp .swap.out {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.lp .arrows {
+  position: absolute;
+  bottom: 9%;
+  left: var(--col);
+  display: flex;
+  gap: 8px;
+}
+.lp .arrows button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ink);
+  background: var(--panel);
+}
+.lp .arrows button:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.lp .ghost {
+  position: absolute;
+  top: 26%;
+  left: calc(100% - var(--col) + 2vw);
+  width: 13vw;
+  margin: 0;
+  color: color-mix(in srgb, var(--tp-text) 55%, transparent);
+  font-family: var(--display);
+  font-size: clamp(18px, 1.9vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.lp .h-xl:lang(ko),
+.lp .h-l:lang(ko),
+.lp .quote blockquote:lang(ko) {
+  letter-spacing: 0;
+}
+
+@media (max-width: 900px) {
+  .lp .guides i:nth-child(1),
+  .lp .guides i:nth-child(3),
+  .lp .rail,
+  .lp .feats,
+  .lp .ghost,
+  .lp .intro .hrule.top,
+  .lp .product .lede,
+  .lp .scroll,
+  .lp .intro .hrule.bottom {
+    display: none;
+  }
+  .lp .prompt {
+    top: 18%;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+  .lp .hero {
+    right: 16px;
+    left: 16px;
+  }
+  .lp .h-xl .frame,
+  .lp .hero .kick,
+  .lp .sub,
+  .lp .product .hero .h-l,
+  .lp .quote blockquote,
+  .lp .quote .ans,
+  .lp .quote .try,
+  .lp .qhead {
+    background: var(--panel);
+  }
+  .lp .hero .kick {
+    display: inline-block;
+    padding: 2px 4px;
+  }
+  .lp .sub {
+    right: 16px;
+    bottom: 3%;
+    left: 16px;
+    width: auto;
+    padding: 6px 8px;
+  }
+  .lp .intro .hero {
+    bottom: calc(3% + 104px);
+  }
+  .lp .tabs {
+    top: 13vh;
+    left: 16px;
+  }
+  .lp .tabc {
+    flex-basis: 80vw;
+  }
+  .lp .qhead {
+    top: 11vh;
+    right: 16px;
+    left: 16px;
+    gap: 12px;
+  }
+  .lp .qhead .role {
+    display: none;
+  }
+  .lp .quote {
+    top: 24%;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+  .lp .arrows {
+    left: 16px;
+  }
+}
+/* Motion off or reduced (the page's own switch, so ?motion=off too): nothing moves, everything is shown. */
+.lp.still .caret,
+.lp.still .scroll svg {
+  animation: none;
+}
+.lp.still .rv,
+.lp.still .rail .label,
+.lp.still .strip,
+.lp.still .tabc,
+.lp.still .swap {
+  transition: none;
+}
+.lp.still .rv {
+  opacity: 1;
+  transform: none;
+}

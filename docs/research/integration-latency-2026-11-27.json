@@ -1,0 +1,30 @@
+{
+  "measuredAt": "2026-11-27T14:14:48.802Z",
+  "scope": "Local anvil + mock HSP with auto approvals and accelerated mock settlement; prototype overhead only. Not a live HSP, network or production latency claim.",
+  "runs": 4,
+  "decisions": [
+    "settled",
+    "settled",
+    "settled",
+    "settled"
+  ],
+  "submitMs": {
+    "min": 2,
+    "p50": 2,
+    "max": 25
+  },
+  "submitToTerminalDecisionMs": {
+    "min": 1194,
+    "p50": 1270,
+    "max": 1368
+  },
+  "integrationSurface": {
+    "endpoints": [
+      "POST /api/v1/payment-intents",
+      "GET /api/v1/payment-intents/:id",
+      "GET /api/flows/:id/reconcile",
+      "GET /api/proof/bundles/:id"
+    ],
+    "clientLinesOfCode": "scripts/integration-client.ts (dependency-free fetch client)"
+  }
+}

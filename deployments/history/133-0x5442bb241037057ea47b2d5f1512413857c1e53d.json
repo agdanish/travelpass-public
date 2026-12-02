@@ -1,0 +1,16 @@
+{
+  "chainId": 133,
+  "registry": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+  "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+  "mockUsdc": null,
+  "deployer": "0xC95C3D64F912B31f1C3c11C5fA69648F39Bf5cbf",
+  "regulator": "0x753262c42B791f83Db8F66c0907CD479193971a3",
+  "deployBlock": 36209303,
+  "gitCommit": "d9090db",
+  "deployedAt": "2026-11-25T11:14:27.006Z",
+  "txs": {
+    "registry": "0x3d8a88f1fff4d05a7f0d98f26b4034f48a9f001949952e3bbb2c019b347b64b7",
+    "ledger": "0xf805c9c7687769e7a38e457b0dc7c1132a30ca9434e20f0d4919b8c2aca022f8",
+    "mockUsdc": null
+  }
+}

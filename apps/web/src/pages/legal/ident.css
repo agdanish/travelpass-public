@@ -1,0 +1,580 @@
+/*
+ * Disclaimer and privacy (template "Signal ID"). Two parts in one file:
+ *  - the scene (.lg-*): a full-bleed cinematic video, a right-aligned panel over its empty half, a legal line at the foot. Black,
+ *    white and translucent white only, sharp rectangles, mono labels; the template's sizes, spacing and breakpoints.
+ *  - the notice (.ln-*): the real text below it, in the same voice, with the theme's own colours.
+ * Not in a cascade layer on purpose (see cyber.css): the page keeps its own type and leading in Korean too.
+ */
+.lg :where(*) {
+  line-height: inherit;
+}
+.lg {
+  --lg-gutter: clamp(20px, 5vw, 100px);
+  --lg-dim: rgb(255 255 255 / 0.62);
+  --lg-line: rgb(255 255 255 / 0.14);
+  --lg-line-strong: rgb(255 255 255 / 0.26);
+  --lg-ghost: rgb(255 255 255 / 0.05);
+  --lg-solid: rgb(255 255 255 / 0.1);
+  --scene-h: auto;
+  --scene-bg: #000;
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
+/* The plate: the poster and the video share one box (full bleed, centred); the video fades in over the poster. */
+.lg-plate {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  pointer-events: none;
+}
+.lg-still,
+.lg-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+.lg-video {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.lg[data-ready] .lg-video {
+  opacity: 1;
+}
+
+/* The template's dual scrim (right and bottom on a wide screen, bottom only on a phone), and the foot of the scene settles into
+   pure black so the seam into the notice has no edge. */
+.lg-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, #000 0, transparent 5%),
+    linear-gradient(to right, transparent 0%, transparent 45%, rgb(0 0 0 / 0.45) 72%, rgb(0 0 0 / 0.72) 100%),
+    linear-gradient(to bottom, rgb(0 0 0 / 0.55) 0%, transparent 22%, transparent 78%, rgb(0 0 0 / 0.65) 100%);
+}
+
+/* The template's grid: the navigation row is the shared shell's floating header (reserved as padding), then the body, then the
+   legal line. It grows past one screen on a short or narrow one instead of scrolling inside. */
+.lg-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(640px, 100svh);
+  padding-top: var(--tp-stack-h, 96px);
+}
+.lg-body {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: clamp(14px, 2.4vh, 44px) var(--lg-gutter);
+}
+.lg-panel {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(34vw, 620px);
+  min-width: 380px;
+}
+/* A soft dark pool behind the words: where the panel sits over the picture (tablets, phones, the edge of the glint) a bright
+   block of the video never sits under a letter. On a wide screen it lies over black and cannot be seen. */
+.lg-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -40px -32px;
+  background: rgb(0 0 0 / 0.62);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.lg-chip {
+  margin: 0;
+  padding: clamp(9px, 0.8vw, 14px) clamp(14px, 1.1vw, 20px);
+  background: rgb(255 255 255 / 0.09);
+  font-family: var(--font-scene-mono);
+  font-weight: 400;
+  font-size: clamp(11px, 0.72vw, 14px);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+/* The headline's size follows the panel's own width (the template's is a six-letter word, ours is longer), capped like it. The
+   spacing below follows the screen's height as well as its width, so a 720 to 768 px laptop keeps the legal line in view. */
+.lg-h1 {
+  margin: clamp(16px, min(3vw, 4.4vh), 52px) 0 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(36px, 14.4cqi, 104px);
+  letter-spacing: 0.03em;
+  line-height: 0.95;
+  color: #fff;
+}
+.lg-l {
+  display: block;
+}
+.lg-tag {
+  margin: clamp(14px, 1.4vw, 24px) 0 0;
+  font-family: var(--font-scene-mono);
+  font-weight: 400;
+  font-size: clamp(11px, 0.94vw, 17px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lg-dim);
+  line-height: 1.4;
+}
+
+.lg-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, min(1.3vw, 2vh), 22px);
+  width: 100%;
+  margin-top: clamp(24px, min(4.6vw, 7vh), 82px);
+}
+/* The template's input line, here a statement: bottom border only, light type. */
+.lg-field {
+  margin: 0;
+  padding: 0 2px clamp(12px, 1.1vw, 18px);
+  border-bottom: 1px solid var(--lg-line-strong);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(16px, 0.95vw, 18px);
+  line-height: 1.5;
+  color: #fff;
+}
+.lg-btn {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(14px, min(1.6vw, 2.4vh), 27px) 20px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-scene-mono);
+  font-weight: 400;
+  font-size: clamp(11px, 0.78vw, 14px);
+  letter-spacing: 0.22em;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+/* The template's ghost text (42 % white) is raised to 62 % so it reads at 4.5:1. */
+.lg-btn-ghost {
+  background: var(--lg-ghost);
+  color: var(--lg-dim);
+}
+.lg-btn-ghost:hover {
+  background: rgb(255 255 255 / 0.09);
+  color: #fff;
+}
+.lg-btn-solid {
+  background: var(--lg-solid);
+  color: #fff;
+}
+.lg-btn-solid:hover {
+  background: rgb(255 255 255 / 0.17);
+}
+.lg-ref {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  min-height: max(32px, var(--tp-hit, 0px));
+  margin-top: clamp(14px, min(2.4vw, 3.4vh), 42px);
+  padding: 0 4px;
+  font-family: var(--font-scene-mono);
+  font-weight: 400;
+  font-size: clamp(11px, 0.74vw, 14px);
+  letter-spacing: 0.18em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: #fff;
+  transition: color 0.25s ease;
+}
+.lg-ref:hover {
+  color: var(--lg-dim);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lg a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.lg-legal {
+  margin: 0;
+  padding: clamp(18px, 1.7vw, 30px) var(--lg-gutter) calc(clamp(18px, 1.7vw, 30px) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--lg-line);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(12px, 0.82vw, 16px);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--lg-dim);
+}
+.lg-legal a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.25s ease;
+}
+.lg-legal a:hover {
+  color: var(--lg-dim);
+}
+
+/* Korean is not letter-spaced (the gaps would split the syllable blocks) and gets a little more leading. */
+.lg-chip:lang(ko),
+.lg-tag:lang(ko),
+.lg-btn:lang(ko),
+.lg-ref:lang(ko) {
+  letter-spacing: 0.04em;
+}
+.lg-h1:lang(ko) {
+  font-weight: 200;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
+.lg-field:lang(ko),
+.lg-legal:lang(ko) {
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .lg-panel {
+    width: min(70vw, 520px);
+    min-width: 0;
+  }
+  .lg-panel::before {
+    background: rgb(0 0 0 / 0.8);
+  }
+}
+@media (max-width: 720px) {
+  .lg-panel::before {
+    background: rgb(0 0 0 / 0.62);
+  }
+  .lg-scrim {
+    background:
+      linear-gradient(to top, #000 0, transparent 5%),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.6) 0%, rgb(0 0 0 / 0.25) 30%, rgb(0 0 0 / 0.75) 100%);
+  }
+  .lg-still,
+  .lg-video {
+    object-position: 30% 50%;
+  }
+  .lg-body {
+    justify-content: center;
+  }
+  .lg-panel {
+    width: 100%;
+  }
+  .lg-h1 {
+    margin-top: 28px;
+    font-size: clamp(36px, 14.4cqi, 72px);
+  }
+  .lg-form {
+    gap: 14px;
+    margin-top: 38px;
+  }
+  .lg-btn {
+    padding-block: 17px;
+  }
+  .lg-ref {
+    margin-top: 24px;
+  }
+}
+/* Short screens: tighter spacing so the panel and the legal line stay in view. */
+@media (max-height: 640px) {
+  .lg-h1 {
+    margin-top: clamp(16px, 3vw, 28px);
+    font-size: clamp(36px, 11cqi, 64px);
+  }
+  .lg-form {
+    gap: 12px;
+    margin-top: clamp(20px, 3vw, 36px);
+  }
+  .lg-btn {
+    padding-block: 14px;
+  }
+  .lg-legal {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lg-video,
+  .lg-btn,
+  .lg-ref,
+  .lg-legal a {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ───────────────────────── The notice (continuation): plain text, one calm voice ───────────────────────── */
+.ln {
+  display: flex;
+  flex-direction: column;
+}
+.ln-sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-top: 1px solid var(--tp-line);
+}
+.ln-sec:first-child {
+  border-top: 0;
+}
+.ln-body {
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .ln-sec {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+  .ln-head {
+    position: sticky;
+    top: calc(var(--tp-header-h, 56px) + 1.5rem);
+    align-self: start;
+  }
+}
+
+.ln-h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  color: var(--tp-text);
+}
+.ln-p {
+  margin: 0.5rem 0 0;
+  max-width: 62ch;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--tp-text-muted);
+}
+.ln-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* Disclaimer: numbered clauses on hairlines. */
+.ln-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-clause {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.35rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--tp-line);
+}
+.ln-clause:first-child {
+  padding-top: 0.75rem;
+}
+.ln-num {
+  grid-row: 1 / span 2;
+  padding-top: 0.2rem;
+  font-family: var(--font-scene-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--tp-text-subtle);
+}
+.ln-ct {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--tp-text);
+}
+.ln-cx {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--tp-text-muted);
+}
+
+/* Privacy: the browser's entries are small cards; the rest is headed paragraphs and two plain lists. */
+.ln-keys {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-key {
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--tp-line);
+  background: var(--tp-surface);
+}
+.ln-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.ln-names code {
+  overflow-wrap: anywhere;
+}
+.ln-holds {
+  margin: 0.625rem 0 0;
+  max-width: 62ch;
+  font-size: var(--text-body-sm);
+  line-height: 1.6;
+  color: var(--tp-text-muted);
+}
+.ln-holds code {
+  white-space: nowrap;
+}
+.ln-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0.75rem 0 0;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--tp-line);
+}
+.ln-meta > div {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+.ln-meta dt {
+  font-family: var(--font-scene-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tp-text-subtle);
+}
+.ln-meta dd {
+  margin: 0;
+  font-size: var(--text-body-sm);
+  color: var(--tp-text);
+}
+.ln-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ln-bullets li {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  gap: 0.5rem;
+  max-width: 62ch;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--tp-text-muted);
+}
+.ln-bullets svg {
+  margin-top: 0.3rem;
+  color: var(--tp-text-subtle);
+}
+.ln-dot {
+  width: 5px;
+  height: 5px;
+  margin: 0.7rem 0 0 0.25rem;
+  background: var(--tp-text-subtle);
+}
+
+/* Credits: a plain ledger. */
+.ln-credits {
+  margin: 0;
+}
+.ln-credit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding-block: 1.125rem;
+  border-top: 1px solid var(--tp-line);
+}
+.ln-credit dt {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  color: var(--tp-text);
+}
+.ln-credit dd {
+  min-width: 0;
+  margin: 0;
+}
+.ln-credit:first-child {
+  padding-top: 0.75rem;
+}
+.ln-what {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--tp-text);
+}
+.ln-lic {
+  margin: 0.375rem 0 0;
+  font-size: var(--text-body-sm);
+  color: var(--tp-text-muted);
+}
+.ln-lic span {
+  margin-right: 0.5rem;
+  font-family: var(--font-scene-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tp-text-subtle);
+}
+.ln-note {
+  margin: 0.375rem 0 0;
+  max-width: 62ch;
+  font-size: var(--text-body-sm);
+  line-height: 1.6;
+  color: var(--tp-text-muted);
+}
+@media (min-width: 640px) {
+  .ln-credit {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+  }
+}
+@media (min-width: 640px) {
+  .ln-keys {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ln-key-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Questions and the way on. */
+.ln-more {
+  padding-block: clamp(2.5rem, 6vw, 4rem) 0;
+  border-top: 1px solid var(--tp-line);
+}
+
+/* Korean is not letter-spaced here either. */
+.ln-meta:lang(ko) dt,
+.ln-lic:lang(ko) span {
+  letter-spacing: 0.02em;
+}

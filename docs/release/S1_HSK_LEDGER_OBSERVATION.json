@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-11-27T02:10:50.455Z",
+  "rpc": "https://testnet.hsk.xyz",
+  "scope": "Read-only HSK ledger observation; does not verify withheld v2 proof or HSP status.",
+  "chainId": 133,
+  "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+  "observationBlock": "36279397",
+  "record": {
+    "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3",
+    "status": "Settled",
+    "attestationDigest": "0xc8d54c55e5c3a9e4dd4d094cbacd6ad54a6f469315e9826fae6e0addd0f17040",
+    "originatorAgent": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+    "beneficiaryAgent": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7",
+    "originatorInstitution": "HANGANG-KR",
+    "beneficiaryInstitution": "HARBOUR-HK",
+    "settlementChainId": "11155111",
+    "asset": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+    "amountUsd6": "500000",
+    "paymentRef": "0xc92eebf69b976cbaa70400466d2c6cdda38337c5168103d22c250ae7d3f8df98",
+    "travelRuleHash": "0x1d5ceac390befb26d8b62f10b76b627aec77ac78f0ef00a7779d8aebed3a4a47",
+    "screeningHash": "0xd6ca144ecb39bc1040fd0119a462408810c872667c2989d6d867403e1f54ef7b",
+    "authorityHash": "0xe02c76a97db2254d805da1723c66ba63ba200b71533ac652c04ca208e9fdd733",
+    "settlementTxHash": "0x946fd22886836e79f6f8014a2b3bd5fd7c4dbd5a7e28a21bbed1657fd1f37f5c",
+    "tokenTotalRaw": "500051",
+    "approvalsHash": "0x36d6547389f26dde7b2c8cf200d8e53fe580321b11e80ecf6d8b87504c72d286",
+    "reasonCode": "",
+    "evidenceHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "closedBy": "HANGANG-KR",
+    "createdAt": "2026-11-26T15:34:00.000Z",
+    "closedAt": "2026-11-26T15:37:20.000Z"
+  }
+}\n

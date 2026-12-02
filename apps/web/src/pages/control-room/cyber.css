@@ -1,0 +1,405 @@
+/*
+ * Control Room scene: a left-locked headline over a looping video plate on a black stage (dark in both themes).
+ * Everything is laid out on a design canvas scaled by `--s` (1505 x 700 desktop, 900 x 1200 tablet portrait, 430 x 620 phone),
+ * measured against the scene box with container units, so the owner can resize the scene with `--scene-h`.
+ * The accent is the brand violet (the template's red); the video file itself is re-coloured to match.
+ * Not in a cascade layer on purpose: display type keeps its own leading in Korean too (theme.css gives :lang(ko) an unlayered
+ * line-height of 1.6, which would beat any layered rule), and nothing here shares an element with a Tailwind utility.
+ */
+
+/* Inside the scene every element takes its leading from its parent (theme.css sets 1.6 on each :lang(ko) element directly). */
+.cy :where(*) {
+  line-height: inherit;
+}
+.cy {
+  --cy-ink: var(--color-white);
+  --cy-sub: rgb(230 230 230);
+  --cy-lab: rgb(148 148 148);
+  --cy-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --cy-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --cy-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --cy-type: cubic-bezier(0.22, 0.85, 0.24, 1);
+  container-type: size;
+  background: var(--color-black);
+  color: var(--cy-ink);
+}
+.cy-bg,
+.cy-bg2 {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cy-bg video,
+.cy-bg2 video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.cy-bg2 {
+  mix-blend-mode: plus-lighter;
+  opacity: 0.35;
+  mask-image: linear-gradient(180deg, transparent 21.5%, #000 100%);
+}
+.cy-scrim {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* The video fades into the black stage floor, so the seam below it has no hard edge. */
+.cy-fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(to bottom, transparent, var(--color-black) 94%);
+  pointer-events: none;
+}
+
+/* The design canvas: --s is one design unit, measured on the scene box (a container child, so cq units resolve). */
+.cy-stage {
+  --s: min(100cqw / 1505, 100cqh / 700);
+  --h1y: -12.5;
+  --suby: 167.5;
+  --numy: 19;
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-display);
+}
+.cy-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.cy-room {
+  flex: none;
+  height: max(calc(90 * var(--s)), var(--tp-stack-h, 96px));
+}
+.cy-sp {
+  min-height: 0;
+}
+.cy-sp-a {
+  flex: 239;
+}
+.cy-sp-b {
+  flex: 194;
+}
+.cy-sp-c {
+  flex: 115;
+}
+
+.cy-hero {
+  position: relative;
+  flex: none;
+  height: calc(306 * var(--s));
+}
+.cy-h1 {
+  position: absolute;
+  top: calc(var(--h1y) * var(--s));
+  left: calc(73 * var(--s));
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(60 * var(--s));
+  line-height: calc(76 * var(--s));
+  letter-spacing: calc(-2.1 * var(--s));
+  color: var(--cy-ink);
+}
+.cy-ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: calc(6 * var(--s));
+  margin-bottom: calc(-6 * var(--s));
+}
+.cy-ln-in {
+  display: block;
+  text-wrap: balance;
+}
+.cy-sub {
+  position: absolute;
+  top: calc(var(--suby) * var(--s));
+  left: calc(73 * var(--s));
+  margin: 0;
+  font-family: var(--font-scene-mono);
+  font-size: max(12.5px, calc(18.7 * var(--s)));
+  line-height: calc(26 * var(--s));
+  letter-spacing: calc(-0.87 * var(--s));
+  color: var(--cy-sub);
+}
+.cy-sub-l {
+  display: block;
+}
+.cy-cta {
+  position: absolute;
+  top: calc(248 * var(--s));
+  left: calc(73 * var(--s));
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(14 * var(--s));
+}
+
+.cy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(11 * var(--s));
+  min-height: max(44px, calc(58 * var(--s)));
+  padding: 0 calc(22 * var(--s)) 0 calc(18 * var(--s));
+  border: 0;
+  border-radius: 0;
+  background: var(--tp-primary);
+  color: var(--tp-on-primary);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: max(15px, calc(20.85 * var(--s)));
+  letter-spacing: calc(-0.62 * var(--s));
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+.cy-btn-l {
+  transform: translateY(calc(1.5 * var(--s)));
+}
+.cy-btn svg {
+  flex: none;
+  width: max(16px, calc(21.5 * var(--s)));
+  height: max(14px, calc(18 * var(--s)));
+  transition: transform 200ms ease;
+}
+.cy-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.cy-btn-ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55);
+  color: var(--cy-ink);
+}
+.cy-btn:focus-visible {
+  outline: 2px solid var(--cy-ink);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .cy-btn:not(:disabled):hover {
+    background: var(--tp-primary-hover);
+  }
+  .cy-btn-ghost:not(:disabled):hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+  .cy-btn:not(:disabled):hover svg {
+    transform: translateX(calc(3 * var(--s)));
+  }
+  .cy-btn-down:not(:disabled):hover svg {
+    transform: translateY(calc(3 * var(--s)));
+  }
+}
+
+.cy-stats {
+  position: relative;
+  flex: none;
+  display: flex;
+  margin: 0;
+  padding: 0 0 0 calc(70.4 * var(--s));
+  list-style: none;
+  height: calc(100 * var(--s));
+}
+.cy-stat {
+  position: relative;
+  padding-right: calc(34 * var(--s));
+  padding-left: calc(34 * var(--s));
+}
+.cy-stat:first-child {
+  padding-left: 0;
+}
+.cy-stat + .cy-stat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(1.5 * var(--s));
+  min-width: 1px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.21) 50%, rgb(255 255 255 / 0.085));
+}
+.cy-num {
+  display: block;
+  margin-top: calc(var(--numy) * var(--s));
+  font-family: var(--font-scene-mono);
+  font-weight: 500;
+  font-size: max(20px, calc(33.45 * var(--s)));
+  line-height: 1.1;
+  color: var(--cy-ink);
+}
+.cy-lab {
+  display: block;
+  margin-top: calc(18 * var(--s));
+  font-weight: 300;
+  font-size: max(13px, calc(21.9 * var(--s)));
+  letter-spacing: calc(-0.62 * var(--s));
+  color: var(--cy-lab);
+}
+
+/* Entrance: one shot, absolute timings from the template's choreography (the video is never part of it). */
+.cy[data-intro="play"] .cy-ln-in {
+  animation: cy-rise 0.98s var(--cy-type) both;
+  animation-delay: calc(0.34s + var(--i, 0) * 0.09s);
+}
+.cy[data-intro="play"] .cy-sub {
+  animation: cy-up 0.72s var(--cy-quint) 0.74s both;
+}
+.cy[data-intro="play"] .cy-btn {
+  animation: cy-wipe 0.7s var(--cy-expo) both;
+  animation-delay: calc(0.9s + var(--i, 0) * 0.08s);
+}
+.cy[data-intro="play"] .cy-stat + .cy-stat::before {
+  animation: cy-rule 0.6s var(--cy-quart) both;
+  animation-delay: calc(0.98s + var(--i, 0) * 0.07s);
+  transform-origin: center;
+}
+.cy[data-intro="play"] .cy-num {
+  animation: cy-up 0.66s var(--cy-quint) both;
+  animation-delay: calc(1.04s + var(--i, 0) * 0.085s);
+}
+.cy[data-intro="play"] .cy-lab {
+  animation: cy-up 0.62s var(--cy-quint) both;
+  animation-delay: calc(1.1s + var(--i, 0) * 0.085s);
+}
+@keyframes cy-rise {
+  from {
+    transform: translateY(120%);
+  }
+}
+@keyframes cy-up {
+  from {
+    opacity: 0;
+    transform: translateY(calc(12 * var(--s)));
+  }
+}
+@keyframes cy-wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes cy-rule {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Tablet portrait: canvas 900 x 1200; the second video pass is dropped and the plate is pushed right. */
+@container (max-width: 1023px) and (max-aspect-ratio: 1 / 1) {
+  .cy-stage {
+    --s: clamp(0.82px, min(100cqw / 900, 100cqh / 1200), 1.25px);
+    --h1y: -10.25;
+    --suby: 150;
+    --numy: 15.6;
+  }
+  .cy-bg2 {
+    display: none;
+  }
+  .cy-bg video {
+    object-position: right top;
+    transform: scale(1.18);
+    transform-origin: right top;
+  }
+  .cy-bg {
+    mask-image: linear-gradient(180deg, #000 0 40%, transparent 64%);
+  }
+  .cy-scrim {
+    display: block;
+    background: linear-gradient(100deg, #000 26%, rgb(0 0 0 / 0.74) 50%, rgb(0 0 0 / 0.18) 76%, transparent 92%);
+  }
+  .cy-sp-a {
+    flex: 340;
+  }
+  .cy-sp-b {
+    flex: 276;
+  }
+  .cy-sp-c {
+    flex: 163;
+  }
+}
+
+/* Phone: canvas 430 x 620; the headline may wrap, the plate sits behind a vertical scrim. */
+@container (max-width: 599px) {
+  .cy-stage {
+    --s: min(100cqw / 430, 100cqh / 620, 1.02px);
+    --h1y: -7.1;
+    --suby: 215;
+    --numy: 13;
+  }
+  .cy-bg2 {
+    display: block;
+    mask-image: linear-gradient(180deg, transparent 10%, #000 60%);
+  }
+  .cy-bg video,
+  .cy-bg2 video {
+    object-position: 78% top;
+    transform: none;
+  }
+  .cy-bg {
+    mask-image: none;
+  }
+  .cy-scrim {
+    display: block;
+    background: linear-gradient(
+      180deg,
+      rgb(0 0 0 / 0.1) 0%,
+      rgb(0 0 0 / 0.5) 24%,
+      rgb(0 0 0 / 0.86) 42%,
+      var(--color-black) 66%
+    );
+  }
+  .cy-hero {
+    height: calc(405 * var(--s));
+  }
+  .cy-h1,
+  .cy-sub,
+  .cy-cta {
+    left: calc(26 * var(--s));
+    right: calc(20 * var(--s));
+  }
+  .cy-h1 {
+    font-size: calc(46 * var(--s));
+    line-height: calc(52 * var(--s));
+    letter-spacing: calc(-1.6 * var(--s));
+  }
+  .cy-sub {
+    font-size: max(12.5px, calc(15 * var(--s)));
+    line-height: calc(21 * var(--s));
+    letter-spacing: calc(-0.5 * var(--s));
+  }
+  .cy-cta {
+    top: calc(285 * var(--s));
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cy-btn {
+    font-size: max(15px, calc(17.5 * var(--s)));
+  }
+  .cy-stats {
+    padding-left: calc(26 * var(--s));
+  }
+  .cy-stat {
+    padding-right: calc(18 * var(--s));
+    padding-left: calc(18 * var(--s));
+  }
+  .cy-stat:first-child {
+    padding-left: 0;
+  }
+  .cy-lab {
+    font-size: max(13px, calc(16 * var(--s)));
+  }
+  .cy-sp-a {
+    flex: 106;
+  }
+  .cy-sp-b {
+    flex: 92;
+  }
+  .cy-sp-c {
+    flex: 56;
+  }
+}

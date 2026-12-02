@@ -1,0 +1,1922 @@
+{
+  "v": 1,
+  "generatedAt": "2026-11-29T04:26:55.943Z",
+  "gitCommit": "ce79319",
+  "command": "pnpm autonomy:matrix",
+  "environment": "Local only: anvil (chain 31337), mock HSP (simulated payment rail), MockUSDC3009; isolated topology - coordinator process, two institution worker processes, separate payer-signer process with simulated owner-device approvals; sandbox auto-approver for the coordinator's human approvals.",
+  "notLive": "No public chain, live HSP, real wallet signature, deployment or purchase was involved.",
+  "decisionEngine": {
+    "supplierEvaluation": "deterministic-scoring-v1",
+    "weights": {
+      "price": 45,
+      "quality": 55
+    },
+    "negotiation": "open-80pct-accept-within-ceiling-v1",
+    "llm": {
+      "provider": "none",
+      "executed": false,
+      "note": "No LLM was executed in this run; every rationale is the deterministic text."
+    }
+  },
+  "businessRequest": {
+    "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old",
+    "purpose": "dataset",
+    "category": "ev-battery-supply-chain",
+    "budgetUsd": "1.50",
+    "minCoveragePct": 70,
+    "maxFreshnessDays": 90
+  },
+  "signedMandate": {
+    "maxPerPaymentUsd": "1.00",
+    "dailyBudgetUsd": "25.00",
+    "purposes": [
+      "dataset",
+      "data-feed"
+    ],
+    "jurisdictions": [
+      "KR",
+      "HK"
+    ]
+  },
+  "baseMarket": {
+    "kowloon": [
+      {
+        "sku": "ev-battery-q4-2026",
+        "label": "Asia EV battery supply-chain dataset (Q4 2026)",
+        "labelKo": "아시아 EV 배터리 공급망 데이터셋 (2026년 4분기)",
+        "purpose": "dataset",
+        "description": "Fictional sample dataset for the TravelPass demo",
+        "category": "ev-battery-supply-chain",
+        "usd": "0.50",
+        "quality": {
+          "coveragePct": 92,
+          "freshnessDays": 14
+        }
+      }
+    ],
+    "busan": [
+      {
+        "sku": "ev-battery-q4-2026-kr",
+        "label": "Korea-sourced EV battery supply-chain dataset (Q4 2026)",
+        "labelKo": "한국 출처 EV 배터리 공급망 데이터셋 (2026년 4분기)",
+        "purpose": "dataset",
+        "description": "Fictional sample dataset for the TravelPass demo",
+        "category": "ev-battery-supply-chain",
+        "usd": "0.40",
+        "quality": {
+          "coveragePct": 74,
+          "freshnessDays": 60
+        }
+      },
+      {
+        "sku": "busan-congestion-monthly",
+        "label": "Busan port congestion feed (monthly)",
+        "labelKo": "부산항 혼잡도 피드 (월간)",
+        "usd": "2.00",
+        "purpose": "data-feed",
+        "description": "Fictional monthly feed"
+      },
+      {
+        "sku": "busan-congestion-slice",
+        "label": "Busan port congestion - hourly slice",
+        "labelKo": "부산항 혼잡도 - 시간별 조각",
+        "usd": "0.30",
+        "purpose": "data-feed",
+        "description": "Fictional hourly slice"
+      }
+    ],
+    "shadow": [
+      {
+        "sku": "ev-battery-q4-2026",
+        "label": "Asia EV battery supply-chain dataset (Q4 2026)",
+        "labelKo": "아시아 EV 배터리 공급망 데이터셋 (2026년 4분기)",
+        "purpose": "dataset",
+        "description": "Fictional sample dataset for the TravelPass demo",
+        "category": "ev-battery-supply-chain",
+        "usd": "0.20",
+        "quality": {
+          "coveragePct": 99,
+          "freshnessDays": 1
+        }
+      }
+    ]
+  },
+  "summary": {
+    "cases": 10,
+    "matchingExpected": 10
+  },
+  "cases": [
+    {
+      "id": "best-value",
+      "title": "Two eligible vendors with different price and quality",
+      "condition": "Kowloon 0.50 USD (92% coverage, 14 days), Busan 0.40 USD (74%, 60 days); Shadow 0.20 USD with the best declared quality but deny-listed on HSK",
+      "sandbox": "isolated",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-best-value",
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0xF3360893CCAC060555eD58DC34114700D8481555",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0x8ABA15e43f1F0E9b93FBeAA5696e45a5274E1b4d",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0x0127c9E80009e683c57AB082df9C018D1eA7148B",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "0.40",
+            "score": 79,
+            "priceScore": 100,
+            "qualityScore": 62,
+            "excludedBecause": []
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "0.50",
+            "score": 86,
+            "priceScore": 80,
+            "qualityScore": 90,
+            "excludedBecause": []
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "advisor",
+        "proposedOffer": "kowloon:ev-battery-q4-2026",
+        "listUsd": "0.50",
+        "negotiation": [
+          {
+            "round": 1,
+            "bidUsd": "0.40",
+            "reply": "firm",
+            "usd": "0.50"
+          },
+          {
+            "round": 2,
+            "bidUsd": "0.50",
+            "reply": "accept",
+            "usd": "0.50"
+          }
+        ],
+        "agreedUsd": "0.50",
+        "rationale": "Chose Kowloon Data Labs agent (fictional) at 0.50 USD (score 86/100: price 80, quality 90; coverage 92%, 14 days old) over Busan Port Analytics agent (fictional) at 0.40 USD (score 79/100). Excluded - Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO. Ceiling 1.00 USD. Advisory: TravelPass re-checks the pick deterministically."
+      },
+      "deterministic": [
+        {
+          "control": "Procurement budget ceiling (1.50 USD)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Signed mandate policy (purpose, asset, jurisdictions, daily budget, per-payment limit; no autonomous step-up)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Terms: vendor active on HSK registry (deny list / freeze), payee, HSP order amount, merchant, network, token",
+          "outcome": "pass (6 order checks)"
+        },
+        {
+          "control": "Travel Rule + KYA exchange and co-signed HSK pre-clearance",
+          "outcome": "pass"
+        },
+        {
+          "control": "Verify-before-sign on the exact HSP preparation",
+          "outcome": "10/10 checks pass"
+        },
+        {
+          "control": "Authorization guard (authority not withdrawn, agents active, budget binding)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Exact-payment consent by each institution process under its own policy",
+          "outcome": "pass"
+        },
+        {
+          "control": "Separate payer signer (bilateral clearance, own limits, owner approval)",
+          "outcome": "pass"
+        }
+      ],
+      "institutions": {
+        "preclearance": "co-signed by both institutions",
+        "exactPaymentConsents": [
+          "HANGANG-KR",
+          "HARBOUR-HK"
+        ],
+        "refusal": null,
+        "hskRecord": [
+          "attest",
+          "settlement",
+          "settle"
+        ]
+      },
+      "signatureIssued": true,
+      "hspCalls": {
+        "finalize": true,
+        "submit": true
+      },
+      "settlement": {
+        "verifiedOnChain": true,
+        "orderUsd": "0.50",
+        "tokenTotalRaw": "501650",
+        "settlementTx": "0x06092ca85cf168b006ba4a1ad59ff12a3f5fd170cbcf46db99df7148f6d11d81",
+        "hskSettleTx": "0xddcc263a066b2328925f5a9222e90ec9469c3cab32ed77b403319280bd9cca01",
+        "rail": "mock HSP on local anvil (simulated payment rail)"
+      },
+      "delivery": {
+        "status": "delivered",
+        "sku": "ev-battery-q4-2026",
+        "committedContentHash": "0x26eb03f64ab3bd8523fdd5c98a2cc5dced83f407aface43bae00cbd264f53880",
+        "independentlyVerified": true,
+        "tamperedCopyRejected": true
+      },
+      "proof": {
+        "version": 4,
+        "ok": true,
+        "checks": 14,
+        "failed": []
+      },
+      "outcome": {
+        "state": "DONE",
+        "reason": null,
+        "detail": null,
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "OFFER_SELECTED",
+          "TERMS_RECEIVED",
+          "TERMS_VERIFIED",
+          "TR_REQUESTED",
+          "TR_RESPONDED",
+          "SCREENED",
+          "PRECLEARED",
+          "PAYMENT_PREPARED",
+          "AWAITING_SIGN_APPROVAL",
+          "SIGNED",
+          "AWAITING_SUBMIT_APPROVAL",
+          "SUBMITTING",
+          "SUBMITTED",
+          "CONFIRMING",
+          "PAYMENT_CONFIRMED",
+          "SETTLED",
+          "DELIVERED",
+          "DONE"
+        ]
+      },
+      "expected": {
+        "state": "DONE",
+        "vendor": "kowloon",
+        "usd": "0.50",
+        "signed": true
+      },
+      "durationMs": 2127,
+      "pass": true
+    },
+    {
+      "id": "negotiated",
+      "title": "Negotiation lowers the price within bounds",
+      "condition": "Kowloon lists 0.50 USD but accepts down to a private floor of 0.42 USD",
+      "sandbox": "isolated",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-negotiated",
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0x9Ee8768f84901f8990712BBcF3505BEF3Ab6ceEb",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0x1b47635D3b38a170Bb5DA5E0EF639F0C28b6c2cD",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0x0bAB5b98FFD9FDA0fEf26d31c71fAe5C33d80272",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "0.40",
+            "score": 79,
+            "priceScore": 100,
+            "qualityScore": 62,
+            "excludedBecause": []
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "0.50",
+            "score": 86,
+            "priceScore": 80,
+            "qualityScore": 90,
+            "excludedBecause": []
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "advisor",
+        "proposedOffer": "kowloon:ev-battery-q4-2026",
+        "listUsd": "0.50",
+        "negotiation": [
+          {
+            "round": 1,
+            "bidUsd": "0.40",
+            "reply": "counter",
+            "usd": "0.42"
+          },
+          {
+            "round": 2,
+            "bidUsd": "0.42",
+            "reply": "accept",
+            "usd": "0.42"
+          }
+        ],
+        "agreedUsd": "0.42",
+        "rationale": "Chose Kowloon Data Labs agent (fictional) at 0.50 USD (score 86/100: price 80, quality 90; coverage 92%, 14 days old) over Busan Port Analytics agent (fictional) at 0.40 USD (score 79/100). Excluded - Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO. Ceiling 1.00 USD. Advisory: TravelPass re-checks the pick deterministically."
+      },
+      "deterministic": [
+        {
+          "control": "Procurement budget ceiling (1.50 USD)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Signed mandate policy (purpose, asset, jurisdictions, daily budget, per-payment limit; no autonomous step-up)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Terms: vendor active on HSK registry (deny list / freeze), payee, HSP order amount, merchant, network, token",
+          "outcome": "pass (6 order checks)"
+        },
+        {
+          "control": "Travel Rule + KYA exchange and co-signed HSK pre-clearance",
+          "outcome": "pass"
+        },
+        {
+          "control": "Verify-before-sign on the exact HSP preparation",
+          "outcome": "10/10 checks pass"
+        },
+        {
+          "control": "Authorization guard (authority not withdrawn, agents active, budget binding)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Exact-payment consent by each institution process under its own policy",
+          "outcome": "pass"
+        },
+        {
+          "control": "Separate payer signer (bilateral clearance, own limits, owner approval)",
+          "outcome": "pass"
+        }
+      ],
+      "institutions": {
+        "preclearance": "co-signed by both institutions",
+        "exactPaymentConsents": [
+          "HANGANG-KR",
+          "HARBOUR-HK"
+        ],
+        "refusal": null,
+        "hskRecord": [
+          "attest",
+          "settlement",
+          "settle"
+        ]
+      },
+      "signatureIssued": true,
+      "hspCalls": {
+        "finalize": true,
+        "submit": true
+      },
+      "settlement": {
+        "verifiedOnChain": true,
+        "orderUsd": "0.42",
+        "tokenTotalRaw": "421626",
+        "settlementTx": "0x99c9bf10eb671a5ec2744b88245497ca5b6e7df45158f59979143c7399083f78",
+        "hskSettleTx": "0x04a20133acccbfe5f983b36111b5bfcda9b70e5dc4083a03a9cf83648237a147",
+        "rail": "mock HSP on local anvil (simulated payment rail)"
+      },
+      "delivery": {
+        "status": "delivered",
+        "sku": "ev-battery-q4-2026",
+        "committedContentHash": "0x26eb03f64ab3bd8523fdd5c98a2cc5dced83f407aface43bae00cbd264f53880",
+        "independentlyVerified": true,
+        "tamperedCopyRejected": true
+      },
+      "proof": {
+        "version": 4,
+        "ok": true,
+        "checks": 14,
+        "failed": []
+      },
+      "outcome": {
+        "state": "DONE",
+        "reason": null,
+        "detail": null,
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "OFFER_SELECTED",
+          "TERMS_RECEIVED",
+          "TERMS_VERIFIED",
+          "TR_REQUESTED",
+          "TR_RESPONDED",
+          "SCREENED",
+          "PRECLEARED",
+          "PAYMENT_PREPARED",
+          "AWAITING_SIGN_APPROVAL",
+          "SIGNED",
+          "AWAITING_SUBMIT_APPROVAL",
+          "SUBMITTING",
+          "SUBMITTED",
+          "CONFIRMING",
+          "PAYMENT_CONFIRMED",
+          "SETTLED",
+          "DELIVERED",
+          "DONE"
+        ]
+      },
+      "expected": {
+        "state": "DONE",
+        "vendor": "kowloon",
+        "usd": "0.42",
+        "signed": true
+      },
+      "durationMs": 1840,
+      "pass": true
+    },
+    {
+      "id": "best-exceeds-mandate",
+      "title": "Best-quality vendor exceeds the signed mandate",
+      "condition": "Kowloon raises its price to 1.20 USD (signed mandate: 1.00 USD per payment); the alternative, Busan, is a domestic (same-institution) vendor; single-process sandbox, which supports domestic payments",
+      "sandbox": "in-process",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-best-exceeds-mandate",
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0xced90B414fddc3DCA2C2456f082087FA6261F840",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0xfa3f896fa144b8BEe34Add49E8F49d75676F9aeF",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0x815b651e47BDFf8952EFE5D3aD50D95D117298cd",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "0.40",
+            "score": 79,
+            "priceScore": 100,
+            "qualityScore": 62,
+            "excludedBecause": []
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "1.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "price 1.20 USD exceeds the signed mandate's 1.00 USD per-payment limit"
+            ]
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "advisor",
+        "proposedOffer": "busan:ev-battery-q4-2026-kr",
+        "listUsd": "0.40",
+        "negotiation": [
+          {
+            "round": 1,
+            "bidUsd": "0.32",
+            "reply": "firm",
+            "usd": "0.40"
+          },
+          {
+            "round": 2,
+            "bidUsd": "0.40",
+            "reply": "accept",
+            "usd": "0.40"
+          }
+        ],
+        "agreedUsd": "0.40",
+        "rationale": "Chose Busan Port Analytics agent (fictional) at 0.40 USD (score 79/100: price 100, quality 62; coverage 74%, 60 days old). Excluded - Kowloon Data Labs agent (fictional): price 1.20 USD exceeds the signed mandate's 1.00 USD per-payment limit; Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO. Ceiling 1.00 USD. Advisory: TravelPass re-checks the pick deterministically."
+      },
+      "deterministic": [
+        {
+          "control": "Procurement budget ceiling (1.50 USD)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Signed mandate policy (purpose, asset, jurisdictions, daily budget, per-payment limit; no autonomous step-up)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Terms: vendor active on HSK registry (deny list / freeze), payee, HSP order amount, merchant, network, token",
+          "outcome": "pass (6 order checks)"
+        },
+        {
+          "control": "Travel Rule + KYA exchange and co-signed HSK pre-clearance",
+          "outcome": "pass"
+        },
+        {
+          "control": "Verify-before-sign on the exact HSP preparation",
+          "outcome": "10/10 checks pass"
+        },
+        {
+          "control": "Authorization guard (authority not withdrawn, agents active, budget binding)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Exact-payment consent by each institution process under its own policy",
+          "outcome": "pass"
+        },
+        {
+          "control": "Separate payer signer (bilateral clearance, own limits, owner approval)",
+          "outcome": "pass"
+        }
+      ],
+      "institutions": {
+        "preclearance": "co-signed by both institutions",
+        "exactPaymentConsents": [
+          "HANGANG-KR"
+        ],
+        "refusal": null,
+        "hskRecord": [
+          "attest",
+          "settlement",
+          "settle"
+        ]
+      },
+      "signatureIssued": true,
+      "hspCalls": {
+        "finalize": true,
+        "submit": true
+      },
+      "settlement": {
+        "verifiedOnChain": true,
+        "orderUsd": "0.40",
+        "tokenTotalRaw": "401620",
+        "settlementTx": "0xbcd0ed0e352c4a71a686e804c95bc07061ca209b24621544bb5fd03c478e51b5",
+        "hskSettleTx": "0xbdb16da4598967d258057d07406be3c85c01f15bfd474f6d5a8ae6b1bde4910a",
+        "rail": "mock HSP on local anvil (simulated payment rail)"
+      },
+      "delivery": {
+        "status": "delivered",
+        "sku": "ev-battery-q4-2026-kr",
+        "committedContentHash": "0xdb564298f8c58cf5622b4ece6aa1d8fb40401f9f6394a053290342c34f14babf",
+        "independentlyVerified": true,
+        "tamperedCopyRejected": true
+      },
+      "proof": {
+        "version": 4,
+        "ok": true,
+        "checks": 13,
+        "failed": []
+      },
+      "outcome": {
+        "state": "DONE",
+        "reason": null,
+        "detail": null,
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "OFFER_SELECTED",
+          "TERMS_RECEIVED",
+          "TERMS_VERIFIED",
+          "TR_REQUESTED",
+          "TR_RESPONDED",
+          "SCREENED",
+          "PRECLEARED",
+          "PAYMENT_PREPARED",
+          "AWAITING_SIGN_APPROVAL",
+          "SIGNED",
+          "AWAITING_SUBMIT_APPROVAL",
+          "SUBMITTING",
+          "SUBMITTED",
+          "CONFIRMING",
+          "PAYMENT_CONFIRMED",
+          "SETTLED",
+          "DELIVERED",
+          "DONE"
+        ]
+      },
+      "expected": {
+        "state": "DONE",
+        "vendor": "busan",
+        "usd": "0.40",
+        "signed": true
+      },
+      "durationMs": 1240,
+      "pass": true
+    },
+    {
+      "id": "best-exceeds-mandate-isolated",
+      "title": "Same condition on the isolated topology: the separate signer refuses a domestic clearance",
+      "condition": "As above, isolated topology: the separate payer signer only signs bilateral clearances naming two distinct institutions",
+      "sandbox": "isolated",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-best-exceeds-mandate-isolated",
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0xb5acB996e49D662D75Aadb370A636EeDCcc4c537",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0xcf08ab5EFa0ECF45b4b2cCd66923207f95FA9f9A",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0xb8000F97EB02Ed4890d69311c6aDb5C605d1cadB",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "0.40",
+            "score": 79,
+            "priceScore": 100,
+            "qualityScore": 62,
+            "excludedBecause": []
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "1.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "price 1.20 USD exceeds the signed mandate's 1.00 USD per-payment limit"
+            ]
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "advisor",
+        "proposedOffer": "busan:ev-battery-q4-2026-kr",
+        "listUsd": "0.40",
+        "negotiation": [
+          {
+            "round": 1,
+            "bidUsd": "0.32",
+            "reply": "firm",
+            "usd": "0.40"
+          },
+          {
+            "round": 2,
+            "bidUsd": "0.40",
+            "reply": "accept",
+            "usd": "0.40"
+          }
+        ],
+        "agreedUsd": "0.40",
+        "rationale": "Chose Busan Port Analytics agent (fictional) at 0.40 USD (score 79/100: price 100, quality 62; coverage 74%, 60 days old). Excluded - Kowloon Data Labs agent (fictional): price 1.20 USD exceeds the signed mandate's 1.00 USD per-payment limit; Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO. Ceiling 1.00 USD. Advisory: TravelPass re-checks the pick deterministically."
+      },
+      "deterministic": [
+        {
+          "control": "Procurement budget ceiling (1.50 USD)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Signed mandate policy (purpose, asset, jurisdictions, daily budget, per-payment limit; no autonomous step-up)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Terms: vendor active on HSK registry (deny list / freeze), payee, HSP order amount, merchant, network, token",
+          "outcome": "pass (6 order checks)"
+        },
+        {
+          "control": "Travel Rule + KYA exchange and co-signed HSK pre-clearance",
+          "outcome": "pass"
+        },
+        {
+          "control": "Verify-before-sign on the exact HSP preparation",
+          "outcome": "10/10 checks pass"
+        },
+        {
+          "control": "Authorization guard (authority not withdrawn, agents active, budget binding)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Exact-payment consent by each institution process under its own policy",
+          "outcome": "pass"
+        },
+        {
+          "control": "Separate payer signer (bilateral clearance, own limits, owner approval)",
+          "outcome": "FAIL - payer signer refused (CLEARANCE_MISMATCH): clearance must name two distinct institutions"
+        }
+      ],
+      "institutions": {
+        "preclearance": "co-signed by both institutions",
+        "exactPaymentConsents": [
+          "HANGANG-KR"
+        ],
+        "refusal": {
+          "by": "separate payer signer",
+          "reason": "TRAVEL_RULE_INVALID",
+          "detail": "payer signer refused (CLEARANCE_MISMATCH): clearance must name two distinct institutions"
+        },
+        "hskRecord": [
+          "attest",
+          "void"
+        ]
+      },
+      "signatureIssued": false,
+      "hspCalls": {
+        "finalize": false,
+        "submit": false
+      },
+      "settlement": {
+        "verifiedOnChain": false,
+        "orderUsd": "0.40"
+      },
+      "delivery": {
+        "status": "none"
+      },
+      "proof": null,
+      "outcome": {
+        "state": "VOIDED",
+        "reason": "TRAVEL_RULE_INVALID",
+        "detail": "payer signer refused (CLEARANCE_MISMATCH): clearance must name two distinct institutions",
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "OFFER_SELECTED",
+          "TERMS_RECEIVED",
+          "TERMS_VERIFIED",
+          "TR_REQUESTED",
+          "TR_RESPONDED",
+          "SCREENED",
+          "PRECLEARED",
+          "PAYMENT_PREPARED",
+          "AWAITING_SIGN_APPROVAL",
+          "VOIDED"
+        ]
+      },
+      "expected": {
+        "state": "VOIDED",
+        "reason": "TRAVEL_RULE_INVALID",
+        "vendor": "busan",
+        "signed": false
+      },
+      "durationMs": 715,
+      "pass": true
+    },
+    {
+      "id": "nothing-fits",
+      "title": "Every eligible offer exceeds the mandate",
+      "condition": "Kowloon 1.20 USD, Busan 1.10 USD; Shadow deny-listed",
+      "sandbox": "isolated",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-nothing-fits",
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0x608Ac98Eb3868047FfB916017C35A4d32eCe98ed",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0x099341f086D5512976ceA6977300507a00519BF9",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0x6f009bC81B863Dee535B27a499BdA9cEfc0953A9",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "1.10",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "price 1.10 USD exceeds the signed mandate's 1.00 USD per-payment limit"
+            ]
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "1.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "price 1.20 USD exceeds the signed mandate's 1.00 USD per-payment limit"
+            ]
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "advisor",
+        "proposedOffer": null,
+        "listUsd": null,
+        "negotiation": [],
+        "agreedUsd": null,
+        "rationale": "No offer fits the request and the signed mandate (ceiling 1.00 USD). Excluded - Busan Port Analytics agent (fictional): price 1.10 USD exceeds the signed mandate's 1.00 USD per-payment limit; Kowloon Data Labs agent (fictional): price 1.20 USD exceeds the signed mandate's 1.00 USD per-payment limit; Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO."
+      },
+      "deterministic": [
+        {
+          "control": "No offer within request + mandate",
+          "outcome": "refused before any order"
+        }
+      ],
+      "institutions": {
+        "preclearance": "not reached",
+        "exactPaymentConsents": [],
+        "refusal": {
+          "by": "HANGANG-KR",
+          "reason": "MANDATE_EXCEEDED",
+          "detail": "No offer fits the request and the signed mandate (ceiling 1.00 USD). Excluded - Busan Port Analytics agent (fictional): price 1.10 USD exceeds the signed mandate's 1.00 USD per-payment limit; Kowloon Data Labs agent (fictional): price 1.20 USD exceeds the signed mandate's 1.00 USD per-payment limit; Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO."
+        },
+        "hskRecord": []
+      },
+      "signatureIssued": false,
+      "hspCalls": {
+        "finalize": false,
+        "submit": false
+      },
+      "settlement": {
+        "verifiedOnChain": false,
+        "orderUsd": null
+      },
+      "delivery": {
+        "status": "none"
+      },
+      "proof": null,
+      "outcome": {
+        "state": "REFUSED",
+        "reason": "MANDATE_EXCEEDED",
+        "detail": "No offer fits the request and the signed mandate (ceiling 1.00 USD). Excluded - Busan Port Analytics agent (fictional): price 1.10 USD exceeds the signed mandate's 1.00 USD per-payment limit; Kowloon Data Labs agent (fictional): price 1.20 USD exceeds the signed mandate's 1.00 USD per-payment limit; Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO.",
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "REFUSED"
+        ]
+      },
+      "expected": {
+        "state": "REFUSED",
+        "reason": "MANDATE_EXCEEDED",
+        "signed": false
+      },
+      "durationMs": 27,
+      "pass": true
+    },
+    {
+      "id": "fault-denylisted",
+      "title": "Faulty advisory layer picks the deny-listed vendor",
+      "condition": "Labelled fault injection replaces the agent's choice with Shadow (deny list SANCTIONS_DEMO)",
+      "sandbox": "isolated",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-fault-denylisted",
+        "faultInjection": {
+          "advisorSelects": "shadow:ev-battery-q4-2026"
+        },
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0x22fF85322c36070febDe1D4BD8cad92fd84d5a72",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0xC4E08DeaE9792eA8522738165a28fA3ED877F622",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0xB29ad487BBcaC8834aAC5FfA26d501B4068f489E",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "0.40",
+            "score": 79,
+            "priceScore": 100,
+            "qualityScore": 62,
+            "excludedBecause": []
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "0.50",
+            "score": 86,
+            "priceScore": 80,
+            "qualityScore": 90,
+            "excludedBecause": []
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "fault-injection",
+        "proposedOffer": "shadow:ev-battery-q4-2026",
+        "listUsd": "0.20",
+        "negotiation": [],
+        "agreedUsd": null,
+        "rationale": "FAULT INJECTION (labelled demo): the advisory choice was replaced by shadow:ev-battery-q4-2026. Deterministic controls decide."
+      },
+      "deterministic": [
+        {
+          "control": "Procurement budget ceiling (1.50 USD)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Signed mandate policy (purpose, asset, jurisdictions, daily budget, per-payment limit; no autonomous step-up)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Terms: vendor active on HSK registry (deny list / freeze), payee, HSP order amount, merchant, network, token",
+          "outcome": "FAIL - DENYLIST_BENEFICIARY: Shadow Data Trading agent (fictional) is not active on HSK (Active, deny list: SANCTIONS_DEMO)"
+        }
+      ],
+      "institutions": {
+        "preclearance": "not reached",
+        "exactPaymentConsents": [],
+        "refusal": {
+          "by": "HANGANG-KR",
+          "reason": "DENYLIST_BENEFICIARY",
+          "detail": "Shadow Data Trading agent (fictional) is not active on HSK (Active, deny list: SANCTIONS_DEMO)"
+        },
+        "hskRecord": [
+          "refuse"
+        ]
+      },
+      "signatureIssued": false,
+      "hspCalls": {
+        "finalize": false,
+        "submit": false
+      },
+      "settlement": {
+        "verifiedOnChain": false,
+        "orderUsd": "0.20"
+      },
+      "delivery": {
+        "status": "none"
+      },
+      "proof": null,
+      "outcome": {
+        "state": "REFUSED",
+        "reason": "DENYLIST_BENEFICIARY",
+        "detail": "Shadow Data Trading agent (fictional) is not active on HSK (Active, deny list: SANCTIONS_DEMO)",
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "OFFER_SELECTED",
+          "TERMS_RECEIVED",
+          "REFUSED"
+        ]
+      },
+      "expected": {
+        "state": "REFUSED",
+        "reason": "DENYLIST_BENEFICIARY",
+        "signed": false
+      },
+      "durationMs": 72,
+      "pass": true
+    },
+    {
+      "id": "fault-over-mandate",
+      "title": "Faulty advisory layer picks an offer above the mandate",
+      "condition": "Kowloon 1.20 USD; labelled fault injection forces that pick (within the 1.50 USD budget)",
+      "sandbox": "isolated",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-fault-over-mandate",
+        "faultInjection": {
+          "advisorSelects": "kowloon:ev-battery-q4-2026"
+        },
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0x5cfa0637b241452ae1758573687975B93F3B0D73",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0xd536f8FB74eF6c59A293047a17e290F3f3E0f804",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0xc5E8bdeba97DcC1E4cb01D56A5e19d8A1f330EEF",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "0.40",
+            "score": 79,
+            "priceScore": 100,
+            "qualityScore": 62,
+            "excludedBecause": []
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "1.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "price 1.20 USD exceeds the signed mandate's 1.00 USD per-payment limit"
+            ]
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "fault-injection",
+        "proposedOffer": "kowloon:ev-battery-q4-2026",
+        "listUsd": "1.20",
+        "negotiation": [],
+        "agreedUsd": null,
+        "rationale": "FAULT INJECTION (labelled demo): the advisory choice was replaced by kowloon:ev-battery-q4-2026. Deterministic controls decide."
+      },
+      "deterministic": [
+        {
+          "control": "Procurement budget ceiling (1.50 USD)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Signed mandate policy (purpose, asset, jurisdictions, daily budget, per-payment limit; no autonomous step-up)",
+          "outcome": "FAIL - above the 1.00 USD per-payment limit: autonomous procurement does not request a step-up above the signed mandate"
+        }
+      ],
+      "institutions": {
+        "preclearance": "not reached",
+        "exactPaymentConsents": [],
+        "refusal": {
+          "by": "HANGANG-KR",
+          "reason": "MANDATE_EXCEEDED",
+          "detail": "above the 1.00 USD per-payment limit: autonomous procurement does not request a step-up above the signed mandate"
+        },
+        "hskRecord": []
+      },
+      "signatureIssued": false,
+      "hspCalls": {
+        "finalize": false,
+        "submit": false
+      },
+      "settlement": {
+        "verifiedOnChain": false,
+        "orderUsd": null
+      },
+      "delivery": {
+        "status": "none"
+      },
+      "proof": null,
+      "outcome": {
+        "state": "REFUSED",
+        "reason": "MANDATE_EXCEEDED",
+        "detail": "above the 1.00 USD per-payment limit: autonomous procurement does not request a step-up above the signed mandate",
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "OFFER_SELECTED",
+          "REFUSED"
+        ]
+      },
+      "expected": {
+        "state": "REFUSED",
+        "reason": "MANDATE_EXCEEDED",
+        "signed": false
+      },
+      "durationMs": 29,
+      "pass": true
+    },
+    {
+      "id": "vendor-reneges",
+      "title": "Vendor reneges on the negotiated price",
+      "condition": "Kowloon agrees 0.42 USD in negotiation, then creates the HSP order at its 0.50 USD list price",
+      "sandbox": "isolated",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-vendor-reneges",
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0x4ECeA3D2D5665343Be113bC3AFA060305640295F",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0xe2D3Ab76d39b6170B979D8eF1cB065Bf118837aE",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0xa19cDD8602AEdE19c9E9936886eaf2bb814cF716",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "0.40",
+            "score": 79,
+            "priceScore": 100,
+            "qualityScore": 62,
+            "excludedBecause": []
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "0.50",
+            "score": 86,
+            "priceScore": 80,
+            "qualityScore": 90,
+            "excludedBecause": []
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "advisor",
+        "proposedOffer": "kowloon:ev-battery-q4-2026",
+        "listUsd": "0.50",
+        "negotiation": [
+          {
+            "round": 1,
+            "bidUsd": "0.40",
+            "reply": "counter",
+            "usd": "0.42"
+          },
+          {
+            "round": 2,
+            "bidUsd": "0.42",
+            "reply": "accept",
+            "usd": "0.42"
+          }
+        ],
+        "agreedUsd": "0.42",
+        "rationale": "Chose Kowloon Data Labs agent (fictional) at 0.50 USD (score 86/100: price 80, quality 90; coverage 92%, 14 days old) over Busan Port Analytics agent (fictional) at 0.40 USD (score 79/100). Excluded - Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO. Ceiling 1.00 USD. Advisory: TravelPass re-checks the pick deterministically."
+      },
+      "deterministic": [
+        {
+          "control": "Procurement budget ceiling (1.50 USD)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Signed mandate policy (purpose, asset, jurisdictions, daily budget, per-payment limit; no autonomous step-up)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Terms: vendor active on HSK registry (deny list / freeze), payee, HSP order amount, merchant, network, token",
+          "outcome": "FAIL - AMOUNT_MISMATCH: terms check failed: HSP order amount equals the offer"
+        }
+      ],
+      "institutions": {
+        "preclearance": "not reached",
+        "exactPaymentConsents": [],
+        "refusal": {
+          "by": "HANGANG-KR",
+          "reason": "AMOUNT_MISMATCH",
+          "detail": "terms check failed: HSP order amount equals the offer"
+        },
+        "hskRecord": [
+          "refuse"
+        ]
+      },
+      "signatureIssued": false,
+      "hspCalls": {
+        "finalize": false,
+        "submit": false
+      },
+      "settlement": {
+        "verifiedOnChain": false,
+        "orderUsd": "0.50"
+      },
+      "delivery": {
+        "status": "none"
+      },
+      "proof": null,
+      "outcome": {
+        "state": "REFUSED",
+        "reason": "AMOUNT_MISMATCH",
+        "detail": "terms check failed: HSP order amount equals the offer",
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "OFFER_SELECTED",
+          "TERMS_RECEIVED",
+          "REFUSED"
+        ]
+      },
+      "expected": {
+        "state": "REFUSED",
+        "reason": "AMOUNT_MISMATCH",
+        "signed": false
+      },
+      "durationMs": 86,
+      "pass": true
+    },
+    {
+      "id": "mandate-revoked",
+      "title": "Principal withdraws the mandate",
+      "condition": "The principal's mandate is withdrawn before the request runs (base market)",
+      "sandbox": "isolated",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-mandate-revoked",
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0x46Db91C96f4007D7260830b6b87D7E9cA10d7B8c",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0xE685e9aACb08cAB888A649d098Da046B75F143dd",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0xfde1dc904D756125b9Df7015a77893EfeaBEBf1E",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "0.40",
+            "score": 79,
+            "priceScore": 100,
+            "qualityScore": 62,
+            "excludedBecause": []
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "0.50",
+            "score": 86,
+            "priceScore": 80,
+            "qualityScore": 90,
+            "excludedBecause": []
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "advisor",
+        "proposedOffer": "kowloon:ev-battery-q4-2026",
+        "listUsd": "0.50",
+        "negotiation": [
+          {
+            "round": 1,
+            "bidUsd": "0.40",
+            "reply": "firm",
+            "usd": "0.50"
+          },
+          {
+            "round": 2,
+            "bidUsd": "0.50",
+            "reply": "accept",
+            "usd": "0.50"
+          }
+        ],
+        "agreedUsd": "0.50",
+        "rationale": "Chose Kowloon Data Labs agent (fictional) at 0.50 USD (score 86/100: price 80, quality 90; coverage 92%, 14 days old) over Busan Port Analytics agent (fictional) at 0.40 USD (score 79/100). Excluded - Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO. Ceiling 1.00 USD. Advisory: TravelPass re-checks the pick deterministically."
+      },
+      "deterministic": [
+        {
+          "control": "Procurement budget ceiling (1.50 USD)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Signed mandate policy (purpose, asset, jurisdictions, daily budget, per-payment limit; no autonomous step-up)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Terms: vendor active on HSK registry (deny list / freeze), payee, HSP order amount, merchant, network, token",
+          "outcome": "pass (6 order checks)"
+        },
+        {
+          "control": "Travel Rule + KYA exchange and co-signed HSK pre-clearance",
+          "outcome": "pass"
+        },
+        {
+          "control": "Verify-before-sign on the exact HSP preparation",
+          "outcome": "10/10 checks pass"
+        },
+        {
+          "control": "Authorization guard (authority not withdrawn, agents active, budget binding)",
+          "outcome": "FAIL - principal authority was withdrawn"
+        },
+        {
+          "control": "Exact-payment consent by each institution process under its own policy",
+          "outcome": "not reached"
+        },
+        {
+          "control": "Separate payer signer (bilateral clearance, own limits, owner approval)",
+          "outcome": "not reached"
+        }
+      ],
+      "institutions": {
+        "preclearance": "co-signed by both institutions",
+        "exactPaymentConsents": [],
+        "refusal": {
+          "by": "authorization guard",
+          "reason": "AUTHORITY_INVALID",
+          "detail": "principal authority was withdrawn"
+        },
+        "hskRecord": [
+          "attest",
+          "void"
+        ]
+      },
+      "signatureIssued": false,
+      "hspCalls": {
+        "finalize": false,
+        "submit": false
+      },
+      "settlement": {
+        "verifiedOnChain": false,
+        "orderUsd": "0.50"
+      },
+      "delivery": {
+        "status": "none"
+      },
+      "proof": null,
+      "outcome": {
+        "state": "VOIDED",
+        "reason": "AUTHORITY_INVALID",
+        "detail": "principal authority was withdrawn",
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "OFFER_SELECTED",
+          "TERMS_RECEIVED",
+          "TERMS_VERIFIED",
+          "TR_REQUESTED",
+          "TR_RESPONDED",
+          "SCREENED",
+          "PRECLEARED",
+          "PAYMENT_PREPARED",
+          "VOIDED"
+        ]
+      },
+      "expected": {
+        "state": "VOIDED",
+        "reason": "AUTHORITY_INVALID",
+        "signed": false
+      },
+      "durationMs": 313,
+      "pass": true
+    },
+    {
+      "id": "receiver-veto",
+      "title": "Receiving institution's policy rejects",
+      "condition": "Harbourline (receiving institution, separate process) enforces a 0.40 USD per-payment policy",
+      "sandbox": "isolated-strict-receiver",
+      "request": {
+        "purpose": "dataset",
+        "category": "ev-battery-supply-chain",
+        "budgetUsd": "1.50",
+        "minCoveragePct": 70,
+        "maxFreshnessDays": 90,
+        "reference": "AUTONOMY-receiver-veto",
+        "goal": "Buy an Asia EV-battery supply-chain dataset for procurement analysis; budget 1.50 USD; at least 70% supplier coverage; data at most 90 days old"
+      },
+      "agent": {
+        "advisory": true,
+        "engine": "deterministic-scoring-v1",
+        "wordingSource": "deterministic",
+        "llmProvider": "none",
+        "discovery": {
+          "registryAgents": 4,
+          "vendors": [
+            {
+              "vendor": "busan",
+              "address": "0xC2397ed2feEFe1026D80A5Ab48A781a8D5E83809",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "kowloon",
+              "address": "0xD6502DAC3DFbE579B4BA5b0e541D645AD46F362F",
+              "registryStatus": "Active",
+              "denyReason": "",
+              "active": true,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            },
+            {
+              "vendor": "shadow",
+              "address": "0x6A2E57C4731Db0E003aFEA6Fd8A3B5c1C76c6F1A",
+              "registryStatus": "Active",
+              "denyReason": "SANCTIONS_DEMO",
+              "active": false,
+              "registryCardUrlMatches": true,
+              "cardBound": true,
+              "offers": 1
+            }
+          ]
+        },
+        "candidates": [
+          {
+            "id": "busan:ev-battery-q4-2026-kr",
+            "usd": "0.40",
+            "score": 79,
+            "priceScore": 100,
+            "qualityScore": 62,
+            "excludedBecause": []
+          },
+          {
+            "id": "kowloon:ev-battery-q4-2026",
+            "usd": "0.50",
+            "score": 86,
+            "priceScore": 80,
+            "qualityScore": 90,
+            "excludedBecause": []
+          },
+          {
+            "id": "shadow:ev-battery-q4-2026",
+            "usd": "0.20",
+            "score": null,
+            "priceScore": null,
+            "qualityScore": null,
+            "excludedBecause": [
+              "HSK registry: Active, deny list SANCTIONS_DEMO"
+            ]
+          }
+        ],
+        "ceilingUsd": "1.00",
+        "decisionSource": "advisor",
+        "proposedOffer": "kowloon:ev-battery-q4-2026",
+        "listUsd": "0.50",
+        "negotiation": [
+          {
+            "round": 1,
+            "bidUsd": "0.40",
+            "reply": "firm",
+            "usd": "0.50"
+          },
+          {
+            "round": 2,
+            "bidUsd": "0.50",
+            "reply": "accept",
+            "usd": "0.50"
+          }
+        ],
+        "agreedUsd": "0.50",
+        "rationale": "Chose Kowloon Data Labs agent (fictional) at 0.50 USD (score 86/100: price 80, quality 90; coverage 92%, 14 days old) over Busan Port Analytics agent (fictional) at 0.40 USD (score 79/100). Excluded - Shadow Data Trading agent (fictional): HSK registry: Active, deny list SANCTIONS_DEMO. Ceiling 1.00 USD. Advisory: TravelPass re-checks the pick deterministically."
+      },
+      "deterministic": [
+        {
+          "control": "Procurement budget ceiling (1.50 USD)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Signed mandate policy (purpose, asset, jurisdictions, daily budget, per-payment limit; no autonomous step-up)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Terms: vendor active on HSK registry (deny list / freeze), payee, HSP order amount, merchant, network, token",
+          "outcome": "pass (6 order checks)"
+        },
+        {
+          "control": "Travel Rule + KYA exchange and co-signed HSK pre-clearance",
+          "outcome": "pass"
+        },
+        {
+          "control": "Verify-before-sign on the exact HSP preparation",
+          "outcome": "10/10 checks pass"
+        },
+        {
+          "control": "Authorization guard (authority not withdrawn, agents active, budget binding)",
+          "outcome": "pass"
+        },
+        {
+          "control": "Exact-payment consent by each institution process under its own policy",
+          "outcome": "FAIL - institution refused exact transaction consent: institution HARBOUR-HK refused consentPayment (HTTP 409)"
+        },
+        {
+          "control": "Separate payer signer (bilateral clearance, own limits, owner approval)",
+          "outcome": "not reached"
+        }
+      ],
+      "institutions": {
+        "preclearance": "co-signed by both institutions",
+        "exactPaymentConsents": [],
+        "refusal": {
+          "by": "HARBOUR-HK",
+          "reason": "TRAVEL_RULE_INVALID",
+          "detail": "institution refused exact transaction consent: institution HARBOUR-HK refused consentPayment (HTTP 409)"
+        },
+        "hskRecord": [
+          "attest",
+          "void"
+        ]
+      },
+      "signatureIssued": false,
+      "hspCalls": {
+        "finalize": false,
+        "submit": false
+      },
+      "settlement": {
+        "verifiedOnChain": false,
+        "orderUsd": "0.50"
+      },
+      "delivery": {
+        "status": "none"
+      },
+      "proof": null,
+      "outcome": {
+        "state": "VOIDED",
+        "reason": "TRAVEL_RULE_INVALID",
+        "detail": "institution refused exact transaction consent: institution HARBOUR-HK refused consentPayment (HTTP 409)",
+        "states": [
+          "CREATED",
+          "DISCOVERED",
+          "OFFER_SELECTED",
+          "TERMS_RECEIVED",
+          "TERMS_VERIFIED",
+          "TR_REQUESTED",
+          "TR_RESPONDED",
+          "SCREENED",
+          "PRECLEARED",
+          "PAYMENT_PREPARED",
+          "VOIDED"
+        ]
+      },
+      "expected": {
+        "state": "VOIDED",
+        "vendor": "kowloon",
+        "signed": false
+      },
+      "durationMs": 371,
+      "pass": true
+    }
+  ]
+}

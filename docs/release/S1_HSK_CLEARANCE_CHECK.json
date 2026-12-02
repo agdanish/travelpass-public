@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-11-27T02:13:14.555Z",
+  "scope": "Public HSK testnet attestation calldata and registered signers at clearance block; no assertion about off-chain mandate, payment consent, HSP status or actual legal identity.",
+  "flowId": "01a2187d-e578-79eb-9494-c81139efbca9",
+  "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3",
+  "transactionHash": "0x19326a2f43afc588446608a6b99919a40bcc0aafc3b8554b0ed855cf568ecde0",
+  "blockNumber": "36260292",
+  "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+  "registry": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+  "originatorInstitution": "HANGANG-KR",
+  "beneficiaryInstitution": "HARBOUR-HK",
+  "originatorRecovered": "0x820a2e19982c2811F459343d4Ee19502E3F7001b",
+  "beneficiaryRecovered": "0x0aA17e6081Ba1A254c884381797e5227a803235d",
+  "digest": "0xc8d54c55e5c3a9e4dd4d094cbacd6ad54a6f469315e9826fae6e0addd0f17040",
+  "checks": {
+    "receiptSuccess": true,
+    "ledgerDigest": true,
+    "originatorSigner": true,
+    "beneficiarySigner": true,
+    "institutionsActive": true
+  }
+}

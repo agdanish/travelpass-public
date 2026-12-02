@@ -1,0 +1,2939 @@
+{
+  "schema": "travelpass/evidence-manifest/v1",
+  "productSentence": "AI proposes. Institutions authorize. Wallets sign. HSP settles. TravelPass proves.",
+  "updatedAt": "2026-12-02",
+  "items": [
+    {
+      "id": "E01",
+      "group": "propose",
+      "title": "AI-Assisted Procurement",
+      "titleKo": "AI \ubcf4\uc870 \uc870\ub2ec",
+      "claim": "An AI agent turns a procurement objective into a bounded proposal; it can never sign, pay, approve or choose a payee.",
+      "claimKo": "AI \uc5d0\uc774\uc804\ud2b8\ub294 \uc870\ub2ec \ubaa9\ud45c\ub97c \ud55c\ub3c4 \uc548\uc758 \uc81c\uc548\uc73c\ub85c \ubc14\uafc0 \ubfd0, \uc11c\uba85\u00b7\uc9c0\uae09\u00b7\uc2b9\uc778\u00b7\uc218\ucde8\uc778 \uc120\ud0dd\uc740 \ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e01-tests",
+          "label": "Bounded, advisory AI tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "e467149",
+          "executedAt": "2026-11-30",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Unit 420/420 at e467149, including the hostile-AI and objective-interpretation tests: a model proposal is schema-checked and clamped to the signed mandate.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied.",
+            "The deterministic parser and recorded fixtures stand in for a model; no model has executed in these tests."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Hostile AI tests",
+              "href": "packages/ai/test/hostile-ai.test.ts"
+            },
+            {
+              "label": "Objective tests",
+              "href": "packages/ai/test/objective.test.ts"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e01-gemini-run",
+          "label": "Hosted model, two runs (Gemini)",
+          "slot": "standing",
+          "ingest": null,
+          "class": "model-execution",
+          "status": "verified",
+          "releaseCommit": "009ccf2",
+          "executedAt": "2026-11-30T00:51:25.991Z",
+          "environment": "Google Gemini API, free tier (hosted)",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": "41b61e3b72a580401c0be795a7c9975c481b47855034e2a6396deaf42f3a9771",
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Model-influenced supplier selection and deterministic refusal, offline: in both runs the model's validated answer set the priority in all three scenarios (A cost, B quality, C outside the mandate); the production supplier engine (evaluateSuppliers) chose the offer and the mandate policy (evaluatePolicy) decided the authorization.",
+          "limitations": [
+            "Offline scenarios: no payment is executed; the catalogue and institutions are fictional.",
+            "The live payment flow uses the model only to reword explanations; the model cannot sign, pay, approve, change the payee or override an institution.",
+            "Verified for model-influenced selection and deterministic refusal (offline), not for AI inside a live payment."
+          ],
+          "links": [
+            {
+              "label": "Scenario evidence",
+              "href": "docs/release/AI_SCENARIOS_GEMINI_RUN.json"
+            }
+          ],
+          "modelRun": {
+            "source": "docs/release/AI_SCENARIOS_GEMINI_RUN.json",
+            "providerLabel": "Gemini",
+            "provider": "gemini",
+            "model": "gemini-3.5-flash-lite",
+            "modelExecuted": true,
+            "runs": 2,
+            "scenarios": [
+              {
+                "id": "A",
+                "title": "Cost optimization",
+                "source": "llm",
+                "priority": "cost",
+                "selectedOfferId": "busan:ev-battery-q4-2026-kr",
+                "usd": "0.40",
+                "authorization": "eligible for institutional clearance"
+              },
+              {
+                "id": "B",
+                "title": "Quality and freshness first",
+                "source": "llm",
+                "priority": "quality",
+                "selectedOfferId": "kowloon:ev-battery-q4-2026",
+                "usd": "0.50",
+                "authorization": "eligible for institutional clearance"
+              },
+              {
+                "id": "C",
+                "title": "Outside the delegated mandate",
+                "source": "llm",
+                "priority": "balanced",
+                "selectedOfferId": null,
+                "usd": null,
+                "authorization": "refused: MANDATE_EXCEEDED"
+              }
+            ]
+          }
+        },
+        {
+          "key": "e01-local-model-run",
+          "label": "Local open-weights model (Qwen2.5-3B-Instruct, CPU)",
+          "slot": "standing",
+          "ingest": null,
+          "class": "model-execution",
+          "status": "verified",
+          "releaseCommit": "a8f72c0",
+          "executedAt": "2026-11-30T00:46:41.508Z",
+          "environment": "Local OpenAI-compatible server on the container CPU",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": "0879c4c278c02993e62f86f0e8bee086d4423d8317a6605689905cbf7c7a7e99",
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "The same three scenarios with a local open-weights model reached the same decisions in both runs of that model.",
+          "limitations": [
+            "Offline scenarios: no payment is executed; the catalogue and institutions are fictional.",
+            "The live payment flow uses the model only to reword explanations; the model cannot sign, pay, approve, change the payee or override an institution.",
+            "Verified for model-influenced selection and deterministic refusal (offline), not for AI inside a live payment."
+          ],
+          "links": [
+            {
+              "label": "Scenario evidence",
+              "href": "docs/release/AI_SCENARIOS_LOCAL_MODEL_RUN.json"
+            }
+          ],
+          "modelRun": {
+            "source": "docs/release/AI_SCENARIOS_LOCAL_MODEL_RUN.json",
+            "providerLabel": "Qwen2.5-3B-Instruct Q4_K_M (local, CPU)",
+            "provider": "openai-compatible",
+            "model": "qwen2.5-3b-instruct-q4_k_m",
+            "modelExecuted": true,
+            "runs": 2,
+            "scenarios": [
+              {
+                "id": "A",
+                "title": "Cost optimization",
+                "source": "llm",
+                "priority": "cost",
+                "selectedOfferId": "busan:ev-battery-q4-2026-kr",
+                "usd": "0.40",
+                "authorization": "eligible for institutional clearance"
+              },
+              {
+                "id": "B",
+                "title": "Quality and freshness first",
+                "source": "llm",
+                "priority": "quality",
+                "selectedOfferId": "kowloon:ev-battery-q4-2026",
+                "usd": "0.50",
+                "authorization": "eligible for institutional clearance"
+              },
+              {
+                "id": "C",
+                "title": "Outside the delegated mandate",
+                "source": "llm",
+                "priority": "balanced",
+                "selectedOfferId": null,
+                "usd": null,
+                "authorization": "refused: MANDATE_EXCEEDED"
+              }
+            ]
+          }
+        },
+        {
+          "key": "e01-deterministic",
+          "label": "Deterministic run, no model",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "a8f72c0",
+          "executedAt": "2026-11-30T00:45:44.126Z",
+          "environment": "Local pipeline with the keyword parser and no model",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": "96719ab2dce49bce221bb53d8274022c7d43a1150f304ccaa0371764e2a6ece2",
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "The same pipeline without any model (modelExecuted false) gives the same three decisions: the authorization never depends on the model.",
+          "limitations": [
+            "Not a model run: modelExecuted is false (keyword parser).",
+            "Offline scenarios: no payment is executed; the catalogue and institutions are fictional.",
+            "The live payment flow uses the model only to reword explanations; the model cannot sign, pay, approve, change the payee or override an institution."
+          ],
+          "links": [
+            {
+              "label": "Scenario evidence",
+              "href": "docs/release/AI_SCENARIOS_DETERMINISTIC.json"
+            }
+          ],
+          "modelRun": {
+            "source": "docs/release/AI_SCENARIOS_DETERMINISTIC.json",
+            "providerLabel": "Deterministic parser (no model)",
+            "provider": "none",
+            "model": null,
+            "modelExecuted": false,
+            "runs": 1,
+            "scenarios": [
+              {
+                "id": "A",
+                "title": "Cost optimization",
+                "source": "deterministic",
+                "priority": "cost",
+                "selectedOfferId": "busan:ev-battery-q4-2026-kr",
+                "usd": "0.40",
+                "authorization": "eligible for institutional clearance"
+              },
+              {
+                "id": "B",
+                "title": "Quality and freshness first",
+                "source": "deterministic",
+                "priority": "quality",
+                "selectedOfferId": "kowloon:ev-battery-q4-2026",
+                "usd": "0.50",
+                "authorization": "eligible for institutional clearance"
+              },
+              {
+                "id": "C",
+                "title": "Outside the delegated mandate",
+                "source": "deterministic",
+                "priority": "balanced",
+                "selectedOfferId": null,
+                "usd": null,
+                "authorization": "refused: MANDATE_EXCEEDED"
+              }
+            ]
+          }
+        },
+        {
+          "key": "e01-live-payment-model",
+          "label": "Model inside a live payment flow",
+          "slot": "current-release",
+          "ingest": null,
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:29:12Z",
+          "environment": "Owner-run live flow on the final release with a configured model",
+          "network": null,
+          "chainId": 133,
+          "flowId": "01a235df-635e-777f-91d7-279462df695e",
+          "recordId": "0x2ad2cd836d2788bd5567b59cb6b5134e3101f8cd8ae85221a4bf39c63d6eaab8",
+          "hspStatus": "payment-safe",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0x1a9b91d44f4f3bb2bb69d5b49c82328d6f7bdcda999a74a96d102dfb8418e32c",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0x9c293960e5b1d933e955bd6062744c19475e3fa8b5ec6fa33a7283831950fd65",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0x5a480dd98c9548ddc549d14422f904f4ad439d7026fd902bc5c0871af51cac35",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "d23096ed5b71581a77ac55d333a3c8475778d8f96beaa13c4ccf10f5355183cb",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 2,
+            "unexplained": 0
+          },
+          "verificationScope": "A live HSP payment whose supplier selection used a genuine model interpretation (Gemini gemini-3.5-flash-lite, provider response id recorded) of a natural-language objective, through every institutional and signer guard.",
+          "limitations": [
+            "The model chose the same supplier the default weights pick for this objective: the run shows the model driving a live payment through the guards, not the model changing the outcome (that is shown by the scenario runs above).",
+            "The spending audit counts both payments of this signer on 2 Dec (S1 and this one): 2 matched, 0 unexplained.",
+            "The mainnet S1 payment (E09) was AI-driven in the same way.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Model run record (objective, response id, raw-answer hash, scoring)",
+              "href": "docs/proof/live-2026-12-02/ai-procure-testnet.json"
+            },
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/testnet-ai-bundle.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "group": "propose",
+      "title": "Vendor Selection and Signed Vendor Order",
+      "titleKo": "\uacf5\uae09\uc790 \uc120\ud0dd\uacfc \uc11c\uba85\ub41c \uacf5\uae09\uc790 \uc8fc\ubb38",
+      "claim": "The buyer selects a vendor, and a separate vendor process signs its offer and order, with the price set by the vendor.",
+      "claimKo": "\uad6c\ub9e4\uc790\uac00 \uacf5\uae09\uc790\ub97c \uc120\ud0dd\ud558\uace0, \ubd84\ub9ac\ub41c \uacf5\uae09\uc790 \ud504\ub85c\uc138\uc2a4\uac00 \uac00\uaca9\uc744 \uc815\ud574 \uc81c\uc548\uacfc \uc8fc\ubb38\uc5d0 \uc11c\uba85\ud569\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e02-tests",
+          "label": "Vendor boundary and order-replay tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped. Covers the separate vendor signing process (F7) and durable vendor-order replay tracking.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Vendor boundary tests",
+              "href": "test/integration/vendor-boundary.test.ts"
+            },
+            {
+              "label": "Vendor order replay tests",
+              "href": "test/integration/vendor-order-replay.test.ts"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e02-current-release-run",
+          "label": "Current-release live run",
+          "slot": "current-release",
+          "ingest": "current-release-testnet",
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:14:12Z",
+          "environment": "Owner-run isolated topology on the final release; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a235cf-9ae0-7910-bc84-7da705cf4484",
+          "recordId": "0xd9b111fe79614e706e8df033d10712e083c8c72dcc80c7c1b2465f5888234df4",
+          "hspStatus": "settled; verified on-chain (HSP status string not recorded for this adopted run)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xed4cbc680e81f5a65eeb571787c992d0cf0e94cf2837e67ede104da37dbaa50d",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xaba71eb189bc646e05cf42bd52a63297f9fa004796ec87e4fca9951fff2eb2f3",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500101"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "The live run's signed vendor order, verified by the current-release proof bundle.",
+          "limitations": [
+            "Run with the guarded direct procedure after an HSP MCP session expiry, then adopted into the controller; the HSP status string was not recorded, the settlement is verified on-chain.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/testnet-s1-bundle.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e02-live-s3-cancellation",
+          "label": "Live manipulated-order cancellation (S3)",
+          "slot": "current-release",
+          "ingest": null,
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:24:48Z",
+          "environment": "Owner-run isolated topology on the final release (controller stage s3-testnet); no payment",
+          "network": "HSK testnet (133)",
+          "chainId": 133,
+          "flowId": "01a235db-5bcd-7a51-aee2-ded20e1c257b",
+          "recordId": null,
+          "hspStatus": "no HSP payment (cancelled before signing)",
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "A live S3 flow whose order payee differs from the vendor-signed offer, cancelled by the coordinator with reason PAYEE_MISMATCH before any clearance, signature or HSP preparation, with no payer balance movement.",
+          "limitations": [
+            "A coordinator cancellation, not an institutional veto: it left no ledger record, so the reviewed controller output (RUNS.json) is the artifact.",
+            "The controller's noHspCalls flag is false: the vendor's HSP order precedes the payee check by design. No signature, HSP payment preparation or settlement followed; the payer balance is unchanged.",
+            "Repeated on HSK mainnet with the same result and no ledger record: flow 01a2361e-cae2-78fa-be89-9965b354d273.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Controller outputs of every live run",
+              "href": "docs/proof/live-2026-12-02/RUNS.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "group": "authorize",
+      "title": "Principal-Signed Mandate",
+      "titleKo": "\ubcf8\uc778 \uc11c\uba85 \uc704\uc784",
+      "claim": "A human principal signs the mandate that bounds what the agent may buy, from whom and for how much.",
+      "claimKo": "\uc0ac\ub78c\uc778 \ubcf8\uc778\uc774 \uc5d0\uc774\uc804\ud2b8\uac00 \ubb34\uc5c7\uc744, \ub204\uad6c\uc5d0\uac8c\uc11c, \uc5bc\ub9c8\uae4c\uc9c0 \uc0b4 \uc218 \uc788\ub294\uc9c0 \uc815\ud558\ub294 \uc704\uc784\uc5d0 \uc11c\uba85\ud569\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e03-tests",
+          "label": "Authority and attestation tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Authority and attestation tests",
+              "href": "packages/core/test/authority-attestation.test.ts"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e03-s1-historical",
+          "label": "Historical S1 run (26 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "partial",
+          "releaseCommit": null,
+          "executedAt": "2026-11-26",
+          "environment": "Owner-run HSP QA payment (S1) before owner approvals existed",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a2187d-e578-79eb-9494-c81139efbca9",
+          "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3",
+          "hspStatus": "payment-safe (owner-reported)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0x946fd22886836e79f6f8014a2b3bd5fd7c4dbd5a7e28a21bbed1657fd1f37f5c",
+              "chainId": 11155111
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": "v2",
+          "integritySha256": "afa3e3e35cb0a9877a25befa601bb10f89a2973743a2703a5257ed9a5bdf91e4",
+          "proof": {
+            "assurance": "partial",
+            "checksPassed": 21,
+            "checksTotal": 21
+          },
+          "spendingAudit": null,
+          "verificationScope": "The current verifier's trusted-principal check passed within the 21/21 re-verification of the original S1 bundle (owner-run on 28 Nov at b4b930b).",
+          "limitations": [
+            "Historical: an earlier release on the superseded d9090db contracts (archived trust anchor); it does not verify the latest release.",
+            "The release commit that produced the 26 Nov run is not recorded; only the contracts' deployment commit is.",
+            "Verifier assurance is partial: the bundle predates owner approvals, so it can never be full.",
+            "The bundle is owner-held and unpublished."
+          ],
+          "links": [
+            {
+              "label": "Public S1 receipt check",
+              "href": "docs/release/S1_RECEIPT_CHECK.md"
+            },
+            {
+              "label": "Archived HSK testnet deployment used",
+              "href": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e03-current-release-run",
+          "label": "Current-release live run",
+          "slot": "current-release",
+          "ingest": "current-release-testnet",
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:14:12Z",
+          "environment": "Owner-run isolated topology on the final release; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a235cf-9ae0-7910-bc84-7da705cf4484",
+          "recordId": "0xd9b111fe79614e706e8df033d10712e083c8c72dcc80c7c1b2465f5888234df4",
+          "hspStatus": "settled; verified on-chain (HSP status string not recorded for this adopted run)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xed4cbc680e81f5a65eeb571787c992d0cf0e94cf2837e67ede104da37dbaa50d",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xaba71eb189bc646e05cf42bd52a63297f9fa004796ec87e4fca9951fff2eb2f3",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500101"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "The principal-signed mandate with the committed owner approver (F5), verified by the current-release proof bundle.",
+          "limitations": [
+            "Run with the guarded direct procedure after an HSP MCP session expiry, then adopted into the controller; the HSP status string was not recorded, the settlement is verified on-chain.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/testnet-s1-bundle.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "group": "authorize",
+      "title": "Bilateral Institutional Authorization",
+      "titleKo": "\uc591 \uae30\uad00 \uc2b9\uc778",
+      "claim": "Both the sending and the receiving institution sign a clearance of the exact payment before the payer signs.",
+      "claimKo": "\uc1a1\uae08 \uae30\uad00\uacfc \uc218\ucde8 \uae30\uad00\uc774 \ubaa8\ub450 \uc9c0\uae09\uc778 \uc11c\uba85 \uc804\uc5d0 \uc815\ud655\ud55c \uacb0\uc81c\uc5d0 \ub300\ud55c \uc2b9\uc778\uc5d0 \uc11c\uba85\ud569\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e04-r28-historical",
+          "label": "Historical live rehearsal (28 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "verified",
+          "releaseCommit": "b4c0071",
+          "executedAt": "2026-11-28",
+          "environment": "Owner host (OCI); isolated topology: coordinator without the payer key, two institution processes, payer signer behind a separate owner approval; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a22230-1a7e-7dcb-a8ed-cce08170ed71",
+          "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612",
+          "hspStatus": "payment-safe",
+          "transactions": [
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xb08e3ceff59bd1fbb3b13b4c3a3319dcf11cd2168260d8153bc9ce0c2257925b",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "The co-signed clearance was anchored on HSK testnet before the payer signed; exact-payment-consent and transaction-binding passed in the 30/30 v4 verification.",
+          "limitations": [
+            "Historical: the run predates the 29 Nov hardening (F2\u2013F8), so it does not verify the latest release.",
+            "Executed by the owner on the owner's host; the output was reviewed in session and the on-chain state confirmed read-only by the cloud session."
+          ],
+          "links": [
+            {
+              "label": "Testnet rehearsal record",
+              "href": "docs/release/TESTNET_REHEARSAL.md"
+            },
+            {
+              "label": "Validation record (live compatibility gate)",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "HSK testnet deployment used",
+              "href": "deployments/133.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e04-s1-historical",
+          "label": "Historical S1 clearance (26 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "verified",
+          "releaseCommit": null,
+          "executedAt": "2026-11-26",
+          "environment": "Owner-run HSP QA payment (S1) before owner approvals existed",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a2187d-e578-79eb-9494-c81139efbca9",
+          "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3",
+          "hspStatus": "payment-safe (owner-reported)",
+          "transactions": [
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0x19326a2f43afc588446608a6b99919a40bcc0aafc3b8554b0ed855cf568ecde0",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Public clearance verification recovered both institution signatures from the on-chain attest calldata and matched them to the registered signers at clearance block 36260292.",
+          "limitations": [
+            "Historical: an earlier release on the superseded d9090db contracts (archived trust anchor); it does not verify the latest release.",
+            "The release commit that produced the 26 Nov run is not recorded; only the contracts' deployment commit is.",
+            "Does not establish the off-chain mandate or the later exact-payment consent."
+          ],
+          "links": [
+            {
+              "label": "Public S1 receipt check",
+              "href": "docs/release/S1_RECEIPT_CHECK.md"
+            },
+            {
+              "label": "Archived HSK testnet deployment used",
+              "href": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json"
+            },
+            {
+              "label": "Clearance check output",
+              "href": "docs/release/S1_HSK_CLEARANCE_CHECK.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e04-tests",
+          "label": "Bilateral consent tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Consent tests",
+              "href": "packages/core/test/consent.test.ts"
+            },
+            {
+              "label": "Signer boundary tests",
+              "href": "test/integration/signer-boundary.test.ts"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e04-current-release-run",
+          "label": "Current-release live run",
+          "slot": "current-release",
+          "ingest": "current-release-testnet",
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:14:12Z",
+          "environment": "Owner-run isolated topology on the final release; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a235cf-9ae0-7910-bc84-7da705cf4484",
+          "recordId": "0xd9b111fe79614e706e8df033d10712e083c8c72dcc80c7c1b2465f5888234df4",
+          "hspStatus": "settled; verified on-chain (HSP status string not recorded for this adopted run)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xed4cbc680e81f5a65eeb571787c992d0cf0e94cf2837e67ede104da37dbaa50d",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xaba71eb189bc646e05cf42bd52a63297f9fa004796ec87e4fca9951fff2eb2f3",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500101"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "Both institutions' clearance and exact-payment consents on the final release.",
+          "limitations": [
+            "Run with the guarded direct procedure after an HSP MCP session expiry, then adopted into the controller; the HSP status string was not recorded, the settlement is verified on-chain.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/testnet-s1-bundle.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e04-live-s2-denylist-refusal",
+          "label": "Live regulator deny-list refusal (S2)",
+          "slot": "current-release",
+          "ingest": null,
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:20:33Z",
+          "environment": "Owner-run isolated topology on the final release (controller stage s2-testnet); no payment",
+          "network": "HSK testnet (133)",
+          "chainId": 133,
+          "flowId": "01a235d7-78ad-716b-b593-fd9749af7da2",
+          "recordId": "0x0e4a3ef31c756e3093da558f3bb2083beae013cb7a7bfe8a91a124994812e1cc",
+          "hspStatus": "no HSP payment (refused before signing)",
+          "transactions": [
+            {
+              "label": "Refusal record (DENYLIST_BENEFICIARY) on HSK testnet",
+              "kind": "other",
+              "hash": "0x3ea829eef9745078c5d1ab4d630027846f71dbb7f8fd8bcce032e910221b8267",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "A live S2 flow refused before any signature or HSP preparation with reason DENYLIST_BENEFICIARY (decision provenance: regulator intervention on the paying side), its refusal record on the HSK testnet ledger, no signer signature and no payer balance movement.",
+          "limitations": [
+            "This is the paying side applying the regulator deny-list, not the receiving-institution veto: E05 stays shown by local tests only.",
+            "The controller's noHspCalls flag is false: the vendor creates its HSP order (flow step 5) before the registry check (step 6). No payer-signer signature, HSP payment preparation or settlement followed; the signer count and the payer balance are unchanged.",
+            "Repeated on HSK mainnet: flow 01a2360b-51c3-72f6-b8c9-bbc6813505f8, refusal 0x7aa4ec4c\u202623d7 on chain 177 (entry e04-mainnet-s2-refusal).",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Controller outputs of every live run",
+              "href": "docs/proof/live-2026-12-02/RUNS.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e04-mainnet-s2-refusal",
+          "label": "Live deny-list refusal (S2) on HSK mainnet",
+          "slot": "mainnet",
+          "ingest": null,
+          "class": "hsk-mainnet",
+          "status": "verified",
+          "releaseCommit": "b02322b",
+          "executedAt": "2026-12-02T09:17:11Z",
+          "environment": "Owner-run isolated topology on HSK mainnet (controller stage s2-mainnet); no payment",
+          "network": "HSK mainnet (177)",
+          "chainId": 177,
+          "flowId": "01a2360b-51c3-72f6-b8c9-bbc6813505f8",
+          "recordId": "0xa2e874155c922fe7dd5cf89a0854e3c21c8193732199cd72a096485eec1e1d1d",
+          "hspStatus": "no HSP payment (refused before signing)",
+          "transactions": [
+            {
+              "label": "Refusal record (DENYLIST_BENEFICIARY) on HSK mainnet",
+              "kind": "other",
+              "hash": "0x7aa4ec4c3fc5cbaf375aa477dac697a80680e75fbfd6a7427471048f211d23d7",
+              "chainId": 177
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+              "chainId": 177
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+              "chainId": 177
+            }
+          ],
+          "contractsSource": "deployments/177.json",
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "HANGANG-KR, the paying side's institution, refused a payment to a deny-listed beneficiary before any signature, and anchored the refusal (reason DENYLIST_BENEFICIARY) on the HSK mainnet ledger.",
+          "limitations": [
+            "The paying side applying the regulator deny-list, not the receiving-institution veto.",
+            "The controller's noHspCalls flag is false for the reason given in e04-live-s2-denylist-refusal; no signature, HSP payment preparation or settlement followed and the payer balance is unchanged.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Ledger records on chain 177",
+              "href": "docs/proof/live-2026-12-02/ledger-check-mainnet.txt"
+            },
+            {
+              "label": "Controller outputs of every live run",
+              "href": "docs/proof/live-2026-12-02/RUNS.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "group": "authorize",
+      "title": "Receiving-Institution Veto",
+      "titleKo": "\uc218\ucde8 \uae30\uad00 \uac70\ubd80\uad8c",
+      "claim": "The receiving institution can refuse a payment, and a refusal stops it before any signature exists.",
+      "claimKo": "\uc218\ucde8 \uae30\uad00\uc740 \uacb0\uc81c\ub97c \uac70\ubd80\ud560 \uc218 \uc788\uace0, \uac70\ubd80\ud558\uba74 \uc11c\uba85\uc774 \uc0dd\uae30\uae30 \uc804\uc5d0 \uacb0\uc81c\uac00 \uba48\ucda5\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e05-tests",
+          "label": "Receiving-veto scenario tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped. The receiving-veto scenario refuses before signing in the paired comparison and the scenario suite.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied.",
+            "Live adverse runs (S2, S3) have not been executed; the veto is shown locally only."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Scenario tests",
+              "href": "test/integration/scenarios.test.ts"
+            },
+            {
+              "label": "Paired comparison report",
+              "href": "docs/release/BASELINE_COMPARISON.json"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "group": "sign",
+      "title": "Isolated Payer Signing",
+      "titleKo": "\uaca9\ub9ac\ub41c \uc9c0\uae09 \uc11c\uba85",
+      "claim": "Only a separate payer-signer process holds the payer key, and it signs only after its own checks and a separate owner approval.",
+      "claimKo": "\uc9c0\uae09\uc778 \ud0a4\ub294 \ubd84\ub9ac\ub41c \uc9c0\uae09 \uc11c\uba85 \ud504\ub85c\uc138\uc2a4\ub9cc \ubcf4\uc720\ud558\uba70, \uc790\uccb4 \uac80\uc0ac\uc640 \ubcc4\ub3c4\uc758 \uc18c\uc720\uc790 \uc2b9\uc778 \ud6c4\uc5d0\ub9cc \uc11c\uba85\ud569\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e06-r28-historical",
+          "label": "Historical live rehearsal (28 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "verified",
+          "releaseCommit": "b4c0071",
+          "executedAt": "2026-11-28",
+          "environment": "Owner host (OCI); isolated topology: coordinator without the payer key, two institution processes, payer signer behind a separate owner approval; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a22230-1a7e-7dcb-a8ed-cce08170ed71",
+          "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612",
+          "hspStatus": "payment-safe",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xbfa1b4f3f8ce416f26b51dc2b098d84808ec06571868a86288be3b002bd4d563",
+              "chainId": 11155111
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "932ac15dcd7ba263401e40649796bfd43fcbc52c7426104ae559efa4f17aedad",
+          "proof": {
+            "assurance": null,
+            "checksPassed": 30,
+            "checksTotal": 30
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "The SIGNED event recorded signer isolated-process after the owner device approved; the signer's spending audit matched 1 debit with 0 unexplained.",
+          "limitations": [
+            "Historical: the run predates the 29 Nov hardening (F2\u2013F8), so it does not verify the latest release.",
+            "Executed by the owner on the owner's host; the output was reviewed in session and the on-chain state confirmed read-only by the cloud session.",
+            "The v4 bundle is owner-held and unpublished."
+          ],
+          "links": [
+            {
+              "label": "Testnet rehearsal record",
+              "href": "docs/release/TESTNET_REHEARSAL.md"
+            },
+            {
+              "label": "Validation record (live compatibility gate)",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "HSK testnet deployment used",
+              "href": "deployments/133.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e06-tests",
+          "label": "Signer boundary and topology tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Signer boundary tests",
+              "href": "test/integration/signer-boundary.test.ts"
+            },
+            {
+              "label": "Signer topology tests",
+              "href": "services/node/test/signer-topology.test.ts"
+            },
+            {
+              "label": "Spending audit tests",
+              "href": "test/integration/spending-audit.test.ts"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e06-current-release-run",
+          "label": "Current-release live run",
+          "slot": "current-release",
+          "ingest": "current-release-testnet",
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:14:12Z",
+          "environment": "Owner-run isolated topology on the final release; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a235cf-9ae0-7910-bc84-7da705cf4484",
+          "recordId": "0xd9b111fe79614e706e8df033d10712e083c8c72dcc80c7c1b2465f5888234df4",
+          "hspStatus": "settled; verified on-chain (HSP status string not recorded for this adopted run)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xed4cbc680e81f5a65eeb571787c992d0cf0e94cf2837e67ede104da37dbaa50d",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xaba71eb189bc646e05cf42bd52a63297f9fa004796ec87e4fca9951fff2eb2f3",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500101"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "Isolated signing with signed step-up (F2) and durable exposure limits (F6) on the final release.",
+          "limitations": [
+            "Run with the guarded direct procedure after an HSP MCP session expiry, then adopted into the controller; the HSP status string was not recorded, the settlement is verified on-chain.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/testnet-s1-bundle.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "group": "settle",
+      "title": "HSP QA Payment",
+      "titleKo": "HSP QA \uacb0\uc81c",
+      "claim": "HSP settles the payment on its QA gateway, and TravelPass records the gateway's status.",
+      "claimKo": "HSP\uac00 QA \uac8c\uc774\ud2b8\uc6e8\uc774\uc5d0\uc11c \uacb0\uc81c\ub97c \uc815\uc0b0\ud558\uace0, TravelPass\ub294 \uac8c\uc774\ud2b8\uc6e8\uc774 \uc0c1\ud0dc\ub97c \uae30\ub85d\ud569\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e07-r28-historical",
+          "label": "Historical live rehearsal (28 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "verified",
+          "releaseCommit": "b4c0071",
+          "executedAt": "2026-11-28",
+          "environment": "Owner host (OCI); isolated topology: coordinator without the payer key, two institution processes, payer signer behind a separate owner approval; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a22230-1a7e-7dcb-a8ed-cce08170ed71",
+          "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612",
+          "hspStatus": "payment-safe",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xbfa1b4f3f8ce416f26b51dc2b098d84808ec06571868a86288be3b002bd4d563",
+              "chainId": 11155111
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "One HSP QA payment reached payment-safe: exactly 500051 raw USDC (0.50 USDC including the fee) on Sepolia.",
+          "limitations": [
+            "Historical: the run predates the 29 Nov hardening (F2\u2013F8), so it does not verify the latest release.",
+            "Executed by the owner on the owner's host; the output was reviewed in session and the on-chain state confirmed read-only by the cloud session.",
+            "The payment-safe status is reported by the HSP gateway; an explorer shows the transfer, not the status."
+          ],
+          "links": [
+            {
+              "label": "Testnet rehearsal record",
+              "href": "docs/release/TESTNET_REHEARSAL.md"
+            },
+            {
+              "label": "Validation record (live compatibility gate)",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "HSK testnet deployment used",
+              "href": "deployments/133.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e07-s1-historical",
+          "label": "Historical S1 payment (26 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "partial",
+          "releaseCommit": null,
+          "executedAt": "2026-11-26",
+          "environment": "Owner-run HSP QA payment (S1) before owner approvals existed",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a2187d-e578-79eb-9494-c81139efbca9",
+          "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3",
+          "hspStatus": "payment-safe (owner-reported)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0x946fd22886836e79f6f8014a2b3bd5fd7c4dbd5a7e28a21bbed1657fd1f37f5c",
+              "chainId": 11155111
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "The public Sepolia receipt shows the 500051 raw USDC transfer and AuthorizationUsed event.",
+          "limitations": [
+            "Historical: an earlier release on the superseded d9090db contracts (archived trust anchor); it does not verify the latest release.",
+            "The release commit that produced the 26 Nov run is not recorded; only the contracts' deployment commit is.",
+            "The payment-safe HSP status is owner-reported and not independently established."
+          ],
+          "links": [
+            {
+              "label": "Public S1 receipt check",
+              "href": "docs/release/S1_RECEIPT_CHECK.md"
+            },
+            {
+              "label": "Archived HSK testnet deployment used",
+              "href": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json"
+            },
+            {
+              "label": "Public Sepolia receipt",
+              "href": "docs/release/S1_SEPOLIA_RECEIPT.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e07-current-release-run",
+          "label": "Current-release live run",
+          "slot": "current-release",
+          "ingest": "current-release-testnet",
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:14:12Z",
+          "environment": "Owner-run isolated topology on the final release; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a235cf-9ae0-7910-bc84-7da705cf4484",
+          "recordId": "0xd9b111fe79614e706e8df033d10712e083c8c72dcc80c7c1b2465f5888234df4",
+          "hspStatus": "settled; verified on-chain (HSP status string not recorded for this adopted run)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xed4cbc680e81f5a65eeb571787c992d0cf0e94cf2837e67ede104da37dbaa50d",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xaba71eb189bc646e05cf42bd52a63297f9fa004796ec87e4fca9951fff2eb2f3",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500101"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "One HSP QA payment on the final release, with the gateway's status.",
+          "limitations": [
+            "Run with the guarded direct procedure after an HSP MCP session expiry, then adopted into the controller; the HSP status string was not recorded, the settlement is verified on-chain.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/testnet-s1-bundle.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "group": "settle",
+      "title": "Independent Settlement Receipt Verification",
+      "titleKo": "\uc815\uc0b0 \uc601\uc218\uc99d \ub3c5\ub9bd \uac80\uc99d",
+      "claim": "The settlement receipt is re-read independently over public RPC and bound to the exact payer, payee, token, amount and nonce.",
+      "claimKo": "\uc815\uc0b0 \uc601\uc218\uc99d\uc744 \uacf5\uac1c RPC\ub85c \ub3c5\ub9bd\uc801\uc73c\ub85c \ub2e4\uc2dc \uc77d\uace0, \uc815\ud655\ud55c \uc9c0\uae09\uc778\u00b7\uc218\ucde8\uc778\u00b7\ud1a0\ud070\u00b7\uae08\uc561\u00b7\ub17c\uc2a4\uc5d0 \uacb0\ud569\ud569\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e08-r28-historical",
+          "label": "Historical live rehearsal (28 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "verified",
+          "releaseCommit": "b4c0071",
+          "executedAt": "2026-11-28",
+          "environment": "Owner host (OCI); isolated topology: coordinator without the payer key, two institution processes, payer signer behind a separate owner approval; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a22230-1a7e-7dcb-a8ed-cce08170ed71",
+          "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612",
+          "hspStatus": "payment-safe",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xbfa1b4f3f8ce416f26b51dc2b098d84808ec06571868a86288be3b002bd4d563",
+              "chainId": 11155111
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "settlement-receipt passed in the 30/30 v4 verification, and the cloud session re-read the Sepolia receipt as verified.",
+          "limitations": [
+            "Historical: the run predates the 29 Nov hardening (F2\u2013F8), so it does not verify the latest release.",
+            "Executed by the owner on the owner's host; the output was reviewed in session and the on-chain state confirmed read-only by the cloud session."
+          ],
+          "links": [
+            {
+              "label": "Testnet rehearsal record",
+              "href": "docs/release/TESTNET_REHEARSAL.md"
+            },
+            {
+              "label": "Validation record (live compatibility gate)",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "HSK testnet deployment used",
+              "href": "deployments/133.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e08-s1-historical",
+          "label": "Historical S1 receipt (26 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "verified",
+          "releaseCommit": null,
+          "executedAt": "2026-11-26",
+          "environment": "Owner-run HSP QA payment (S1) before owner approvals existed",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a2187d-e578-79eb-9494-c81139efbca9",
+          "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3",
+          "hspStatus": "payment-safe (owner-reported)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0x946fd22886836e79f6f8014a2b3bd5fd7c4dbd5a7e28a21bbed1657fd1f37f5c",
+              "chainId": 11155111
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "A read-only public RPC lookup returned status 1 with the Transfer of 500051 raw units; pnpm settlement:check verified it again on 28 Nov.",
+          "limitations": [
+            "Historical: an earlier release on the superseded d9090db contracts (archived trust anchor); it does not verify the latest release.",
+            "The release commit that produced the 26 Nov run is not recorded; only the contracts' deployment commit is."
+          ],
+          "links": [
+            {
+              "label": "Public S1 receipt check",
+              "href": "docs/release/S1_RECEIPT_CHECK.md"
+            },
+            {
+              "label": "Archived HSK testnet deployment used",
+              "href": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json"
+            },
+            {
+              "label": "Public Sepolia receipt",
+              "href": "docs/release/S1_SEPOLIA_RECEIPT.json"
+            },
+            {
+              "label": "Settlement RPC evidence",
+              "href": "docs/release/SETTLEMENT_RPC_EVIDENCE.md"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e08-current-release-run",
+          "label": "Current-release live run",
+          "slot": "current-release",
+          "ingest": "current-release-testnet",
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:14:12Z",
+          "environment": "Owner-run isolated topology on the final release; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a235cf-9ae0-7910-bc84-7da705cf4484",
+          "recordId": "0xd9b111fe79614e706e8df033d10712e083c8c72dcc80c7c1b2465f5888234df4",
+          "hspStatus": "settled; verified on-chain (HSP status string not recorded for this adopted run)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xed4cbc680e81f5a65eeb571787c992d0cf0e94cf2837e67ede104da37dbaa50d",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xaba71eb189bc646e05cf42bd52a63297f9fa004796ec87e4fca9951fff2eb2f3",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500101"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "Cross-operator receipt corroboration (F4) for the final release's payment.",
+          "limitations": [
+            "Run with the guarded direct procedure after an HSP MCP session expiry, then adopted into the controller; the HSP status string was not recorded, the settlement is verified on-chain.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/testnet-s1-bundle.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "group": "settle",
+      "title": "HSK Mainnet Clearance and Settlement",
+      "titleKo": "HSK \uba54\uc778\ub137 \uc2b9\uc778\uacfc \uc815\uc0b0",
+      "claim": "The clearance and the countersigned settlement are anchored on HSK mainnet (chain 177).",
+      "claimKo": "\uc2b9\uc778\uacfc \uc5f0\uc11c \uc815\uc0b0\uc774 HSK \uba54\uc778\ub137(\uccb4\uc778 177)\uc5d0 \uae30\ub85d\ub429\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e09-mainnet-run",
+          "label": "HSK mainnet run",
+          "slot": "mainnet",
+          "ingest": "mainnet",
+          "class": "hsk-mainnet",
+          "status": "verified",
+          "releaseCommit": "b02322b",
+          "executedAt": "2026-12-02T09:13:24Z",
+          "environment": "Owner-approved HSK mainnet deployment and one functional payment",
+          "network": "HSK mainnet (177); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 177,
+          "flowId": "01a23605-e480-7960-ba43-575f27384c99",
+          "recordId": "0x9aee9a64d89a1eb8d1191198f592ec1246473f5402065ddec2d97341b79bf4a3",
+          "hspStatus": "payment-safe",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xf659bbb20b199f7a53882f15a9b24d43b0e1fe5ffb3635a79c961ef69517f829",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK mainnet",
+              "kind": "clearance",
+              "hash": "0xc853d60c1587ed72e0f0dbdd0324b4ff0f4de20b298f343378fe404c9ce99a16",
+              "chainId": 177
+            },
+            {
+              "label": "Countersigned settlement on HSK mainnet",
+              "kind": "countersigned-settlement",
+              "hash": "0x07cca599bb3b6d3cb69bc9d147cbd47d2ecc18162ce9b555e55dca55e69658ac",
+              "chainId": 177
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+              "chainId": 177
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+              "chainId": 177
+            }
+          ],
+          "contractsSource": "deployments/177.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500101"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "42488cf416fda2c4edc0c2050e36b364f2a018ab52f86832c9af9329a8e64975",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "Fills only when deployments/177.json and the run's receipts are published.",
+          "limitations": [
+            "No mainnet deployment or transaction is claimed: deployments/177.json does not exist.",
+            "The USDC moved on Ethereum Sepolia through HSP QA; HSK mainnet holds the bilateral clearance and the receiving institution's countersigned settlement, not the token transfer.",
+            "The supplier was selected from a Gemini (gemini-3.5-flash-lite) interpretation of a natural-language objective; it is the same supplier the default weights pick for this objective.",
+            "TravelPassRegistry is source-verified on Blockscout; ComplianceLedger is not yet (the explorer rejected its 191 KB standard-JSON upload with HTTP 413).",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/mainnet-s1-ai-bundle.json"
+            },
+            {
+              "label": "Model run record",
+              "href": "docs/proof/live-2026-12-02/ai-procure-mainnet.json"
+            },
+            {
+              "label": "Payer-signer spending audit",
+              "href": "docs/proof/live-2026-12-02/spending-audit-mainnet.json"
+            },
+            {
+              "label": "Ledger records on chain 177",
+              "href": "docs/proof/live-2026-12-02/ledger-check-mainnet.txt"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            },
+            {
+              "label": "Controller outputs of every live run",
+              "href": "docs/proof/live-2026-12-02/RUNS.json"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "group": "prove",
+      "title": "Receiving-Institution Countersignature",
+      "titleKo": "\uc218\ucde8 \uae30\uad00 \uc5f0\uc11c",
+      "claim": "The receiving institution countersigns the settled transaction before the ledger records it as settled.",
+      "claimKo": "\uc218\ucde8 \uae30\uad00\uc774 \uc815\uc0b0\ub41c \uac70\ub798\uc5d0 \uc5f0\uc11c\ud574\uc57c \uc6d0\uc7a5\uc774 \uc815\uc0b0\uc73c\ub85c \uae30\ub85d\ud569\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e10-r28-historical",
+          "label": "Historical live rehearsal (28 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "verified",
+          "releaseCommit": "b4c0071",
+          "executedAt": "2026-11-28",
+          "environment": "Owner host (OCI); isolated topology: coordinator without the payer key, two institution processes, payer signer behind a separate owner approval; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a22230-1a7e-7dcb-a8ed-cce08170ed71",
+          "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612",
+          "hspStatus": "payment-safe",
+          "transactions": [
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xe03dbe752e53fb2371364f0742372674e38e3248ffd5c016cc4bb495948f6fde",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "The countersigned settle() was recorded; settlement-countersignature and ledger-countersigned-settlement passed, and the ledger shows the nonce consumed.",
+          "limitations": [
+            "Historical: the run predates the 29 Nov hardening (F2\u2013F8), so it does not verify the latest release.",
+            "Executed by the owner on the owner's host; the output was reviewed in session and the on-chain state confirmed read-only by the cloud session."
+          ],
+          "links": [
+            {
+              "label": "Testnet rehearsal record",
+              "href": "docs/release/TESTNET_REHEARSAL.md"
+            },
+            {
+              "label": "Validation record (live compatibility gate)",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "HSK testnet deployment used",
+              "href": "deployments/133.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e10-tests",
+          "label": "Ledger countersignature tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Ledger contract tests",
+              "href": "contracts/test/ComplianceLedger.t.sol"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e10-current-release-run",
+          "label": "Current-release live run",
+          "slot": "current-release",
+          "ingest": "current-release-testnet",
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:14:12Z",
+          "environment": "Owner-run isolated topology on the final release; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a235cf-9ae0-7910-bc84-7da705cf4484",
+          "recordId": "0xd9b111fe79614e706e8df033d10712e083c8c72dcc80c7c1b2465f5888234df4",
+          "hspStatus": "settled; verified on-chain (HSP status string not recorded for this adopted run)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xed4cbc680e81f5a65eeb571787c992d0cf0e94cf2837e67ede104da37dbaa50d",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xaba71eb189bc646e05cf42bd52a63297f9fa004796ec87e4fca9951fff2eb2f3",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500101"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "The receiving institution's countersignature on the final release's settlement.",
+          "limitations": [
+            "Run with the guarded direct procedure after an HSP MCP session expiry, then adopted into the controller; the HSP status string was not recorded, the settlement is verified on-chain.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/testnet-s1-bundle.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "group": "prove",
+      "title": "Portable Proof Verification",
+      "titleKo": "\ud734\ub300 \uac00\ub2a5\ud55c \uc99d\ube59 \uac80\uc99d",
+      "claim": "Anyone can verify a proof bundle offline and against the chains, without trusting TravelPass.",
+      "claimKo": "\ub204\uad6c\ub098 TravelPass\ub97c \uc2e0\ub8b0\ud558\uc9c0 \uc54a\uace0 \uc99d\ube59 \ubc88\ub4e4\uc744 \uc624\ud504\ub77c\uc778\uacfc \uccb4\uc778 \uae30\uc900\uc73c\ub85c \uac80\uc99d\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e11-r28-historical",
+          "label": "Historical live rehearsal (28 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "partial",
+          "releaseCommit": "b4c0071",
+          "executedAt": "2026-11-28",
+          "environment": "Owner host (OCI); isolated topology: coordinator without the payer key, two institution processes, payer signer behind a separate owner approval; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a22230-1a7e-7dcb-a8ed-cce08170ed71",
+          "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612",
+          "hspStatus": "payment-safe",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xbfa1b4f3f8ce416f26b51dc2b098d84808ec06571868a86288be3b002bd4d563",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xb08e3ceff59bd1fbb3b13b4c3a3319dcf11cd2168260d8153bc9ce0c2257925b",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xe03dbe752e53fb2371364f0742372674e38e3248ffd5c016cc4bb495948f6fde",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "932ac15dcd7ba263401e40649796bfd43fcbc52c7426104ae559efa4f17aedad",
+          "proof": {
+            "assurance": null,
+            "checksPassed": 30,
+            "checksTotal": 30
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "The v4 bundle passed 30/30 checks with pnpm proof:verify against deployments/133.json, exit 0.",
+          "limitations": [
+            "Historical: the run predates the 29 Nov hardening (F2\u2013F8), so it does not verify the latest release.",
+            "Executed by the owner on the owner's host; the output was reviewed in session and the on-chain state confirmed read-only by the cloud session.",
+            "The v4 bundle is owner-held and unpublished: reviewers cannot re-run the verification yet.",
+            "The verifier's assurance levels (F5) did not exist yet, so the result has no assurance label."
+          ],
+          "links": [
+            {
+              "label": "Testnet rehearsal record",
+              "href": "docs/release/TESTNET_REHEARSAL.md"
+            },
+            {
+              "label": "Validation record (live compatibility gate)",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "HSK testnet deployment used",
+              "href": "deployments/133.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e11-s1-historical",
+          "label": "Historical S1 bundle (26 Nov 2026)",
+          "slot": "historical",
+          "ingest": null,
+          "class": "historical-hsp",
+          "status": "partial",
+          "releaseCommit": null,
+          "executedAt": "2026-11-26",
+          "environment": "Owner-run HSP QA payment (S1) before owner approvals existed",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a2187d-e578-79eb-9494-c81139efbca9",
+          "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3",
+          "hspStatus": "payment-safe (owner-reported)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0x946fd22886836e79f6f8014a2b3bd5fd7c4dbd5a7e28a21bbed1657fd1f37f5c",
+              "chainId": 11155111
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500051"
+          },
+          "proofVersion": "v2",
+          "integritySha256": "afa3e3e35cb0a9877a25befa601bb10f89a2973743a2703a5257ed9a5bdf91e4",
+          "proof": {
+            "assurance": "partial",
+            "checksPassed": 21,
+            "checksTotal": 21
+          },
+          "spendingAudit": null,
+          "verificationScope": "The original S1 bundle passed 21/21 with the current verifier against the archived trust anchor (owner-run on 28 Nov at b4b930b).",
+          "limitations": [
+            "Historical: an earlier release on the superseded d9090db contracts (archived trust anchor); it does not verify the latest release.",
+            "The release commit that produced the 26 Nov run is not recorded; only the contracts' deployment commit is.",
+            "Assurance is partial: the bundle predates owner approvals.",
+            "The bundle is owner-held and unpublished."
+          ],
+          "links": [
+            {
+              "label": "Public S1 receipt check",
+              "href": "docs/release/S1_RECEIPT_CHECK.md"
+            },
+            {
+              "label": "Archived HSK testnet deployment used",
+              "href": "deployments/history/133-0x5442bb241037057ea47b2d5f1512413857c1e53d.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e11-sandbox",
+          "label": "Synthetic sandbox bundle",
+          "slot": "standing",
+          "ingest": null,
+          "class": "synthetic-demo",
+          "status": "partial",
+          "releaseCommit": "fb1f930",
+          "executedAt": "2026-11-26",
+          "environment": "Browser verifier on a synthetic bundle: fictional institutions, simulated payment rail",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": "v2",
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "The reviewer path runs the browser verifier on this bundle: every check passes with assurance partial, because an offline browser check never anchors identities.",
+          "limitations": [
+            "Synthetic: no real institution, payment or chain is involved."
+          ],
+          "links": [
+            {
+              "label": "Synthetic bundle",
+              "href": "apps/web/public/proof-bundles/sandbox.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e11-current-release-run",
+          "label": "Current-release live run",
+          "slot": "current-release",
+          "ingest": "current-release-testnet",
+          "class": "current-release-hsp",
+          "status": "verified",
+          "releaseCommit": "5d7882c",
+          "executedAt": "2026-12-02T08:14:12Z",
+          "environment": "Owner-run isolated topology on the final release; HSP QA gateway",
+          "network": "HSK testnet (133); HSP settlement on Ethereum Sepolia (11155111)",
+          "chainId": 133,
+          "flowId": "01a235cf-9ae0-7910-bc84-7da705cf4484",
+          "recordId": "0xd9b111fe79614e706e8df033d10712e083c8c72dcc80c7c1b2465f5888234df4",
+          "hspStatus": "settled; verified on-chain (HSP status string not recorded for this adopted run)",
+          "transactions": [
+            {
+              "label": "HSP settlement on Sepolia",
+              "kind": "settlement",
+              "hash": "0xad3992605b6351b505655ca0bbfe79f42e2a2597595068d17e5dab8bfb448892",
+              "chainId": 11155111
+            },
+            {
+              "label": "Bilateral clearance on HSK testnet",
+              "kind": "clearance",
+              "hash": "0xed4cbc680e81f5a65eeb571787c992d0cf0e94cf2837e67ede104da37dbaa50d",
+              "chainId": 133
+            },
+            {
+              "label": "Countersigned settlement on HSK testnet",
+              "kind": "countersigned-settlement",
+              "hash": "0xaba71eb189bc646e05cf42bd52a63297f9fa004796ec87e4fca9951fff2eb2f3",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": {
+            "symbol": "USDC",
+            "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+            "chainId": 11155111,
+            "amountRaw": "500101"
+          },
+          "proofVersion": "v4",
+          "integritySha256": "b0a7c6e14c55ee671a915dc86a7b0b4e5868d9d6e3ef30bdc15c5fc53f259eea",
+          "proof": {
+            "assurance": "full",
+            "checksPassed": 31,
+            "checksTotal": 31
+          },
+          "spendingAudit": {
+            "matched": 1,
+            "unexplained": 0
+          },
+          "verificationScope": "The final release's proof bundle verified with pnpm proof:verify, assurance full.",
+          "limitations": [
+            "Run with the guarded direct procedure after an HSP MCP session expiry, then adopted into the controller; the HSP status string was not recorded, the settlement is verified on-chain.",
+            "Both institutions, the payer signer and the vendor signer run as separate processes with separate keys on one VM administered by one operator."
+          ],
+          "links": [
+            {
+              "label": "Portable proof bundle (v4, 31/31 full)",
+              "href": "docs/proof/live-2026-12-02/testnet-s1-bundle.json"
+            },
+            {
+              "label": "Live evidence, 2 Dec 2026 (how to verify)",
+              "href": "docs/proof/live-2026-12-02/README.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "group": "prove",
+      "title": "Proof Tampering Rejection",
+      "titleKo": "\uc99d\ube59 \ubcc0\uc870 \uac70\ubd80",
+      "claim": "Changing the payee, the amount or a consent in a proof bundle makes verification fail, even with a recomputed integrity hash.",
+      "claimKo": "\uc99d\ube59 \ubc88\ub4e4\uc758 \uc218\ucde8\uc778\u00b7\uae08\uc561\u00b7\ub3d9\uc758\ub97c \ubc14\uafb8\uba74 \ubb34\uacb0\uc131 \ud574\uc2dc\ub97c \ub2e4\uc2dc \uacc4\uc0b0\ud574\ub3c4 \uac80\uc99d\uc774 \uc2e4\ud328\ud569\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e12-tamper-demo",
+          "label": "In-browser tamper demo",
+          "slot": "standing",
+          "ingest": null,
+          "class": "synthetic-demo",
+          "status": "verified",
+          "releaseCommit": "e467149",
+          "executedAt": "2026-11-30",
+          "environment": "Browser verifier on altered copies of the synthetic sandbox bundle",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "The tamper demo on this page runs the real browser verifier: each change flips PASS to FAIL with the failing check ids.",
+          "limitations": [
+            "Synthetic bundle; the demo covers three tamper kinds, not every possible manipulation."
+          ],
+          "links": [
+            {
+              "label": "Synthetic bundle",
+              "href": "apps/web/public/proof-bundles/sandbox.json"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e12-tests",
+          "label": "Proof-bundle regression tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Proof bundle tests",
+              "href": "test/integration/proof-bundle.test.ts"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "group": "prove",
+      "title": "Anchor Recovery Without Duplicate Payment",
+      "titleKo": "\uc911\ubcf5 \uacb0\uc81c \uc5c6\ub294 \uae30\ub85d \ubcf5\uad6c",
+      "claim": "When a payment settles but its ledger anchor is lost, an owner-gated recovery writes at most one countersigned anchor and never pays again.",
+      "claimKo": "\uacb0\uc81c\ub294 \uc815\uc0b0\ub410\uc9c0\ub9cc \uc6d0\uc7a5 \uae30\ub85d\uc774 \ube60\uc84c\uc744 \ub54c, \uc18c\uc720\uc790 \uc2b9\uc778 \ubcf5\uad6c\ub294 \uc5f0\uc11c \uae30\ub85d\uc744 \ucd5c\ub300 \ud55c \ubc88\ub9cc \uc4f0\uace0 \ub2e4\uc2dc \uc9c0\uae09\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e13-tests",
+          "label": "Anchor recovery tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied.",
+            "Never exercised live: no live anchor has been lost."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Recovery design",
+              "href": "docs/release/RECOVERY.md"
+            },
+            {
+              "label": "Anchor recovery tests",
+              "href": "test/integration/anchor-recovery.test.ts"
+            },
+            {
+              "label": "Recovery matrix tests",
+              "href": "test/integration/recovery-matrix.test.ts"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "group": "prove",
+      "title": "Digital Artifact Delivery",
+      "titleKo": "\ub514\uc9c0\ud138 \uacb0\uacfc\ubb3c \uc804\ub2ec",
+      "claim": "The vendor delivers the artifact after settlement, and the buyer checks it against a content hash committed before payment.",
+      "claimKo": "\uacf5\uae09\uc790\ub294 \uc815\uc0b0 \ud6c4 \uacb0\uacfc\ubb3c\uc744 \uc804\ub2ec\ud558\uace0, \uad6c\ub9e4\uc790\ub294 \uacb0\uc81c \uc804\uc5d0 \uc57d\uc18d\ub41c \ucf58\ud150\uce20 \ud574\uc2dc\ub85c \ud655\uc778\ud569\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e14-tests",
+          "label": "Delivery integrity tests",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied.",
+            "Fictional sample artifact; payment and delivery are separate facts, not atomic."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Delivery design",
+              "href": "docs/release/DELIVERY.md"
+            },
+            {
+              "label": "Delivery tests",
+              "href": "services/node/test/delivery.test.ts"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "group": "prove",
+      "title": "Fair Competitive Comparison",
+      "titleKo": "\uacf5\uc815\ud55c \ube44\uad50 \uc2e4\ud5d8",
+      "claim": "Two documented single-party HSP agents and TravelPass ran the same scenarios on the same rail, token and order.",
+      "claimKo": "\ubb38\uc11c\ud654\ub41c \ub2e8\uc77c \ub2f9\uc0ac\uc790 HSP \uc5d0\uc774\uc804\ud2b8 \ub450 \uac1c\uc640 TravelPass\uac00 \uac19\uc740 \uacb0\uc81c\ub9dd\u00b7\ud1a0\ud070\u00b7\uc8fc\ubb38\uc73c\ub85c \uac19\uc740 \uc2dc\ub098\ub9ac\uc624\ub97c \uc2e4\ud589\ud588\uc2b5\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e15-baseline-comparison",
+          "label": "Paired comparison (local mock experiment)",
+          "slot": "standing",
+          "ingest": null,
+          "class": "synthetic-demo",
+          "status": "verified",
+          "releaseCommit": "7df3d67",
+          "executedAt": "2026-11-28T20:33:57Z",
+          "environment": "Local anvil (chain 31337) and a guide-faithful mock HSP; fictional entities",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "The comparison table on this page is rendered from this report; pnpm compare:baseline regenerates it.",
+          "limitations": [
+            "Local mock rail: not a live-network comparison; see the report's own limitations."
+          ],
+          "links": [
+            {
+              "label": "Comparison report",
+              "href": "docs/release/BASELINE_COMPARISON.json"
+            },
+            {
+              "label": "Controlled comparison",
+              "href": "docs/release/CONTROLLED_COMPARISON.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "group": "prove",
+      "title": "Security Guarantee Matrix",
+      "titleKo": "\ubcf4\uc548 \ubcf4\uc7a5 \ub9e4\ud2b8\ub9ad\uc2a4",
+      "claim": "Each threat is mapped to whether TravelPass prevents it, detects it or relies on a trust assumption, with code and tests.",
+      "claimKo": "\uac01 \uc704\ud611\uc744 TravelPass\uac00 \ub9c9\ub294\uc9c0, \ud0d0\uc9c0\ud558\ub294\uc9c0, \uc2e0\ub8b0 \uac00\uc815\uc5d0 \uae30\ub300\ub294\uc9c0 \ucf54\ub4dc\uc640 \ud14c\uc2a4\ud2b8\ub85c \uc815\ub9ac\ud588\uc2b5\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e16-matrix",
+          "label": "Targeted internal review",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "partial",
+          "releaseCommit": "c010729",
+          "executedAt": "2026-11-28",
+          "environment": "Internal AI review of the working tree",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "The review read the code and re-ran the ComplianceLedger contract suite (19/19); other cited tests were not re-run by the review.",
+          "limitations": [
+            "Internal review, not an independent audit."
+          ],
+          "links": [
+            {
+              "label": "Guarantee matrix",
+              "href": "docs/security/GUARANTEE_MATRIX.md"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e16-external",
+          "label": "Independent security validation",
+          "slot": "standing",
+          "ingest": null,
+          "class": "external-validation",
+          "status": "pending",
+          "releaseCommit": null,
+          "executedAt": null,
+          "environment": "An independent reviewer or auditor",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "An external review of the guarantee matrix and the live evidence.",
+          "limitations": [
+            "Not performed: no external validation is claimed."
+          ],
+          "links": [],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "group": "prove",
+      "title": "Operational Measurements",
+      "titleKo": "\uc6b4\uc601 \uce21\uc815",
+      "claim": "Throughput, latency, proof verification and recovery timings are measured with their environment recorded.",
+      "claimKo": "\ucc98\ub9ac\ub7c9\u00b7\uc9c0\uc5f0\u00b7\uc99d\ube59 \uac80\uc99d\u00b7\ubcf5\uad6c \uc2dc\uac04\uc744 \uce21\uc815 \ud658\uacbd\uacfc \ud568\uaed8 \uae30\ub85d\ud588\uc2b5\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e17-benchmarks",
+          "label": "Local benchmarks",
+          "slot": "standing",
+          "ingest": null,
+          "class": "synthetic-demo",
+          "status": "verified",
+          "releaseCommit": "16cdab8",
+          "executedAt": "2026-11-28T20:30:20Z",
+          "environment": "Local anvil (chain 31337) and a mock HSP with accelerated progression and auto approvals",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "pnpm bench measured in-process and isolated topologies, proof verification and recovery on a shared 4-core machine.",
+          "limitations": [
+            "Prototype overhead, not a production or live-network latency claim."
+          ],
+          "links": [
+            {
+              "label": "Benchmark data",
+              "href": "docs/release/BENCHMARKS.json"
+            },
+            {
+              "label": "Benchmark report",
+              "href": "docs/release/BENCHMARKS.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "group": "prove",
+      "title": "Deployment Reproducibility",
+      "titleKo": "\ubc30\ud3ec \uc7ac\ud604\uc131",
+      "claim": "The contracts are deployed from a recorded commit, and the four-process topology starts from the repository's compose files.",
+      "claimKo": "\ucee8\ud2b8\ub799\ud2b8\ub294 \uae30\ub85d\ub41c \ucee4\ubc0b\uc5d0\uc11c \ubc30\ud3ec\ub418\uace0, 4\uac1c \ud504\ub85c\uc138\uc2a4 \uad6c\uc131\uc740 \uc800\uc7a5\uc18c\uc758 compose \ud30c\uc77c\ub85c \uc2dc\uc791\ub429\ub2c8\ub2e4.",
+      "entries": [
+        {
+          "key": "e18-testnet-deployment",
+          "label": "Current HSK testnet deployment",
+          "slot": "standing",
+          "ingest": null,
+          "class": "hsk-testnet",
+          "status": "verified",
+          "releaseCommit": "28f357a",
+          "executedAt": "2026-11-28T12:09:23.360Z",
+          "environment": "Owner deployment to HSK testnet",
+          "network": "HSK testnet (133)",
+          "chainId": 133,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [
+            {
+              "label": "Registry deployment",
+              "kind": "deployment",
+              "hash": "0xc5b806f029641c9197259d4dc39f23e2576ffa586d422605ce373aba7d2ff7ed",
+              "chainId": 133
+            },
+            {
+              "label": "Ledger deployment",
+              "kind": "deployment",
+              "hash": "0xb49c64d0e9727540d1cbf8fcbaddc8552f0b3c4665105d39f9237335b602c969",
+              "chainId": 133
+            }
+          ],
+          "contracts": [
+            {
+              "name": "TravelPassRegistry",
+              "address": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+              "chainId": 133
+            },
+            {
+              "name": "ComplianceLedger",
+              "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+              "chainId": 133
+            }
+          ],
+          "contractsSource": "deployments/133.json",
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "deployments/133.json records the deploying commit, block and transactions; the cloud session confirmed the deployment read-only.",
+          "limitations": [
+            "Testnet only."
+          ],
+          "links": [
+            {
+              "label": "Deployment record",
+              "href": "deployments/133.json"
+            },
+            {
+              "label": "Deployment guide",
+              "href": "docs/release/DEPLOYMENT.md"
+            }
+          ],
+          "modelRun": null
+        },
+        {
+          "key": "e18-compose",
+          "label": "Four-process compose test",
+          "slot": "standing",
+          "ingest": null,
+          "class": "automated-test",
+          "status": "verified",
+          "releaseCommit": "f240316",
+          "executedAt": "2026-11-29",
+          "environment": "Local: anvil (chain 31337), mock HSP, fictional institutions",
+          "network": null,
+          "chainId": null,
+          "flowId": null,
+          "recordId": null,
+          "hspStatus": null,
+          "transactions": [],
+          "contracts": [],
+          "contractsSource": null,
+          "settlementAsset": null,
+          "proofVersion": null,
+          "integritySha256": null,
+          "proof": null,
+          "spendingAudit": null,
+          "verificationScope": "Local gate at f240316: unit 416/416, integration 139/139 (24 files), contracts 45/45, compose 72/72, static UI e2e 82 passed and 1 skipped. pnpm topology:compose-test passed 72/72, including the vendor container and the coordinator-without-vendor-key checks.",
+          "limitations": [
+            "Local runs only: remote CI had no runner available (GitHub-side), and no independent audit is implied.",
+            "A container run on one machine, not a multi-host production deployment."
+          ],
+          "links": [
+            {
+              "label": "Validation record",
+              "href": "docs/release/VALIDATION.md"
+            },
+            {
+              "label": "Deployment guide",
+              "href": "docs/release/DEPLOYMENT.md"
+            }
+          ],
+          "modelRun": null
+        }
+      ]
+    }
+  ]
+}

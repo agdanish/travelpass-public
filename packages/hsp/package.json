@@ -1,0 +1,17 @@
+{
+  "name": "@travelpass/hsp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "viem": "2.58.4",
+    "zod": "^4.6.7",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@travelpass/config": "workspace:*",
+    "@travelpass/core": "workspace:*",
+    "@travelpass/chain": "workspace:*"
+  }
+}

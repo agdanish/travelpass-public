@@ -1,0 +1,189 @@
+/*
+ * Compliance scene (template "Mainframe", retro-futurist): a pointer-scrubbed video of a person with a retro computer for a
+ * head, a blurred intro label, a typewriter line and white pills. The video is graded to the brand's dark palette, so the scene
+ * stays dark in both themes. Body type is Inter (the template's Helvetica Now is not licensed for us).
+ * Not in a cascade layer on purpose (see cyber.css): the scene keeps its own leading in Korean, and nothing here shares an
+ * element with a Tailwind utility.
+ */
+.rf :where(*) {
+  line-height: inherit;
+}
+.rf {
+  --rf-floor: #0b0b0e;
+  --scene-bg: var(--rf-floor);
+  --scene-min: 600px;
+  background: var(--rf-floor);
+  color: #fff;
+  font-family: var(--font-sans);
+  /* A vertical swipe still scrolls the page; a horizontal one is delivered to the scrub. */
+  touch-action: pan-y;
+}
+.rf-video {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rf-video video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% center;
+}
+/* A scrim on the left keeps the text readable over the picture; the bottom fade is the seam into the page. */
+.rf-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, transparent 60%, var(--rf-floor) 100%),
+    linear-gradient(to right, rgb(11 11 14 / 0.8) 0%, rgb(11 11 14 / 0.5) 36%, transparent 66%);
+}
+.rf-hero {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--tp-stack-h, 96px) clamp(20px, 4vw, 40px) 0;
+}
+.rf-in {
+  position: relative;
+  z-index: 2;
+  max-width: 36rem;
+}
+.rf-blur {
+  margin: 0 0 1.25rem;
+  font-size: clamp(18px, 4vw, 26px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgb(255 255 255 / 0.82);
+  filter: blur(4px);
+  pointer-events: none;
+  user-select: none;
+}
+.rf-type {
+  position: relative;
+  margin: 0 0 1.25rem;
+  font-size: clamp(18px, 4vw, 26px);
+  font-weight: 400;
+  line-height: 1.35;
+  color: #fff;
+}
+/* The whole sentence is laid out invisibly, so nothing below it jumps while it types. */
+.rf-ghost {
+  visibility: hidden;
+}
+.rf-live {
+  position: absolute;
+  inset: 0;
+}
+.rf-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: middle;
+  background: #fff;
+  animation: rf-blink 1s step-end infinite;
+}
+@keyframes rf-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.rf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 4px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+.rf.is-in .rf-pills {
+  opacity: 1;
+  transform: none;
+}
+.rf-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 18px;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  border-radius: 999px;
+  background: #fff;
+  color: #000;
+  font-family: inherit;
+  font-size: clamp(13px, 1.04vw, 15px);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 200ms,
+    color 200ms,
+    border-color 200ms;
+}
+.rf-pill:hover {
+  border-color: rgb(255 255 255 / 0.5);
+  background: #000;
+  color: #fff;
+}
+.rf-pill-ghost {
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+}
+.rf-pill-ghost:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+.rf-pill u {
+  text-underline-offset: 2px;
+}
+.rf-pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .rf-pill {
+    min-height: 44px;
+  }
+}
+
+/* Phones: the text sits at the bottom over the picture, with a stronger scrim under it. */
+@media (max-width: 767px) {
+  .rf-hero {
+    justify-content: flex-end;
+    padding-bottom: 48px;
+  }
+  .rf-shade {
+    background:
+      linear-gradient(to bottom, transparent 40%, rgb(11 11 14 / 0.88) 78%, var(--rf-floor) 100%),
+      linear-gradient(to right, rgb(11 11 14 / 0.45), transparent 70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-pills {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rf-caret {
+    animation: none;
+  }
+}

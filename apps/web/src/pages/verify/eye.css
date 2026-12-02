@@ -1,0 +1,366 @@
+/*
+ * Verify scene (template "UNIT/0": robot-eye ASCII loader, then a giant wordmark over three tilted covers). Near-black,
+ * violet and cream instead of the template's warm orange. Not in a cascade layer on purpose (see cyber.css): display type
+ * keeps its own leading in Korean, and nothing here shares an element with a Tailwind utility.
+ * Sizes follow one design unit `--u` (the scene width / 1440), set by the fit script in EyeScene.tsx; portrait phones and
+ * tablets get the stacked fan layout (data-portrait).
+ */
+.vf :where(*) {
+  line-height: inherit;
+}
+.vf {
+  --scene-bg: #07070a;
+  --scene-min: 560px;
+  --u: 1px;
+  --vf-accent: #b69cff;
+  --vf-ink: #ecebf4;
+  background: var(--scene-bg);
+  color: var(--vf-ink);
+  font-family: var(--font-sans);
+}
+.vf-ui {
+  position: absolute;
+  inset: 0;
+}
+
+/* Wordmark: six letters, each stretched onto its own box by the fit script; painted in left to right once loaded. */
+.vf-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  margin: 0;
+  height: 1em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--vf-accent);
+  pointer-events: none;
+}
+.vf-word:not([data-fit]) {
+  visibility: hidden;
+}
+.vf-word span {
+  position: absolute;
+  top: 0;
+  display: block;
+  transform-origin: 0 0;
+  clip-path: inset(-5% 100% -5% 0);
+  transition: clip-path 500ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.vf.is-loaded .vf-word span {
+  clip-path: inset(-5% -2% -5% 0);
+}
+.vf-word span:nth-child(2) {
+  transition-delay: 70ms;
+}
+.vf-word span:nth-child(3) {
+  transition-delay: 140ms;
+}
+.vf-word span:nth-child(4) {
+  transition-delay: 210ms;
+}
+.vf-word span:nth-child(5) {
+  transition-delay: 280ms;
+}
+.vf-word span:nth-child(6) {
+  transition-delay: 350ms;
+}
+
+/* Covers: three code-drawn cards, tilted around their top edge, rising from below once loaded. */
+.vf-covers {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.vf-cover {
+  --drop: calc(100svh + 20%);
+  position: absolute;
+  left: calc((var(--x) - var(--w) / 2) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  aspect-ratio: 872 / 1168;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 6px;
+  transform-origin: 50% 0;
+  rotate: var(--tilt);
+  translate: 0 var(--drop);
+  box-shadow: 0 calc(14 * var(--u)) calc(40 * var(--u)) rgb(0 0 0 / 0.55);
+  transition: translate 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.vf.is-loaded .vf-cover {
+  translate: 0 0;
+}
+.vf-cover-0 {
+  --x: 251;
+  --y: 433;
+  --w: 487;
+  --tilt: -8.3deg;
+  --delay: 450ms;
+  z-index: 1;
+  background: linear-gradient(165deg, #f0edf8, #d9d4ea);
+  color: #15121f;
+}
+.vf-cover-1 {
+  --x: 1216;
+  --y: 427;
+  --w: 429;
+  --tilt: 6deg;
+  --delay: 690ms;
+  z-index: 2;
+  background: linear-gradient(160deg, #123f3d, #071715 72%);
+  color: #f1fffd;
+}
+.vf-cover-2 {
+  --x: 741;
+  --y: 397;
+  --w: 459;
+  --tilt: -4.4deg;
+  --delay: 570ms;
+  z-index: 3;
+  background: linear-gradient(170deg, #8b55f7, #6b30e0);
+  color: #fff;
+}
+.vf-ctitle {
+  position: absolute;
+  left: 7cqw;
+  right: 7cqw;
+  top: 6cqw;
+  font-family: var(--font-display);
+  font-size: 22cqw;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff 0%, #cfd3ea 34%, #6f7392 50%, #e8ebfa 62%, #9298b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.6cqw 0.8cqw rgb(0 0 0 / 0.35));
+}
+.vf-cover-0 .vf-ctitle {
+  background-image: linear-gradient(180deg, #3a3560 0%, #7d77a8 38%, #15121f 52%, #5a5485 70%, #2b2748 100%);
+  filter: drop-shadow(0 0.5cqw 0.6cqw rgb(255 255 255 / 0.6));
+}
+.vf-ctitle::after {
+  content: "\2726";
+  position: absolute;
+  right: -1cqw;
+  top: -2cqw;
+  font-size: 9cqw;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  opacity: 0.9;
+}
+.vf-cart {
+  position: absolute;
+  left: 32cqw;
+  top: 52cqw;
+  width: 62cqw;
+  height: 56cqw;
+}
+.vf-clines {
+  position: absolute;
+  left: 7cqw;
+  top: 36cqw;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display);
+  font-size: 6.6cqw;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+
+/* Verify bar: the real input, over the lower covers. */
+.vf-bar {
+  position: absolute;
+  left: 50%;
+  bottom: max(28px, 5.5cqh);
+  z-index: 6;
+  width: min(680px, 90%);
+  transform: translateX(-50%);
+  padding: 12px 12px 12px 18px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 22px;
+  background: rgb(10 9 14 / 0.78);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.5);
+}
+.vf-bar-label {
+  display: block;
+  margin: 0 0 6px;
+  font-family: var(--font-scene-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(236 235 244 / 0.78);
+}
+.vf-bar-row {
+  display: flex;
+  gap: 10px;
+}
+.vf-input {
+  min-width: 0;
+  flex: 1;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--vf-ink);
+  font-family: var(--font-scene-mono);
+  font-size: 0.875rem;
+}
+.vf-input::placeholder {
+  color: rgb(236 235 244 / 0.55);
+}
+.vf-input:focus-visible,
+.vf-go:focus-visible,
+.vf-pill:focus-visible {
+  outline: 2px solid var(--tp-focus-ring);
+  outline-offset: 3px;
+}
+.vf-go {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--vf-accent);
+  color: #12091f;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 150ms ease;
+}
+.vf-go:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.vf-go:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Verdict pill above the bar, tinted like the star. */
+.vf-pillwrap {
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(28px, 5.5cqh) + 112px);
+  z-index: 6;
+  max-width: 92%;
+  transform: translateX(-50%);
+}
+.vf-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 12px;
+  padding: 10px 18px;
+  border: 1px solid var(--pill, rgb(255 255 255 / 0.3));
+  border-radius: 999px;
+  background: rgb(10 9 14 / 0.82);
+  backdrop-filter: blur(14px);
+  color: var(--vf-ink);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.vf-pill strong {
+  color: var(--pill, var(--vf-ink));
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.vf-pill small {
+  font-family: var(--font-scene-mono);
+  font-size: 0.75rem;
+  color: rgb(236 235 244 / 0.8);
+}
+.vf-pill[data-tone="ok"] {
+  --pill: #2dd4bf;
+}
+.vf-pill[data-tone="warn"] {
+  --pill: #f5a524;
+}
+.vf-pill[data-tone="bad"] {
+  --pill: #f06565;
+}
+
+/* The ASCII eye covers the scene while it plays; the page's real content waits underneath. */
+.vf-eyewrap {
+  display: contents;
+}
+.vf-eye {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--scene-bg);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 300ms ease,
+    background-color 900ms ease,
+    visibility 0s linear 300ms;
+}
+.vf-eye.is-on {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  transition:
+    opacity 300ms ease,
+    background-color 900ms ease,
+    visibility 0s;
+}
+.vf-eye.is-dissolving {
+  background-color: transparent;
+}
+
+/* Portrait phones and tablets: the wordmark spans the width and the covers become a staggered fan. */
+.vf[data-portrait] .vf-covers {
+  --pw: min(60vw, 46svh);
+  --fan: var(--covers-top, 40%);
+}
+.vf[data-portrait] .vf-cover {
+  left: auto;
+  top: var(--ctop);
+  width: var(--pw);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.55);
+}
+.vf[data-portrait] .vf-cover-0 {
+  --ctop: var(--fan);
+  --tilt: -6deg;
+  left: 4vw;
+}
+.vf[data-portrait] .vf-cover-2 {
+  --ctop: calc(var(--fan) + var(--pw) * 0.42);
+  --tilt: 4deg;
+  right: 4vw;
+}
+.vf[data-portrait] .vf-cover-1 {
+  --ctop: calc(var(--fan) + var(--pw) * 0.86);
+  --tilt: -3deg;
+  left: 12vw;
+  z-index: 4;
+}
+.vf[data-portrait] .vf-bar {
+  bottom: 14px;
+  padding: 10px 10px 10px 14px;
+}
+.vf[data-portrait] .vf-pillwrap {
+  bottom: 122px;
+}
+
+/* Static: reduced motion and ?motion=off show the finished composition at once. */
+.vf.is-static .vf-word span,
+.vf.is-static .vf-cover {
+  transition: none;
+}

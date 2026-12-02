@@ -1,0 +1,573 @@
+/*
+ * Agent registry (template "IntelligentX"): a pale page, a looping black humanoid head under a soft top fade, a two-tone
+ * headline with a small eye lozenge, a white search capsule and quiet text anchors at the edges. The scene follows the
+ * theme: the template's own page ground (#edeef5) in light, the page's dark ground with a lit stage behind the head in dark.
+ * The template's lime accent maps to the page's own accent; its greys are darkened to pass WCAG for large text. Display type
+ * is Poppins (the template's Outfit is not licensed for us), body type Inter.
+ * Not in a cascade layer on purpose (see cyber.css).
+ */
+.ag :where(*) {
+  line-height: inherit;
+}
+.ag {
+  --ag-floor: #edeef5;
+  --ag-ink: #1a1a1a;
+  --ag-grey: #5f5f6c;
+  --scene-bg: var(--ag-floor);
+  --scene-ink: var(--ag-ink);
+  position: relative;
+  height: auto;
+  min-height: 110svh;
+  background: var(--ag-floor);
+  color: var(--ag-ink);
+  font-family: var(--font-sans);
+}
+@media (min-width: 640px) {
+  .ag {
+    min-height: 140svh;
+  }
+}
+.ag[data-ag-theme="dark"] {
+  --ag-floor: var(--tp-bg);
+  --ag-ink: var(--tp-text);
+  --ag-grey: #b0b0bd;
+}
+
+/* The clip fills a tall box below the headline; soft fades blend its top into the page and its foot into the seam. */
+.ag-video {
+  position: absolute;
+  top: 15svh;
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 95svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .ag-video {
+    top: 20svh;
+    height: 120svh;
+  }
+}
+.ag-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ag-fade-t {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6rem;
+  background: linear-gradient(to bottom, var(--ag-floor), transparent);
+}
+.ag-fade-b {
+  position: absolute;
+  inset: auto 0 0;
+  height: 32%;
+  background: linear-gradient(to bottom, transparent, var(--ag-floor));
+}
+@media (min-width: 640px) {
+  .ag-fade-t {
+    height: 8rem;
+  }
+}
+/* Dark: the pale backdrop becomes a lit stage around the head and fades into the dark page. It starts below the headline. */
+.ag[data-ag-theme="dark"] .ag-video {
+  -webkit-mask-image: radial-gradient(ellipse 48% 40% at 50% 66%, #000 26%, transparent 100%);
+  mask-image: radial-gradient(ellipse 48% 40% at 50% 66%, #000 26%, transparent 100%);
+}
+.ag[data-ag-theme="dark"] .ag-video video {
+  filter: brightness(0.82) saturate(1.05);
+}
+
+.ag-hero {
+  position: relative;
+  z-index: 10;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: calc(var(--tp-stack-h, 96px) + 2.5rem) clamp(1.25rem, 5vw, 5rem) 0;
+}
+.ag-text {
+  max-width: 62rem;
+}
+@media (min-width: 768px) {
+  .ag-text {
+    margin-inline-start: 8.333%;
+  }
+}
+.ag-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+@keyframes ag-rise {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* The headline slides up and fades in, then the search 150 ms later; reduced motion and ?motion=off just show them. */
+@media (prefers-reduced-motion: no-preference) {
+  .ag-h1 {
+    animation: ag-rise 0.8s ease-out both;
+  }
+  .ag-search,
+  .ag-links {
+    animation: ag-rise 0.8s ease-out 0.15s both;
+  }
+}
+:lang(ko) .ag-h1 {
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.ag-dark {
+  color: var(--ag-ink);
+}
+.ag-grey {
+  color: var(--ag-grey);
+}
+.ag-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 0.5em;
+  margin: 0 0.08em;
+  vertical-align: middle;
+  border: 2px solid var(--ag-ink);
+  border-radius: 999px;
+  transform: translateY(-0.06em);
+}
+.ag-eye b {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ag-ink);
+}
+@media (min-width: 768px) {
+  .ag-eye {
+    width: 42px;
+  }
+}
+@media (min-width: 1024px) {
+  .ag-eye {
+    width: 62px;
+  }
+}
+
+.ag-searchbox {
+  display: contents;
+}
+.ag-search {
+  display: flex;
+  align-items: center;
+  width: min(100%, 28rem);
+  margin-top: 2rem;
+  padding: 4px 4px 4px 1rem;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+.ag[data-ag-theme="dark"] .ag-search {
+  border-color: var(--tp-line-strong);
+  background: var(--tp-surface);
+}
+.ag-search:focus-within {
+  outline: 2px solid var(--tp-focus-ring);
+  outline-offset: 2px;
+}
+.ag-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ag-ink);
+  font: inherit;
+  font-size: 1rem;
+  outline: 0;
+}
+.ag-search input::placeholder {
+  color: var(--tp-text-subtle);
+}
+.ag-go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #1a1a1a;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+.ag-go:hover {
+  transform: translateX(2px);
+}
+.ag-go:focus-visible,
+.ag-btn:focus-visible,
+.ag-lang:focus-visible {
+  outline: 2px solid var(--tp-focus-ring);
+  outline-offset: 3px;
+}
+.ag[data-ag-theme="dark"] .ag-go {
+  background: var(--tp-text);
+  color: var(--tp-bg);
+}
+.ag-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.ag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 1px solid #1a1a1a;
+  border-radius: 999px;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.ag-btn-ghost {
+  background: transparent;
+  color: var(--ag-ink);
+}
+.ag[data-ag-theme="dark"] .ag-btn {
+  border-color: var(--tp-text);
+  background: var(--tp-text);
+  color: var(--tp-bg);
+}
+.ag[data-ag-theme="dark"] .ag-btn-ghost {
+  background: transparent;
+  color: var(--tp-text);
+}
+.ag-lang {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  z-index: 10;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--ag-ink);
+  font-family: var(--font-scene-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+.ag[data-ag-theme="dark"] .ag-lang {
+  border-color: rgb(255 255 255 / 0.22);
+  background: rgb(255 255 255 / 0.08);
+}
+@media (pointer: coarse) {
+  .ag-lang {
+    min-height: 2.75rem;
+  }
+}
+.ag-edge {
+  position: absolute;
+  bottom: 1.5rem;
+  z-index: 10;
+  font-size: 0.75rem;
+  color: var(--tp-text-muted);
+}
+.ag-edge-l {
+  left: clamp(1.25rem, 3vw, 2rem);
+}
+.ag-edge-r {
+  right: clamp(1.25rem, 3vw, 2rem);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ag-go {
+    transition: none;
+  }
+}
+
+/* ───────────── The Continuation (skin registry): white cards on the template's page ground ───────────── */
+.skin-registry.reg-light {
+  --tp-bg: #edeef5;
+  --tp-surface: #ffffff;
+  --tp-surface-raised: #ffffff;
+  --tp-surface-hover: #f6f6fb;
+  --tp-line: #dcdde8;
+  --tp-line-strong: #c9cada;
+}
+.agl-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+.agl-stat {
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--radius-md);
+  background: var(--tp-surface);
+}
+.agl-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--tp-text);
+}
+.agl-stat span {
+  font-size: 0.8125rem;
+  color: var(--tp-text-muted);
+}
+.agl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+.agl-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.agl-seg legend {
+  float: left;
+  margin-inline-end: 0.5rem;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 2.5rem;
+  color: var(--tp-text-muted);
+}
+.agl-seg button {
+  min-height: max(2.5rem, var(--tp-hit, 0px));
+  padding: 0 1rem;
+  border: 1px solid var(--tp-line-strong);
+  border-radius: 999px;
+  background: var(--tp-surface);
+  color: var(--tp-text);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.agl-seg button:hover {
+  background: var(--tp-surface-hover);
+}
+.agl-seg button[aria-pressed="true"] {
+  border-color: var(--tp-text);
+  background: var(--tp-text);
+  color: var(--tp-bg);
+}
+.agl-seg button:focus-visible {
+  outline: 2px solid var(--tp-focus-ring);
+  outline-offset: 2px;
+}
+.agl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agl-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.125rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--radius-md);
+  background: var(--tp-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  transition:
+    border-color 200ms,
+    box-shadow 200ms;
+}
+.agl-tile:hover,
+.agl-tile:has(.agl-stretch:focus-visible) {
+  border-color: var(--tp-line-strong);
+  box-shadow: 0 8px 20px -14px rgb(0 0 0 / 0.4);
+}
+.agl-tile:has(.agl-stretch:focus-visible) {
+  outline: 2px solid var(--tp-focus-ring);
+  outline-offset: 2px;
+}
+.agl-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.agl-role {
+  font-family: var(--font-scene-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tp-text-muted);
+}
+.agl-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.agl-stretch {
+  color: var(--tp-text);
+  text-decoration: none;
+}
+.agl-stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.agl-stretch:focus-visible {
+  outline: none;
+}
+.agl-meta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--tp-text-muted);
+}
+.agl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--tp-text-muted);
+}
+.agl-addr {
+  font-family: var(--font-scene-mono);
+}
+.agl-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--tp-primary-text);
+  font-weight: 600;
+}
+
+.agd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  color: var(--tp-primary-text);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.agd-back:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.agd-grid {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 900px) {
+  .agd-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .agd-wide {
+    grid-column: 1 / -1;
+  }
+}
+.agd-list {
+  display: grid;
+  gap: 0.375rem 1rem;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+@media (min-width: 560px) {
+  .agd-list {
+    grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+  }
+}
+.agd-skills {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agd-skill {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--radius-md);
+  background: var(--tp-surface-raised);
+}
+.agd-skill b {
+  display: block;
+  font-weight: 600;
+  color: var(--tp-text);
+}
+.agd-skill span {
+  font-size: 0.875rem;
+  color: var(--tp-text-muted);
+  overflow-wrap: anywhere;
+}
+.agd-raw {
+  margin: 0;
+  max-height: 22rem;
+  overflow: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--radius-md);
+  background: var(--tp-surface-raised);
+  font-family: var(--font-scene-mono);
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.agd-rec {
+  display: grid;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.agd-rec li {
+  display: grid;
+  gap: 0.25rem 1rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--tp-line);
+  font-size: 0.9375rem;
+}
+.agd-rec li:first-child {
+  border-top: 0;
+}
+@media (min-width: 760px) {
+  .agd-rec li {
+    grid-template-columns: minmax(0, 1.2fr) 8rem minmax(0, 1fr) 6rem;
+    align-items: center;
+  }
+}

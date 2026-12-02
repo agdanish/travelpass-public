@@ -1,0 +1,1307 @@
+/*
+ * Shell, scene and continuation styles shared by every motion page (docs/design/MOTION_PAGES.md, section 1).
+ * Values are tokens from theme.css; the only fixed colours are the scene grounds (pure black and white are token primitives).
+ * Pages tune their scene with one variable on the page root: `--scene-h` (default 100svh).
+ */
+
+:root {
+  --font-scene-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Pretendard Variable", monospace;
+  /* The About page's face: Quantico for Latin (see fonts-scene.css), Pretendard for Hangul, Arial Narrow as the last resort. */
+  --font-quantico: "Quantico", "Quantico Fallback", "Pretendard Variable", "Arial Narrow", sans-serif;
+  --tp-reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer components {
+  /* ───────────── Shell: fixed stack (banner + header), floating over a scene, solid once scrolled ───────────── */
+  .tp-shell {
+    --tp-stack-h: var(--tp-header-h);
+  }
+  .tp-stack {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+  }
+  .tp-header {
+    --hdr-fg: var(--tp-text);
+    --hdr-muted: var(--tp-text-muted);
+    --hdr-hover: var(--tp-surface-hover);
+    --hdr-inv: var(--tp-bg);
+    position: relative;
+    color: var(--hdr-fg);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease;
+  }
+  .tp-header[data-solid] {
+    background: color-mix(in oklab, var(--tp-bg) 94%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom-color: var(--tp-line);
+  }
+  /* Over a dark scene the transparent header carries light ink, in either theme. */
+  .tp-shell[data-scene="dark"] .tp-header:not([data-solid]) {
+    --hdr-fg: var(--color-white);
+    --hdr-muted: rgb(255 255 255 / 0.78);
+    --hdr-hover: rgb(255 255 255 / 0.14);
+    --hdr-inv: var(--color-black);
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.6), transparent);
+    background-origin: border-box;
+  }
+  /* Over a light scene (About) the transparent header carries dark ink, in either theme, on a light wash that fades out downward.
+     The scene's dark half runs up behind the controls on the right and, at some widths, behind the last links, so the wash (the
+     scene's own ground, invisible over the light half) keeps the ink legible wherever it falls. The focus ring is the dark
+     violet: the dark theme's lilac is 2:1 on this ground. */
+  .tp-shell[data-scene="light"] .tp-header:not([data-solid]) {
+    --hdr-fg: #17191a;
+    --hdr-muted: #3a3a3a;
+    --hdr-hover: rgb(0 0 0 / 0.07);
+    --hdr-inv: #f2f1f0;
+    --tp-focus-ring: #5a33ad;
+    background: linear-gradient(to bottom, rgb(242 241 240 / 0.94), rgb(242 241 240 / 0.8) 65%, rgb(242 241 240 / 0));
+    background-origin: border-box;
+  }
+  /* Over a scene that follows the theme, the transparent header sits on a soft wash of the page ground, so the links stay
+     readable where the picture reaches the top of the page. */
+  .tp-shell[data-scene="theme"] .tp-header:not([data-solid]) {
+    background: linear-gradient(to bottom, color-mix(in srgb, var(--tp-bg) 88%, transparent), transparent);
+    background-origin: border-box;
+  }
+  .tp-navlink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0 0.625rem;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--hdr-muted);
+    font-family: var(--font-scene-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+  .tp-navlink:hover {
+    color: var(--hdr-fg);
+    background: var(--hdr-hover);
+  }
+  .tp-navlink[aria-current="page"],
+  .tp-navlink[data-current],
+  .tp-navlink[aria-expanded="true"] {
+    color: var(--hdr-fg);
+  }
+  .tp-hbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--hdr-fg);
+    font-family: var(--font-display);
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .tp-hbtn:hover {
+    background: var(--hdr-hover);
+  }
+  /* The theme button draws the sun and the moon together: the one for the other theme sits in view, the current one is turned
+     away and small, so a switch turns one out and the other in (a quarter turn). */
+  .tp-tglyph {
+    position: relative;
+    display: grid;
+    width: 20px;
+    height: 20px;
+  }
+  .tp-tglyph > svg {
+    grid-area: 1 / 1;
+    transition:
+      transform 450ms var(--tp-reveal-ease),
+      opacity 260ms ease;
+  }
+  .tp-tglyph[data-for="dark"] > .tp-tglyph-moon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  .tp-tglyph[data-for="light"] > .tp-tglyph-sun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-tglyph > svg {
+      transition: none;
+    }
+  }
+  html[data-motion="off"] .tp-tglyph > svg {
+    transition: none;
+  }
+
+  /* Priority-plus bar: the track holds the list and the sliding indicator; the probe is a hidden copy used for measuring. */
+  .tp-nav {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .tp-nav-track {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+  }
+  .tp-nav-list,
+  .tp-nav-probe {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    white-space: nowrap;
+  }
+  .tp-nav-probe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .tp-nav-probe .tp-navlink::before {
+    content: attr(data-label);
+  }
+  .tp-nav-ind {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--hdr-fg);
+    opacity: var(--ind-o, 0);
+    transform: translateX(calc(var(--ind-x, 0) * 1px)) scaleX(calc(var(--ind-w, 0) / 100));
+    transform-origin: left center;
+    transition:
+      transform 320ms var(--tp-reveal-ease),
+      opacity 160ms ease;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-nav-ind {
+      transition: none;
+    }
+  }
+  [data-motion="off"] .tp-nav-ind {
+    transition: none;
+  }
+
+  /* EN | KO: one control, two buttons of one width, so the header never moves or wraps when the language changes. */
+  .tp-seg {
+    display: inline-flex;
+    align-items: stretch;
+    min-width: 0;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid color-mix(in oklab, var(--hdr-fg) 32%, transparent);
+    border-radius: var(--radius-pill);
+  }
+  .tp-seg-btn {
+    flex: none;
+    width: 40px;
+    min-height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--hdr-muted);
+    font-family: var(--font-scene-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+  .tp-seg-btn:hover {
+    color: var(--hdr-fg);
+  }
+  .tp-seg-btn[aria-pressed="true"] {
+    background: var(--hdr-fg);
+    color: var(--hdr-inv);
+  }
+  @media (max-width: 1023.98px) {
+    .tp-seg-btn {
+      width: 44px;
+      min-height: 44px;
+    }
+  }
+  /* Mode chip (replaces the full-width banner): a dot and a short word; the unused label sits as a hidden ghost in the same grid
+     cell, so the chip keeps one width in both modes. Borderless, so the reserved width reads as plain space; the pill only
+     appears on hover and while open. Below 480 px only the dot shows. */
+  .tp-chip {
+    --chip-dot: var(--tp-warning);
+    position: relative;
+    display: inline-grid;
+    align-items: center;
+    justify-items: start;
+    min-height: 2rem;
+    padding: 0 0.625rem 0 1.5rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--hdr-fg);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  .tp-chip[data-kind="live"] {
+    --chip-dot: var(--tp-success);
+  }
+  .tp-chip:hover,
+  .tp-chip[aria-expanded="true"] {
+    background: var(--hdr-hover);
+  }
+  .tp-chip::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.25rem;
+    border-radius: 50%;
+    background: var(--chip-dot);
+  }
+  .tp-chip[data-kind="live"]::before {
+    animation: tp-pulse 1.6s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-chip[data-kind="live"]::before {
+      animation: none;
+    }
+  }
+  [data-motion="off"] .tp-chip[data-kind="live"]::before {
+    animation: none;
+  }
+  .tp-chip-label,
+  .tp-chip::after {
+    grid-area: 1 / 1;
+  }
+  .tp-chip::after {
+    content: attr(data-ghost);
+    visibility: hidden;
+  }
+  @media (max-width: 479.98px) {
+    .tp-chip {
+      width: 2.75rem;
+      min-height: 2.75rem;
+      padding: 0;
+      justify-items: center;
+    }
+    .tp-chip::before {
+      left: 50%;
+      margin-left: -0.25rem;
+    }
+    .tp-chip-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .tp-chip::after {
+      display: none;
+    }
+  }
+  .tp-chip-pop {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 60;
+    width: min(22rem, calc(100vw - 24px));
+    padding: 0.75rem 0.875rem;
+  }
+  @media (max-width: 1023.98px) {
+    .tp-chip-pop {
+      position: fixed;
+      top: calc(var(--tp-stack-h) + 8px);
+      right: 12px;
+      left: 12px;
+      width: auto;
+    }
+  }
+  .tp-pop {
+    background: var(--tp-overlay);
+    border-color: var(--tp-line);
+    box-shadow: var(--tp-shadow-md);
+    color: var(--tp-text);
+  }
+  .tp-popitem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-md);
+    font-size: var(--text-body-sm);
+  }
+  .tp-popitem:hover,
+  .tp-popitem[aria-current="page"] {
+    background: var(--tp-surface-hover);
+  }
+
+  /* Full-screen menu (phone and tablet): a sheet behind the header, which stays on top with its controls. */
+  .tp-menu-full {
+    position: fixed;
+    inset: 0;
+    z-index: 39;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: calc(var(--tp-stack-h) + 12px) var(--tp-gutter) 40px;
+    background: var(--tp-bg);
+    color: var(--tp-text);
+    animation: tp-menu-in 200ms var(--tp-reveal-ease) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-menu-full {
+      animation: none;
+    }
+  }
+  [data-motion="off"] .tp-menu-full {
+    animation: none;
+  }
+  .tp-menu-groups {
+    display: grid;
+    gap: 28px;
+    max-width: var(--tp-content-w);
+    margin: 0 auto;
+  }
+  @media (min-width: 640px) {
+    .tp-menu-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 32px;
+    }
+  }
+  @media (min-width: 880px) {
+    .tp-menu-groups {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .tp-menu-groups ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tp-menu-group {
+    margin: 0 0 4px;
+    font-family: var(--font-scene-mono);
+    font-size: var(--text-overline);
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tp-text-subtle);
+  }
+  .tp-menu-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    border-bottom: 1px solid var(--tp-line);
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+  .tp-menu-row[aria-current="page"] {
+    color: var(--tp-primary-text);
+  }
+  @keyframes tp-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .tp-scene-wait {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--color-black);
+  }
+  .tp-scene-wait[data-tone="light"] {
+    background: #f2f1f0;
+  }
+  .tp-scene-wait[data-tone="theme"] {
+    background: var(--tp-bg);
+  }
+  .tp-scene-wait img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ───────────── Scene: the template's full scene, then a seam into the Continuation ───────────── */
+  .tp-scene {
+    position: relative;
+    isolation: isolate;
+    height: var(--scene-h, 100svh);
+    min-height: var(--scene-min, 560px);
+    overflow: clip;
+    background: var(--scene-bg, var(--color-black));
+    color: var(--scene-ink, var(--color-white));
+  }
+  .tp-scene-poster {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Continuation: the real content, in the shared components, tinted by the page's skin. */
+  .tp-cont {
+    position: relative;
+    background: var(--tp-bg);
+    color: var(--tp-text);
+  }
+  .tp-seam {
+    height: var(--seam-h, 160px);
+    background: linear-gradient(to bottom, var(--seam-from, var(--color-black)), var(--tp-bg));
+  }
+  .tp-cont-in {
+    margin-inline: auto;
+    width: 100%;
+    max-width: var(--cont-w, var(--tp-content-w));
+    padding: 0 var(--tp-gutter) 5rem;
+  }
+  .tp-cont-in[data-wide] {
+    --cont-w: var(--tp-wide-w);
+  }
+  .tp-eyebrow {
+    font-family: var(--font-scene-mono);
+    font-size: 0.75rem;
+    letter-spacing: var(--eyebrow-tracking, 0.2em);
+    text-transform: uppercase;
+    color: var(--tp-text-subtle);
+  }
+  /* Korean is not letter-spaced: the gaps would split the syllable blocks apart. */
+  .tp-eyebrow:lang(ko) {
+    letter-spacing: 0;
+  }
+  .tp-h2 {
+    font-family: var(--font-display);
+    font-weight: var(--h-weight, 600);
+    font-size: var(--h-size, clamp(1.75rem, 3.2vw, 2.75rem));
+    line-height: var(--h-lh, 1.12);
+    letter-spacing: var(--h-tracking, -0.02em);
+    color: var(--tp-text);
+  }
+  .tp-lead {
+    max-width: 44rem;
+    color: var(--tp-text-muted);
+    font-size: var(--text-body-lg);
+    line-height: 1.55;
+  }
+
+  /* Reveal on scroll: the page's own easing; instant under reduced motion and ?motion=off. */
+  .tp-reveal {
+    opacity: 0;
+    transform: translateY(var(--reveal-y, 18px));
+    transition:
+      opacity 800ms var(--reveal-ease, var(--tp-reveal-ease)),
+      transform 800ms var(--reveal-ease, var(--tp-reveal-ease));
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .tp-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tp-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+  html[data-motion="off"] .tp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html[data-motion="off"] *,
+  html[data-motion="off"] *::before,
+  html[data-motion="off"] *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: ?motion=off must beat every utility and keyframe */
+    animation-delay: 0s !important;
+    /* biome-ignore lint/complexity/noImportantStyles: ?motion=off must beat every utility and keyframe */
+    animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: ?motion=off must beat every utility and keyframe */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: ?motion=off must beat every utility and keyframe */
+    transition-delay: 0s !important;
+    /* biome-ignore lint/complexity/noImportantStyles: ?motion=off must beat every utility and keyframe */
+    transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: ?motion=off must beat every utility and keyframe */
+    scroll-behavior: auto !important;
+  }
+
+  /* ───────────── Skins: one set of variables per page, same components everywhere ───────────── */
+  .skin-cyber {
+    --radius-xs: 0;
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-2xl: 0;
+    --radius-pill: 0;
+    --h-weight: 700;
+    --h-size: clamp(2rem, 3.6vw, 3.25rem);
+    --h-tracking: -0.035em;
+    --eyebrow-tracking: 0.22em;
+    --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .skin-cyber .tp-card-title {
+    font-family: var(--font-scene-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--tp-text-muted);
+  }
+
+  /* Glass: frosted cards with a hairline rim and a soft lavender wash, like the shards above. */
+  .skin-glass {
+    --radius-xs: 0.375rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.5rem;
+    --h-weight: 500;
+    --h-size: clamp(2rem, 4.2vw, 3.6rem);
+    --h-tracking: -0.045em;
+    --reveal-ease: cubic-bezier(0.34, 1.35, 0.64, 1);
+    --reveal-y: 22px;
+    background-image: radial-gradient(
+      60rem 28rem at 82% 4rem,
+      color-mix(in oklab, var(--tp-primary) 16%, transparent),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+  }
+  .skin-glass .tp-card {
+    backdrop-filter: blur(14px);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--tp-text) 9%, transparent);
+  }
+
+  /* Retro: the compliance page. Inter at medium weight with tight tracking (the template's Helvetica look), plain-sentence
+     eyebrows, window-style card headers (see the unlayered rules below). */
+  .skin-retro {
+    --radius-md: 0.625rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.25rem;
+    --h-weight: 500;
+    --h-size: clamp(1.9rem, 3.5vw, 3.1rem);
+    --h-tracking: -0.035em;
+    --h-lh: 1.08;
+    --reveal-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --reveal-y: 14px;
+  }
+  .skin-retro .tp-h2 {
+    font-family: var(--font-sans);
+  }
+  .skin-retro .tp-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .skin-retro .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-retro .tp-card-title {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* Paper: the approvals page. Plain and high contrast: Inter at medium weight, plain-sentence eyebrows, strong borders on the
+     request cards (see inbox.css), no tints. */
+  .skin-paper {
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --h-weight: 500;
+    --h-size: clamp(1.9rem, 3.4vw, 3rem);
+    --h-tracking: -0.03em;
+    --h-lh: 1.1;
+    --reveal-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --reveal-y: 12px;
+  }
+  .skin-paper .tp-h2 {
+    font-family: var(--font-sans);
+  }
+  .skin-paper .tp-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .skin-paper .tp-dim {
+    color: var(--tp-text-muted);
+  }
+
+  /* Trust: the trust and limits page. Monospace eyebrows in the page's lavender, plain headings, small corners. */
+  .skin-trust {
+    --radius-md: 0.25rem;
+    --radius-lg: 0.375rem;
+    --radius-xl: 0.5rem;
+    --h-weight: 400;
+    --h-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    --h-tracking: -0.025em;
+    --h-lh: 1.12;
+    --eyebrow-tracking: 0.12em;
+    --reveal-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --reveal-y: 12px;
+  }
+  .skin-trust .tp-h2 {
+    font-family: var(--font-sans);
+  }
+  .skin-trust .tp-eyebrow {
+    color: var(--tp-primary-text);
+  }
+  .skin-trust .tp-dim {
+    color: var(--tp-text-muted);
+  }
+
+  /* Halftone: the FAQ page. Small corners and the template's own easing; the accordions take their colours from the theme. */
+  .skin-halftone {
+    --radius-md: 0.25rem;
+    --radius-lg: 0.375rem;
+    --radius-xl: 0.5rem;
+    --h-weight: 600;
+    --h-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    --h-tracking: -0.02em;
+    --h-lh: 1.12;
+    --reveal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --reveal-y: 12px;
+  }
+  .skin-halftone .tp-eyebrow {
+    color: var(--tp-primary-text);
+  }
+  .skin-halftone .tp-dim {
+    color: var(--tp-text-muted);
+  }
+
+  /* Nexto: the not-found page. Soft cards with large corners on the template's pale ground; plain headings at medium weight. */
+  .skin-nexto {
+    --radius-md: 0.75rem;
+    --radius-lg: 1.125rem;
+    --radius-xl: 1.5rem;
+    --h-weight: 500;
+    --h-size: clamp(1.8rem, 3.2vw, 2.75rem);
+    --h-tracking: -0.035em;
+    --h-lh: 1.1;
+    --reveal-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --reveal-y: 12px;
+  }
+  .skin-nexto .tp-eyebrow {
+    color: var(--tp-primary-text);
+  }
+  .skin-nexto .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-nexto .tp-card {
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.04);
+  }
+  .skin-nexto code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--tp-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Vault: the statuses and use-cases page. Light display type (Inter at weight 300, tight tracking), soft corners, a lilac eyebrow. */
+  .skin-vault {
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --h-weight: 300;
+    --h-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    --h-tracking: -0.04em;
+    --h-lh: 1.1;
+    --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --reveal-y: 16px;
+  }
+  .skin-vault .tp-h2 {
+    font-family: var(--font-sans);
+  }
+  .skin-vault .tp-eyebrow {
+    color: var(--tp-primary-text);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+  .skin-vault .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-vault code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--tp-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Signal: the regulation map. The template's small 7 px corners, Poppins at weight 500 with tight tracking and its own easing;
+     the cards get a faint glass edge below (unlayered). */
+  .skin-signal {
+    --radius-md: 0.4375rem;
+    --radius-lg: 0.625rem;
+    --radius-xl: 0.875rem;
+    --h-weight: 500;
+    --h-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    --h-tracking: -0.04em;
+    --h-lh: 1.08;
+    --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --reveal-y: 12px;
+  }
+  .skin-signal .tp-eyebrow {
+    color: var(--tp-primary-text);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+  .skin-signal .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-signal code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--tp-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+
+  /* Halo: the mandates page. The prism template's voice carried into the console: Poppins at weight 400 with tight tracking,
+     gentle corners, a mono eyebrow; the scene above is always dark, the console follows the theme. */
+  .skin-halo {
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --h-weight: 400;
+    --h-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    --h-tracking: -0.03em;
+    --h-lh: 1.06;
+    --reveal-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --reveal-y: 12px;
+  }
+  .skin-halo .tp-eyebrow {
+    color: var(--tp-primary-text);
+    font-weight: 500;
+  }
+  .skin-halo .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-halo code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--tp-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Cast: the institutions page. The template's plain, high-key voice: Inter at weight 400 with tight tracking, gentle corners. */
+  .skin-cast {
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --h-weight: 400;
+    --h-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    --h-tracking: -0.036em;
+    --h-lh: 1.02;
+    --reveal-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --reveal-y: 14px;
+  }
+  .skin-cast .tp-h2 {
+    font-family: var(--font-sans);
+  }
+  .skin-cast .tp-eyebrow {
+    color: var(--tp-primary-text);
+    font-weight: 500;
+  }
+  .skin-cast .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-cast code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--tp-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Ident: the disclaimer and privacy page. The template's black-and-white voice carried into the notice: sharp corners, Poppins
+     at weight 300, a mono eyebrow, hairlines instead of fills. */
+  .skin-ident {
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --h-weight: 300;
+    --h-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    --h-tracking: -0.01em;
+    --h-lh: 1.1;
+    --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --reveal-y: 10px;
+  }
+  .skin-ident .tp-eyebrow {
+    color: var(--tp-text-subtle);
+  }
+  .skin-ident .tp-h2 {
+    text-wrap: balance;
+  }
+  .skin-ident .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-ident code {
+    padding: 0.1em 0.35em;
+    background: var(--tp-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Stair: the About page. The template's squared, capitalised voice carried into the page below it: Quantico at weight 700 with
+     a hair of tracking, sharp corners, a violet accent word. The scene above is always light; this part follows the theme. */
+  .skin-stair {
+    --radius-xs: 0;
+    --radius-sm: 0;
+    --radius-md: 0;
+    --radius-lg: 0;
+    --radius-xl: 0;
+    --radius-2xl: 0;
+    --h-weight: 700;
+    --h-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    --h-tracking: 0.01em;
+    --h-lh: 1;
+    --eyebrow-tracking: 0.14em;
+    --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --reveal-y: 14px;
+  }
+  .skin-stair .tp-h2 {
+    font-family: var(--font-quantico);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .skin-stair .tp-eyebrow {
+    color: var(--tp-primary-text);
+    font-family: var(--font-quantico);
+    font-weight: 700;
+  }
+  .skin-stair .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-stair code {
+    padding: 0.1em 0.35em;
+    background: var(--tp-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Scanner: the audit log. Poppins at weight 400 with tight tracking (the template's serif is not used), soft corners, the
+     template's gentle easing and a mono eyebrow. */
+  .skin-scanner {
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.4rem;
+    --h-weight: 400;
+    --h-size: clamp(1.9rem, 3.4vw, 2.9rem);
+    --h-tracking: -0.025em;
+    --h-lh: 1.08;
+    --reveal-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --reveal-y: 14px;
+  }
+  .skin-scanner .tp-eyebrow {
+    color: var(--tp-primary-text);
+    font-weight: 500;
+  }
+  .skin-scanner .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-scanner code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--tp-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+
+  /* Dev: the developers page. Light display type (Poppins at weight 300), soft corners, a lilac eyebrow; code is set in the mono
+     face (inline code may break anywhere, so a long path never widens the page) and inside a code block it stays plain. */
+  .skin-dev {
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --h-weight: 300;
+    --h-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    --h-tracking: -0.035em;
+    --h-lh: 1.1;
+    --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --reveal-y: 16px;
+  }
+  .skin-dev .tp-eyebrow {
+    color: var(--tp-primary-text);
+    font-weight: 500;
+  }
+  .skin-dev .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-dev code {
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: var(--tp-surface-hover);
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+  .skin-dev .tp-code code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+    overflow-wrap: normal;
+  }
+
+  /* Registry: the agent registry. White cards with 6 px corners on the template's pale page; Poppins headings at medium weight. */
+  .skin-registry {
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --h-weight: 500;
+    --h-size: clamp(1.9rem, 3.4vw, 3rem);
+    --h-tracking: -0.03em;
+    --h-lh: 1.1;
+    --reveal-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+    --reveal-y: 12px;
+  }
+  .skin-registry .tp-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .skin-registry .tp-dim {
+    color: var(--tp-text-muted);
+  }
+
+  /* World: the how-it-works page. Black ground continues, heavy display type, hairline rules, small radii. */
+  .skin-world {
+    --radius-md: 0.375rem;
+    --radius-lg: 0.625rem;
+    --radius-xl: 0.875rem;
+    --h-weight: 800;
+    --h-size: clamp(2.1rem, 4.6vw, 4rem);
+    --h-tracking: -0.04em;
+    --eyebrow-tracking: 0.2em;
+    --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --reveal-y: 22px;
+  }
+  .skin-world .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-world .tp-h2 {
+    word-spacing: 0.06em;
+  }
+
+  /* Eye: the verify page's look. Warm-dark editorial: heavy display type, a violet rule on every card, small radii. */
+  .skin-eye {
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --h-weight: 800;
+    --h-size: clamp(2.1rem, 4.6vw, 4rem);
+    --h-tracking: -0.03em;
+    --eyebrow-tracking: 0.18em;
+    --reveal-ease: cubic-bezier(0.65, 0, 0.35, 1);
+    --reveal-y: 24px;
+  }
+  .skin-eye .tp-h2 {
+    word-spacing: 0.06em;
+  }
+  .skin-eye .tp-card-title {
+    font-family: var(--font-scene-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--tp-text-muted);
+  }
+  .skin-eye .tp-dim {
+    color: var(--tp-primary-text);
+  }
+
+  /* Dots: the receipt's look. Dotted rules like the halftone above, pill buttons, and a ticket stub with notches. */
+  .skin-dots {
+    --radius-md: 0.75rem;
+    --radius-lg: 1.25rem;
+    --radius-xl: 1.75rem;
+    --h-weight: 500;
+    --h-size: clamp(2rem, 3.75vw, 3.4rem);
+    --h-tracking: -0.035em;
+    --eyebrow-tracking: 0.14em;
+    --reveal-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --reveal-y: 20px;
+  }
+  .skin-dots .tp-card-title {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .skin-dots .tp-dim {
+    color: var(--tp-text-muted);
+  }
+  .skin-dots .tp-ticket {
+    --notch: 11px;
+    mask:
+      radial-gradient(circle var(--notch) at 0 4.5rem, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) left / 51%
+      100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 4.5rem, #0000 calc(var(--notch) - 0.5px), #000 var(--notch)) right /
+      51% 100% no-repeat;
+  }
+}
+
+/*
+ * Skin surfaces, unlayered on purpose: Card, Panel and KpiTile carry utility classes for their border and background,
+ * and a layered rule would lose to them.
+ */
+.skin-cyber .tp-card {
+  border-color: var(--tp-line-strong);
+}
+.skin-eye .tp-card {
+  border-color: var(--tp-line-strong);
+  border-top-color: color-mix(in oklab, var(--tp-primary) 72%, var(--tp-line-strong));
+}
+.skin-world .tp-card,
+.skin-world .tp-panel {
+  border-color: var(--tp-line-strong);
+}
+.skin-signal .tp-card {
+  border-color: color-mix(in oklab, var(--tp-text) 14%, transparent);
+}
+/* Retro cards read like small windows: a rule under the title bar. Unlayered, because the header carries the utility mb-3. */
+.skin-retro .tp-card {
+  border-color: var(--tp-line-strong);
+}
+.skin-retro .tp-card > header {
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--tp-line);
+}
+.skin-glass .tp-card {
+  background: color-mix(in oklab, var(--tp-surface) 72%, transparent);
+  border-color: color-mix(in oklab, var(--tp-text) 13%, transparent);
+}
+.skin-glass .tp-panel,
+.skin-glass .tp-kpi {
+  background: color-mix(in oklab, var(--tp-surface-raised) 60%, transparent);
+  border-color: color-mix(in oklab, var(--tp-text) 11%, transparent);
+}
+.skin-dots .tp-card:not(.tp-ticket) {
+  border: 1px dotted var(--tp-line-strong);
+  background: transparent;
+}
+.skin-dots .tp-panel {
+  border-style: dotted;
+  background: transparent;
+}
+
+/* Heading leading stays as designed in Korean too: theme.css gives :lang(ko) an unlayered line-height of 1.6. */
+.tp-h2 {
+  line-height: var(--h-lh, 1.12);
+}
+
+/* ───────────── Page transition: the boarding-pass scan (shell/stage.ts), on the live page so that input is never blocked ───────────── */
+/* The scan line: a thin violet-to-teal line. Idle it is invisible; while a transition runs (`data-scan` on <html>) it sweeps from
+   the left edge to the right one in 450 ms. `data-nav` drives the page: "out" fades the old page, lifts it 8 px and blurs it a
+   little (on its own composited layer), "in" wipes the new page in behind the line with a clip-path, "fade" is the 100 ms
+   fade of reduced motion. No View Transition: while one runs, the browser sends every pointer event to <html>. */
+.tp-scan {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 80;
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, #8248f3 14%, #2dd4bf 86%, transparent);
+  box-shadow:
+    0 0 14px 2px rgb(130 72 243 / 0.55),
+    0 0 36px 6px rgb(45 212 191 / 0.3);
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-scan] .tp-scan {
+  opacity: 1;
+  animation: tp-nav-scan 450ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+html[data-nav="out"] #main {
+  animation: tp-nav-out 160ms ease-in both;
+  will-change: transform, opacity, filter;
+}
+html[data-nav="in"] #main {
+  animation: tp-nav-in 290ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+}
+html[data-nav="fade"] #main {
+  animation: tp-nav-fade 100ms ease-out both;
+}
+@keyframes tp-nav-out {
+  to {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(-8px);
+  }
+}
+@keyframes tp-nav-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes tp-nav-scan {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw - 2px));
+  }
+}
+@keyframes tp-nav-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* The new headline: line by line, 60 ms apart (the delay comes from --tp-line, set per line in stage.ts). */
+.tp-line-in,
+.tp-line-fade {
+  animation: tp-line-in 380ms var(--tp-reveal-ease) both;
+  animation-delay: calc(var(--tp-line, 0) * 60ms);
+}
+.tp-line-fade {
+  animation-name: tp-line-fade;
+}
+@keyframes tp-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tp-line-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slim progress bar while a page chunk is still loading (shown only after 120 ms; the old page stays on screen). */
+.tp-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 90;
+  height: 2px;
+  background: linear-gradient(90deg, #8248f3, #2dd4bf);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  transition:
+    opacity 200ms ease,
+    transform 160ms ease;
+}
+.tp-progress[data-on] {
+  opacity: 1;
+  transform: scaleX(0.92);
+  transition:
+    opacity 120ms ease,
+    transform 9s cubic-bezier(0.1, 0.6, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-line-in,
+  .tp-line-fade {
+    animation: none;
+  }
+}
+[data-motion="off"] .tp-line-in,
+[data-motion="off"] .tp-line-fade {
+  animation: none;
+}
+
+/* ───────────── Theme switch (theme-switch.ts): a circle grows from the toggle and reveals the new theme. Only clip-path moves. ───────────── */
+/* The old theme stays put underneath as a still image; the new one is wiped in by the circle (centre and radius come from the
+   button, set on <html> as --tp-rx, --tp-ry, --tp-rr). The layers ignore the pointer, but the browser still hands every press to
+   <html> while they are up: theme-switch.ts ends the reveal on the first press and passes the click on. */
+::view-transition,
+::view-transition-group(*),
+::view-transition-image-pair(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  pointer-events: none;
+}
+html[data-theme-vt]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-vt]::view-transition-new(root) {
+  animation: tp-theme-reveal 550ms cubic-bezier(0.22, 0.8, 0.2, 1) both;
+  mix-blend-mode: normal;
+}
+@keyframes tp-theme-reveal {
+  from {
+    clip-path: circle(0 at var(--tp-rx, 100%) var(--tp-ry, 0));
+  }
+  to {
+    clip-path: circle(var(--tp-rr, 150vmax) at var(--tp-rx, 100%) var(--tp-ry, 0));
+  }
+}
+
+/* Without the API (or while a page transition runs): for 250 ms every element eases its colours (and only these) from the old
+   theme to the new. The class is put on <html> just before the switch and removed after it, so no other transition in the app
+   is ever overridden for good. */
+html.tp-theme-fade *,
+html.tp-theme-fade *::before,
+html.tp-theme-fade *::after {
+  /* biome-ignore lint/complexity/noImportantStyles: the temporary fade must beat each element's own transition for 250 ms */
+  transition-property: background-color, color, border-color, fill, stroke, box-shadow !important;
+  /* biome-ignore lint/complexity/noImportantStyles: the temporary fade must beat each element's own transition for 250 ms */
+  transition-duration: 250ms !important;
+  /* biome-ignore lint/complexity/noImportantStyles: the temporary fade must beat each element's own transition for 250 ms */
+  transition-timing-function: ease !important;
+  /* biome-ignore lint/complexity/noImportantStyles: the temporary fade must beat each element's own transition for 250 ms */
+  transition-delay: 0s !important;
+}

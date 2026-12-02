@@ -1,0 +1,17 @@
+{
+  "name": "@travelpass/core",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "viem": "2.58.4",
+    "zod": "^4.6.7",
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "@noble/ciphers": "2.4.0",
+    "@travelpass/config": "workspace:*"
+  }
+}

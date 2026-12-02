@@ -1,0 +1,10 @@
+﻿{
+  "asOf": "2026-11-27",
+  "jurisdiction": "KR",
+  "institution": "kr-registered-vasp",
+  "counterparty": "kr-registered-vasp",
+  "transfer": "virtual-asset",
+  "amountKrw": "999999",
+  "fictional": true,
+  "prototypeZeroThreshold": true
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">TravelPass - violet solid</title>
+  <desc id="desc">Symmetric boarding-pass ticket with a sharp compliance check continuing into an upward teal payment arrow.</desc>
+  <defs>
+    <linearGradient id="violet" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse" color-interpolation="sRGB">
+      <stop offset="0" stop-color="#9F6FFD"/><stop offset="1" stop-color="#8248F3"/>
+    </linearGradient>
+    <path id="ticket" d="M 224 0 H 800 A 224 224 0 0 1 1024 224 V 448 A 64 64 0 0 0 1024 576 V 800 A 224 224 0 0 1 800 1024 H 224 A 224 224 0 0 1 0 800 V 576 A 64 64 0 0 0 0 448 V 224 A 224 224 0 0 1 224 0 Z"/>
+    <clipPath id="ticket-clip"><use href="#ticket" xlink:href="#ticket"/></clipPath>
+  </defs>
+  <rect width="1024" height="1024" fill="#000000"/>
+  <use href="#ticket" xlink:href="#ticket" fill="#8248F3"/>
+  
+  <path d="M 218 467 L 427 676 L 786 317" fill="none" stroke="#FFFFFF" stroke-width="96" stroke-linejoin="miter" stroke-linecap="butt"/>
+  <path d="M 550 281 H 840 V 570 H 744 V 377 H 550 Z" fill="#2DD4BF"/>
+</svg>

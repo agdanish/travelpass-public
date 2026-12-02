@@ -1,0 +1,419 @@
+/*
+ * About (template "Targo Hero + About"): two light sections in one scene.
+ *  - the hero (.ab-hero): a staircase headline and one chamfered button over a render that bleeds off the right edge (clipped, so
+ *    there is no sideways scroll), with the template's scrim on the left 70 %;
+ *  - the about block (.ab-about): a staircase heading, a paragraph and a button beside a second render, tinted violet with a
+ *    `hue` blend.
+ * The template's navbar and footer are the shared shell; the hero is offset by the shell's header height instead. The palette
+ * follows the theme: light is the template's warm grey; dark is the page's own dark ground with the two renders inverted
+ * (`--ab-art`), so the white half of the hero becomes the ground and the white props turn to graphite. Not in a cascade layer on
+ * purpose (see cyber.css): display type keeps
+ * its own leading in Korean too (theme.css gives :lang(ko) an unlayered line-height of 1.6 on every element).
+ */
+.ab-hero :where(*),
+.ab-about :where(*) {
+  line-height: inherit;
+}
+/* The palette sits on <main>, so the Continuation's seam can read the scene's last colour as well. */
+main[data-route="/about"] {
+  --ab-ground: #f2f1f0;
+  --ab-ground-2: #f7f6f8;
+  --ab-ink: #2b3033;
+  --ab-body: #565b5e;
+  --ab-accent: var(--tp-primary);
+  --ab-accent-hover: #9f6ffd;
+  --ab-edge: #5a33ad;
+  --ab-ring: #2dd4bf;
+  --ab-ring-ink: #101012;
+  --ab-art: none;
+}
+/* Dark: the lilac accent (the brand violet is 4:1 on this ground, the lilac 5.9:1), a light edge on the button, and the ring's
+   outer edge in the ground colour (teal alone is 10:1 here). */
+[data-theme="dark"] main[data-route="/about"] {
+  --ab-ground: #080809;
+  --ab-ground-2: #0e0e11;
+  --ab-ink: #f2f1f0;
+  --ab-body: #b9bcc0;
+  --ab-accent: #9f6ffd;
+  --ab-accent-hover: #c4a8ff;
+  --ab-edge: #c4a8ff;
+  --ab-ring-ink: #080809;
+  --ab-art: invert(1) hue-rotate(180deg);
+}
+.ab-hero,
+.ab-about {
+  --ab-gutter: clamp(20px, 9vw, 118px);
+  --ab-step: min(238px, 28vw);
+  color: var(--ab-ink);
+  font-family: var(--font-quantico);
+  line-height: 1.4;
+}
+
+/* ───────────── Hero ───────────── */
+.ab-hero {
+  /* What is left of the scene once the shell's floating header (banner and bar) is taken off: the vh caps below follow it. */
+  --avail: calc(var(--scene-h, 100svh) - var(--tp-stack-h, 97px));
+  height: auto;
+  min-height: var(--scene-h, 100svh);
+  padding-top: var(--tp-stack-h, 97px);
+  background: var(--ab-ground);
+}
+
+/* The plate: the poster and the video share one box; the video fades in over the poster. The box is 99 % of the scene wide and
+   starts 21 % in, so its right 20 % lies past the edge: the scene's overflow clip cuts it. */
+.ab-media {
+  position: absolute;
+  top: 0;
+  right: -20%;
+  width: 99%;
+  pointer-events: none;
+}
+.ab-still {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  /* The renders follow the theme: untouched in light, inverted (hue kept) in dark. */
+  filter: var(--ab-art, none);
+}
+.ab-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  pointer-events: none;
+  filter: var(--ab-art, none);
+}
+.ab-hero[data-ready] .ab-video,
+.ab-about[data-ready] .ab-video {
+  opacity: 1;
+}
+
+/* The template's scrim: the page colour over the left 70 %, thinning toward the render. */
+.ab-scrim {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 70%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--ab-ground) 0%,
+    var(--ab-ground) 55%,
+    color-mix(in srgb, var(--ab-ground) 85%, transparent) 78%,
+    color-mix(in srgb, var(--ab-ground) 0%, transparent) 100%
+  );
+}
+/* The shell's floating header sits over the half of the render that is the opposite tone (the bright half in dark, the dark half
+   in light): a wash of the ground colour from the top edge keeps its ink readable in both themes. */
+.ab-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: calc(var(--tp-stack-h, 97px) + 36px);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--ab-ground) 0%,
+    color-mix(in srgb, var(--ab-ground) 82%, transparent) 55%,
+    color-mix(in srgb, var(--ab-ground) 0%, transparent) 100%
+  );
+}
+.ab-body {
+  position: relative;
+  z-index: 2;
+}
+
+.ab-h1,
+.ab-h2 {
+  margin: 0;
+  font-family: var(--font-quantico);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.ab-l {
+  display: block;
+}
+.ab-acc {
+  color: var(--ab-accent);
+}
+/* The vh caps keep the headline and the button inside one screen on a short monitor. */
+.ab-h1 {
+  padding: min(clamp(40px, 9vw, 120px), calc(var(--avail) * 0.09)) 20px
+    min(clamp(24px, 4vw, 44px), calc(var(--avail) * 0.05)) var(--ab-gutter);
+  font-size: max(28px, min(clamp(34px, 7.6vw, 80px), calc(var(--avail) * 0.1)));
+}
+.ab-h1 .ab-in {
+  margin-left: var(--ab-step);
+}
+.ab-cta-row {
+  margin: 0;
+  padding: 0 20px min(clamp(36px, 6vw, 80px), calc(var(--avail) * 0.07)) calc(var(--ab-gutter) + var(--ab-step));
+}
+
+/* ───────────── About block ───────────── */
+.ab-about {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+  /* No padding on the right: the render touches the screen edge. */
+  padding: clamp(60px, 10vw, 140px) 0 clamp(30px, 5vw, 70px) var(--ab-gutter);
+  overflow-x: clip;
+  background: linear-gradient(180deg, var(--ab-ground) 0%, var(--ab-ground-2) 18%, var(--ab-ground-2) 100%);
+}
+.ab-copy {
+  flex: 1 1 420px;
+  min-width: min(300px, 100%);
+  /* The render touches the right edge; the text must not (the template's text did on a phone). */
+  padding-right: 20px;
+}
+.ab-h2 {
+  font-size: clamp(34px, 6.5vw, 72px);
+}
+.ab-h2 .ab-in {
+  margin-left: min(160px, 18vw);
+}
+.ab-p {
+  max-width: 520px;
+  margin: 32px 0 0 min(160px, 18vw);
+  color: var(--ab-body);
+  font-size: clamp(14px, 1.6vw, 17px);
+  line-height: 1.7;
+}
+.ab-side {
+  position: relative;
+  display: flex;
+  flex: 1 1 360px;
+  justify-content: flex-end;
+  min-width: min(280px, 100%);
+}
+.ab-frame {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 644px;
+  pointer-events: none;
+  /* A short feather on the edges that meet the page (the right edge is flush with the screen), so the render's own grey never
+     shows as a box where the section's gradient has not yet reached it. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent),
+    linear-gradient(to right, transparent, #000 28px);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 28px), transparent),
+    linear-gradient(to right, transparent, #000 28px);
+  mask-composite: intersect;
+}
+/* The tint: the brand violet over the render, blended by hue, so its orange glows turn violet and its whites stay white. */
+.ab-tint {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: var(--ab-accent);
+  mix-blend-mode: hue;
+  pointer-events: none;
+}
+
+/* ───────────── Chamfered button ───────────── */
+/* The face is clipped to its corners (a clip also cuts a focus outline), so the ring is two chamfered layers behind the face:
+   teal, then a thin ink edge, because teal alone is 1.7:1 on this light ground and the edge carries the 3:1. The glow is a
+   drop-shadow on the link, which follows the clipped shape. */
+.ab-btn {
+  --ch: 16px;
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  text-decoration: none;
+  filter: drop-shadow(0 10px 14px rgb(130 72 243 / 0.3));
+  transition: filter 200ms ease;
+}
+.ab-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 34px;
+  border: 1px solid var(--ab-edge);
+  background: var(--tp-primary);
+  color: var(--tp-on-primary);
+  font-size: clamp(13px, 2.2vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ch)) 0,
+    100% var(--ch),
+    100% 100%,
+    var(--ch) 100%,
+    0 calc(100% - var(--ch))
+  );
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.ab-dash {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+.ab-btn::before,
+.ab-btn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  opacity: 0;
+  pointer-events: none;
+}
+.ab-btn::before {
+  inset: -4.5px;
+  background: var(--ab-ring-ink);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ch) - 2.64px) 0,
+    100% calc(var(--ch) + 2.64px),
+    100% 100%,
+    calc(var(--ch) + 2.64px) 100%,
+    0 calc(100% - var(--ch) - 2.64px)
+  );
+}
+.ab-btn::after {
+  inset: -3px;
+  background: var(--ab-ring);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ch) - 1.76px) 0,
+    100% calc(var(--ch) + 1.76px),
+    100% 100%,
+    calc(var(--ch) + 1.76px) 100%,
+    0 calc(100% - var(--ch) - 1.76px)
+  );
+}
+.ab-btn:hover {
+  filter: drop-shadow(0 12px 20px rgb(130 72 243 / 0.5));
+}
+.ab-btn:focus {
+  outline: none;
+}
+.ab-btn:focus-visible::before,
+.ab-btn:focus-visible::after {
+  opacity: 1;
+}
+/* White on the lighter violet is 3.4:1, so the label turns to ink there (5.6:1). */
+.ab-btn:hover .ab-face {
+  border-color: var(--ab-accent-hover);
+  background: var(--ab-accent-hover);
+  color: #101012;
+}
+.ab-copy .ab-btn {
+  margin: 36px 0 0 min(160px, 18vw);
+}
+
+/* Korean: Pretendard, whose syllables are full-height blocks about 1em wide (the capitals the size was drawn for are about 0.6em),
+   so the lines need room above and below and a smaller size, or they run into the dark half of the render. No tracking inside a
+   word. */
+.ab-h1:lang(ko),
+.ab-h2:lang(ko) {
+  letter-spacing: 0;
+  line-height: 1.12;
+}
+.ab-h1:lang(ko) {
+  font-size: max(26px, min(clamp(30px, 6vw, 80px), calc(var(--avail) * 0.1)));
+}
+.ab-face:lang(ko) {
+  letter-spacing: 0.04em;
+}
+.ab-p:lang(ko) {
+  line-height: 1.8;
+}
+
+/* ───────────── Phones and narrow windows (the template's 700 px) ───────────── */
+@media (max-width: 700px) {
+  /* The render starts under the shell's banner (which can be three lines tall here), so the sphere is not hidden by it. */
+  .ab-media {
+    top: var(--tp-banner-h, 0px);
+    right: auto;
+    left: -12%;
+    width: 119%;
+  }
+  .ab-scrim {
+    display: none;
+  }
+  .ab-h1,
+  .ab-h1:lang(ko) {
+    margin-top: 360px;
+    padding: 0 20px 28px;
+    font-size: clamp(34px, 10vw, 56px);
+  }
+  .ab-cta-row {
+    padding: 0 20px 36px calc(20px + var(--ab-step));
+  }
+  .ab-face {
+    padding: 18px 26px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ab-face {
+    border: 2px solid ButtonText;
+  }
+  .ab-btn:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-video,
+  .ab-btn,
+  .ab-face {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* ───────────── The page below the scene (skin stair) ───────────── */
+/* Unlayered, because Card, KpiTile and the headings carry utility classes for their font and size. */
+.skin-stair .ac-acc {
+  color: var(--tp-primary-text);
+}
+.skin-stair .ac-title {
+  font-family: var(--font-quantico);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.skin-stair .tp-card-title {
+  font-family: var(--font-quantico);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.skin-stair .tp-kpi .tp-num {
+  font-family: var(--font-quantico);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.skin-stair .tp-card,
+.skin-stair .tp-kpi {
+  border-color: var(--tp-line-strong);
+}
+.skin-stair .ac-title:lang(ko),
+.skin-stair .tp-card-title:lang(ko) {
+  letter-spacing: 0;
+  line-height: 1.3;
+}

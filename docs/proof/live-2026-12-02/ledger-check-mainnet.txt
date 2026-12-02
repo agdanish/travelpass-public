@@ -1,0 +1,4 @@
+  hsk-mainnet (chain 177) · ledger 0x5442BB241037057Ea47B2D5f1512413857C1e53d · 2 record(s)
+ 1  0x9aee9a64…  Settled                         0.500101 USDC → 0x0653…BEC7
+ 2  0xa2e87415…  Refused  DENYLIST_BENEFICIARY   
+✓ totals: Settled 1 · Refused 1

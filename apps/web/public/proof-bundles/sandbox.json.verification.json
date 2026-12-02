@@ -1,0 +1,120 @@
+{
+  "mode": "simulated payment rail",
+  "verifiedAt": "2026-11-26T13:51:13.178Z",
+  "measurement": {
+    "samples": 1,
+    "flowElapsedMs": 1991,
+    "scope": "Local anvil/mock HSP with auto approvals; not a live latency or fiat-cost benchmark",
+    "gas": [
+      {
+        "kind": "attest",
+        "hash": "0xa2b8ea62679e596581ace831eced4d31def1ac4ebf6d8eb3f0553b644b68fd40",
+        "gasUsed": "428554",
+        "effectiveGasPriceWei": "1162399840",
+        "costWei": "498151101031360"
+      },
+      {
+        "kind": "settlement",
+        "hash": "0x928132a8de534592f42ede7b88ba963bdabd1c45731606a8ea3851951959795a",
+        "gasUsed": "82623",
+        "effectiveGasPriceWei": "1142679836",
+        "costWei": "94411636089828"
+      },
+      {
+        "kind": "settle",
+        "hash": "0x2a78c4c7dcbb17a90f0e3bdd873ec0039c409e6a82caf1e69ea27cab9df3363f",
+        "gasUsed": "131935",
+        "effectiveGasPriceWei": "1124943096",
+        "costWei": "148419367370760"
+      }
+    ]
+  },
+  "ok": true,
+  "checks": [
+    {
+      "id": "integrity",
+      "ok": true,
+      "detail": "Canonical bundle hash (integrity, not an identity trust anchor)"
+    },
+    {
+      "id": "principal-signature",
+      "ok": true,
+      "detail": "Principal-signed delegated authority"
+    },
+    {
+      "id": "authority-binding",
+      "ok": true,
+      "detail": "Clearance commits to this authority and settlement asset"
+    },
+    {
+      "id": "institution-identities",
+      "ok": true,
+      "detail": "One public signer per distinct institution; confirm against the registry"
+    },
+    {
+      "id": "bilateral-clearance",
+      "ok": true,
+      "detail": "Both clearance signatures recover to the supplied institution identities"
+    },
+    {
+      "id": "exact-payment-consent",
+      "ok": true,
+      "detail": "Each institution signed the same preparation and wallet signing digest"
+    },
+    {
+      "id": "transaction-binding",
+      "ok": true,
+      "detail": "Unsigned token transaction matches payer, payee, exact raw amount, chain and token"
+    },
+    {
+      "id": "consent-window",
+      "ok": true,
+      "detail": "Consent expiry is bounded by clearance and quote; historical proof is not fresh spending authority"
+    },
+    {
+      "id": "trusted-contracts",
+      "ok": true,
+      "detail": "Contracts and networks match independently selected deployment anchors"
+    },
+    {
+      "id": "trusted-principal",
+      "ok": true,
+      "detail": "Principal signing identity matched against independently approved customer directory"
+    },
+    {
+      "id": "rpc-networks",
+      "ok": true,
+      "detail": "RPC network identities"
+    },
+    {
+      "id": "registered-authority",
+      "ok": true,
+      "detail": "Historical registry binds payer authority and both active agents to institutions"
+    },
+    {
+      "id": "registered-signer:HANGANG-KR",
+      "ok": true,
+      "detail": "Signer matched against trusted registry at authorization observation block"
+    },
+    {
+      "id": "registered-signer:HARBOUR-HK",
+      "ok": true,
+      "detail": "Signer matched against trusted registry at authorization observation block"
+    },
+    {
+      "id": "historical-window",
+      "ok": true,
+      "detail": "Authority/consent valid at the recorded observation block (not proof of off-chain wall-clock execution time)"
+    },
+    {
+      "id": "ledger-settlement",
+      "ok": true,
+      "detail": "Trusted ledger binds clearance and exact settled transaction"
+    },
+    {
+      "id": "settlement-receipt",
+      "ok": true,
+      "detail": "Transfer 501650 raw 0xb321318737882F0d578964b39077f56C4C3f391F → 0x2CDc0aF01f4De84B0A2aFFB33f6A50D796c5371c and AuthorizationUsed found in 0x928132a8de534592f42ede7b88ba963bdabd1c45731606a8ea3851951959795a"
+    }
+  ]
+}

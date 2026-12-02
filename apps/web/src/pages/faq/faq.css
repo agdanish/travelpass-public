@@ -1,0 +1,311 @@
+/*
+ * FAQ scene (template "Halftone"): a live field of round dots, a centred heading, a glass accordion and a glass panel of links.
+ * The scene stays dark in both themes. Its sizes use the template's own unit, --u (1/1600 of the width or 1/940 of the height,
+ * whichever is smaller), clamped so the text stays readable in a small desktop window; phones use 1 px. The accordion rules are
+ * shared with the Continuation below (.hf-cont), which takes its colours from the theme. Not in a cascade layer on purpose
+ * (see cyber.css).
+ */
+.hf :where(*) {
+  line-height: inherit;
+}
+.hf {
+  --u: clamp(0.9px, min(100vw / 1600, 100vh / 940), 1.5px);
+  --hf-ink: #f4effc;
+  --hf-mid: #cfc6e0;
+  --hf-line: rgb(190 160 255 / 0.16);
+  --hf-glass: rgb(20 12 38 / 0.78);
+  --hf-rim: rgb(176 132 254 / 0.2);
+  --hf-code: rgb(255 255 255 / 0.1);
+  --hf-q: max(15px, calc(17 * var(--u)));
+  --hf-a: max(14px, calc(15 * var(--u)));
+  --hf-pad: calc(17 * var(--u));
+  --hf-gap: calc(20 * var(--u));
+  --hf-chev: calc(14 * var(--u));
+  --scene-bg: #05030a;
+  height: auto;
+  min-height: 100svh;
+  background: #05030a;
+  color: var(--hf-ink);
+  font-family: var(--font-sans);
+  line-height: 1.35;
+}
+.hf-cont {
+  --hf-ink: var(--tp-text);
+  --hf-mid: var(--tp-text-muted);
+  --hf-line: var(--tp-line);
+  --hf-code: var(--tp-surface-hover);
+  --hf-link: var(--tp-primary-text);
+  --hf-q: 1rem;
+  --hf-a: 0.9375rem;
+  --hf-pad: 1rem;
+  --hf-gap: 1.25rem;
+  --hf-chev: 0.875rem;
+}
+
+/* The accordion, in the scene and in the Continuation. */
+.hf-q {
+  border-bottom: 1px solid var(--hf-line);
+}
+.hf-q:last-child {
+  border-bottom: 0;
+}
+.hf-h {
+  margin: 0;
+  font: inherit;
+}
+.hf-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hf-gap);
+  width: 100%;
+  padding: var(--hf-pad) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--hf-q);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-align: left;
+  cursor: pointer;
+}
+.hf-chev {
+  flex: none;
+  width: var(--hf-chev);
+  height: var(--hf-chev);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hf-q[data-open] .hf-chev {
+  transform: rotate(180deg);
+}
+.hf-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  /* a folded answer is hidden for everyone, once the fold has finished */
+  visibility: hidden;
+  transition:
+    grid-template-rows 400ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s linear 400ms;
+}
+.hf-q[data-open] .hf-a {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hf-a,
+  .hf-chev {
+    transition: none;
+  }
+}
+.hf-a > div {
+  overflow: hidden;
+}
+.hf-a p {
+  margin: 0;
+  padding: 0 var(--hf-gap) var(--hf-gap) 0;
+  font-size: var(--hf-a);
+  line-height: 1.6;
+  color: var(--hf-mid);
+}
+.hf-a code {
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  background: var(--hf-code);
+  color: var(--hf-ink);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.hf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  color: var(--hf-link, var(--hf-ink));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.hf-link:hover {
+  text-decoration-thickness: 2px;
+}
+.hf-btn:focus-visible,
+.hf-link:focus-visible,
+.hf-more:focus-visible,
+.hf-links a:focus-visible {
+  outline: 2px solid var(--hf-ink);
+  outline-offset: 3px;
+}
+
+/* The scene. */
+.hf-dots {
+  position: absolute;
+  /* the field starts under the header stack, so the menu never sits on dots */
+  inset: var(--tp-stack-h, 96px) 0 0;
+}
+.hf-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hf-in {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: calc(var(--tp-stack-h, 96px) + 28 * var(--u)) calc(28 * var(--u)) calc(28 * var(--u));
+}
+.hf-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: calc(40 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--hf-ink);
+  text-shadow: 0 0 calc(14 * var(--u)) #05030a;
+}
+.hf-card {
+  width: calc(688 * var(--u));
+  max-width: 100%;
+  margin-top: calc(22 * var(--u));
+  padding: calc(4 * var(--u)) calc(21 * var(--u));
+  background: var(--hf-glass);
+  border: 1px solid var(--hf-rim);
+  border-radius: calc(6 * var(--u));
+  -webkit-backdrop-filter: blur(calc(10 * var(--u)));
+  backdrop-filter: blur(calc(10 * var(--u)));
+  box-shadow: 0 calc(20 * var(--u)) calc(60 * var(--u)) rgb(0 0 0 / 0.45);
+}
+.hf-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: max(36px, var(--tp-hit, 0px));
+  margin: calc(22 * var(--u)) 0 calc(44 * var(--u));
+  padding: 6px 16px;
+  border: 1px solid var(--hf-rim);
+  border-radius: 999px;
+  background: var(--hf-glass);
+  -webkit-backdrop-filter: blur(calc(10 * var(--u)));
+  backdrop-filter: blur(calc(10 * var(--u)));
+  color: var(--hf-mid);
+  font-size: var(--hf-a);
+  text-decoration: none;
+  transition: color 200ms;
+}
+.hf-more:hover {
+  color: var(--hf-ink);
+}
+
+/* The panel at the bottom: the template's footer, here the site's own page list. */
+.hf-panel {
+  display: grid;
+  width: 100%;
+  margin-top: auto;
+  gap: calc(40 * var(--u));
+  padding: calc(46 * var(--u)) calc(64 * var(--u)) calc(44 * var(--u));
+  background: linear-gradient(180deg, rgb(24 14 46 / 0.86), rgb(54 30 104 / 0.84));
+  border: 1px solid rgb(176 132 254 / 0.14);
+  border-radius: calc(6 * var(--u));
+  -webkit-backdrop-filter: blur(calc(12 * var(--u)));
+  backdrop-filter: blur(calc(12 * var(--u)));
+}
+.hf-brand {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  font-family: var(--font-display);
+  font-size: max(20px, calc(25 * var(--u)));
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.hf-mark {
+  width: max(30px, calc(38 * var(--u)));
+  height: max(30px, calc(38 * var(--u)));
+}
+.hf-tag {
+  max-width: calc(440 * var(--u));
+  margin: calc(20 * var(--u)) 0 0;
+  font-size: var(--hf-a);
+  line-height: 1.6;
+  color: #e4daf6;
+}
+.hf-fine {
+  margin: calc(26 * var(--u)) 0 0;
+  font-size: max(13px, calc(14 * var(--u)));
+  color: #d3c8ea;
+}
+.hf-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+.hf-lh {
+  margin: 0 0 calc(14 * var(--u));
+  font-size: max(14px, calc(15 * var(--u)));
+  font-weight: 600;
+}
+.hf-links ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hf-links li {
+  margin: 0 0 calc(4 * var(--u));
+}
+.hf-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: max(28px, var(--tp-hit, 0px));
+  color: #e4daf6;
+  font-size: max(14px, calc(14.5 * var(--u)));
+  text-decoration: none;
+  transition: color 200ms;
+}
+.hf-links a:hover,
+.hf-links a[aria-current="page"] {
+  color: #fff;
+}
+.hf-links a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 1100px) {
+  .hf-panel {
+    grid-template-columns: 1fr auto;
+  }
+  .hf-links {
+    grid-template-columns: repeat(3, calc(196 * var(--u)));
+    gap: calc(8 * var(--u));
+  }
+}
+@media (max-width: 820px) {
+  .hf {
+    --u: 1px;
+  }
+  .hf-in {
+    padding: calc(var(--tp-stack-h, 96px) + 24px) 16px 16px;
+  }
+  .hf-title {
+    font-size: 32px;
+  }
+  .hf-card {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .hf-panel {
+    gap: 28px;
+    padding: 32px 24px;
+  }
+  .hf-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,435 @@
+/*
+ * Statuses and use cases scene (template "Vaultra"): a black night with a dotted globe rising from the bottom (a picture with a
+ * looping video over it, both self-hosted and re-coloured to the brand violet and teal), thin light lines, glass chips that ride
+ * the lines, a light gradient headline and one pill CTA. Dark in both themes (the scene carries data-theme="dark", so the status
+ * tokens below are the dark ones). Not in a cascade layer on purpose (see cyber.css).
+ */
+.gl :where(*) {
+  line-height: inherit;
+}
+.gl {
+  --gl-ink: #fff;
+  --gl-sub: rgb(226 224 238);
+  --gl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --scene-bg: #000;
+  container-type: size;
+  background: #000;
+  color: var(--gl-ink);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
+/* The plate: the picture's own 16:9 box, scaled to cover the scene and anchored at the bottom. The chips use the same box, so they
+   stay on the light lines at every size. */
+.gl-plate,
+.gl-rail {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100cqw, calc(100cqh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  transform: translateX(-50%);
+}
+.gl-plate {
+  overflow: hidden;
+  pointer-events: none;
+}
+.gl-still,
+.gl-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gl-video {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+.gl[data-ready] .gl-video {
+  opacity: 1;
+}
+/* Feathered edges: the sides on very wide screens, the top where the plate is taller than the scene. They sit above the picture
+   and the video (later siblings paint over earlier ones, so they need their own layer). */
+.gl-plate::before,
+.gl-plate::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.gl-plate::before {
+  inset: 0 0 auto;
+  height: 22%;
+  background: linear-gradient(to bottom, #000, transparent);
+}
+.gl-plate::after {
+  inset: 0;
+  background: linear-gradient(to right, #000, transparent 7%, transparent 93%, #000);
+}
+/* The globe dissolves into the black below it, so the seam into the page has no edge. */
+.gl-fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 26%;
+  background: linear-gradient(to bottom, transparent, #000 96%);
+  pointer-events: none;
+}
+
+/* The chips. */
+.gl-rail {
+  z-index: 1;
+  pointer-events: none;
+}
+.gl-rail ul {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gl-chip-li {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+}
+.gl-chip {
+  --chip: var(--tp-st-cleared-fg);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 26px color-mix(in srgb, var(--chip) 38%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.28);
+  color: var(--chip);
+  pointer-events: auto;
+  text-decoration: none;
+  transition:
+    scale 250ms var(--gl-ease),
+    box-shadow 250ms ease;
+  animation: gl-bob 6s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -1.3s);
+}
+.gl-chip[data-tone="refused"] {
+  --chip: var(--tp-st-refused-fg);
+}
+.gl-chip[data-tone="pending"] {
+  --chip: var(--tp-st-pending-approval-fg);
+}
+.gl-chip[data-tone="frozen"] {
+  --chip: var(--tp-st-frozen-fg);
+}
+.gl-chip:hover,
+.gl-chip:focus-visible {
+  scale: 1.12;
+  animation-play-state: paused;
+  box-shadow:
+    0 0 34px color-mix(in srgb, var(--chip) 60%, transparent),
+    inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+.gl-chip::after {
+  content: attr(data-label);
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.82);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.gl-chip:hover::after,
+.gl-chip:focus-visible::after {
+  opacity: 1;
+}
+.gl-chip:focus-visible,
+.gl-cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@keyframes gl-bob {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+/* The text. */
+.gl-in {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--tp-stack-h, 96px) + 12px) 24px 132px;
+  text-align: center;
+  pointer-events: none;
+}
+.gl-in > :not(.gl-scrim) {
+  pointer-events: auto;
+}
+/* A soft dark pool behind the words, so the dots and the rim glow of the globe never sit under a letter. */
+.gl-scrim {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: calc(50% - 30px);
+  width: min(1040px, 96cqw);
+  height: min(560px, 78cqh);
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.62) 58%, transparent);
+  pointer-events: none;
+}
+.gl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px 6px 10px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #ece6ff;
+  font-size: 13px;
+  font-weight: 500;
+}
+.gl-pill svg {
+  color: var(--tp-primary-text);
+}
+.gl-h1 {
+  margin: 22px 0 0;
+  font-weight: 300;
+  font-size: clamp(2.5rem, 5.4cqw, 4.125rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-shadow: 0 0 28px rgb(0 0 0 / 0.55);
+}
+.gl-ln {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  color: #fff;
+  background: linear-gradient(90deg, #d4bffe 0%, #fff 22%, #fff 78%, #d4bffe 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.gl-sub {
+  max-width: 34rem;
+  margin: 20px 0 0;
+  color: var(--gl-sub);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.gl-sub-l {
+  display: block;
+}
+.gl-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 28px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b0b10;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    translate 250ms var(--gl-ease),
+    box-shadow 250ms ease;
+}
+.gl-cta:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 28px rgb(130 72 243 / 0.45);
+}
+
+/* The scroll hint: a mouse with two curved labels. Decoration only; the CTA is the control. */
+.gl-scroll {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - 150px);
+  bottom: 18px;
+  display: grid;
+  justify-items: center;
+  width: 300px;
+  pointer-events: none;
+}
+.gl-arcs {
+  width: 300px;
+  height: 64px;
+  margin-bottom: -26px;
+  fill: rgb(226 224 238 / 0.75);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* Korean is not letter-spaced: the gaps would split the syllable blocks apart. */
+.gl-arcs:lang(ko) {
+  letter-spacing: 0;
+}
+.gl-mouse {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 34px;
+  border: 1.5px solid rgb(255 255 255 / 0.7);
+  border-radius: 12px;
+}
+.gl-wheel {
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: #fff;
+  animation: gl-wheel 1.8s ease-in-out infinite;
+}
+@keyframes gl-wheel {
+  0% {
+    opacity: 0;
+    translate: 0 -3px;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 9px;
+  }
+}
+
+/* The entrance (about 1.6 s): the pill and the headline lines rise first, then the copy, the CTA and the chips. */
+@keyframes gl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.gl[data-intro="play"] .gl-r {
+  animation: gl-rise 1100ms var(--gl-ease) both;
+  animation-delay: calc(120ms + var(--i, 0) * 140ms);
+}
+
+/* Reduced motion and ?motion=off: no video (the picture stays), no entrance, nothing bobs. */
+@media (prefers-reduced-motion: reduce) {
+  .gl-chip,
+  .gl-wheel {
+    animation: none;
+  }
+  .gl-wheel {
+    opacity: 1;
+  }
+}
+html[data-motion="off"] .gl-chip,
+html[data-motion="off"] .gl-wheel {
+  animation: none;
+}
+html[data-motion="off"] .gl-wheel {
+  opacity: 1;
+}
+@media (forced-colors: active) {
+  .gl-ln {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* A phone or any portrait screen: the globe is scaled up under the text, which starts at the top. */
+@media (max-aspect-ratio: 1 / 1), (max-width: 760px) {
+  .gl {
+    --scene-min: 640px;
+  }
+  .gl-plate {
+    width: max(170cqw, calc(100cqh * 16 / 9 * 0.62));
+  }
+  .gl-plate::after {
+    background: none;
+  }
+  .gl-plate::before {
+    height: 30%;
+  }
+  .gl-in {
+    justify-content: flex-start;
+    padding: calc(var(--tp-stack-h, 96px) + 24px) 20px 150px;
+  }
+  .gl-scrim {
+    top: 46%;
+    height: 78cqh;
+  }
+  .gl-h1 {
+    font-size: clamp(2.125rem, 9.6cqw, 4.125rem);
+  }
+}
+
+/* A portrait tablet: the text sits in the middle of the space above the globe instead of at the very top. */
+@media (max-aspect-ratio: 1 / 1) and (min-width: 600px) {
+  .gl-in {
+    justify-content: center;
+    padding-bottom: 44cqh;
+  }
+}
+
+/* Narrower than 16:10 (a phone, a tablet, a 4:3 window): the plate is cropped at the sides, where the light lines run, so the
+   chips leave the lines and sit in a row above the scroll hint. */
+@media (max-aspect-ratio: 159 / 100), (max-width: 760px) {
+  .gl-rail {
+    left: 0;
+    right: 0;
+    bottom: 112px;
+    width: auto;
+    aspect-ratio: auto;
+    transform: none;
+  }
+  .gl-rail ul {
+    position: static;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+  }
+  .gl-chip-li {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 44px;
+    height: 44px;
+  }
+  .gl-chip {
+    margin: 0;
+  }
+  .gl-chip::after {
+    display: none;
+  }
+}

@@ -1,0 +1,25 @@
+# Release gates — not complete
+
+> **Stale snapshot (28 Nov 2026), kept for history.** For current submission and eligibility status, see the 2 Dec eligibility checklist (`docs/submission/ELIGIBILITY_CHECKLIST.md` in the source repository). Rows below are not updated, except the mainnet row. As of 2 Dec, after the live runs: HSK mainnet contracts are deployed and live runs of the current code are recorded on HSK mainnet and testnet ([2 Dec live evidence](../proof/live-2026-12-02/README.md)); the source repository stays private and a sanitized public export (https://github.com/agdanish/travelpass-public) is being published; the demo video and the DoraHacks submission remain owner steps.
+
+Status as of 2026-11-28 (live rows updated after the owner's OCI runs). Local implementation is not equivalent to a submitted, accessible or mainnet-deployed project. Video production is explicitly deferred by the owner.
+
+| Gate | Blocker and impact | Required action / evidence | Owner involvement |
+|---|---|---|---|
+| Latest local regressions | New code requires the complete gate, not just targeted passes | Lint, both typechecks, unit/integration, production/static builds, browser suite; exact source SHA and results in VALIDATION.md | Agent |
+| Contracts on this machine | Resolved: pinned solc 0.8.36 provisioned with one explicit `FOUNDRY_OFFLINE=false` run | Fresh 40/40 tests passed at the time (the suite has since grown to 45; README), including fuzzing and three invariants; default offline configuration unchanged | Complete locally; no contract-source changes |
+| Genuine HSP v2 evidence reconciliation | **Resolved 28 Nov.** The owner re-verified the original S1 bundle with the current verifier on OCI: 21/21 checks, including the settlement receipt. The receipt was confirmed independently on public RPC | Keep the bundle private until publication review | Done (owner-run) |
+| Isolated live institutions | **Exercised live 28 Nov** on HSK testnet with HSP QA: coordinator without the payer key, two institution processes, payer signer with owner approval. Result: `payment-safe`, countersigned anchor, audit 1/0, v4 bundle 30/30. Both institutions are run by one operator on one host | Do not describe them as independent licensed institutions; a second operator remains future work | Done (owner-run) |
+| Mainnet application contracts | **Closed 2 Dec:** [`deployments/177.json`](../../deployments/177.json) from commit `b02322b`; TravelPassRegistry source-verified on Blockscout, ComplianceLedger not (HTTP 413). (28 Nov text: no `deployments/177.json`; mainnet is required at the organizer's applicable demo/prize stage.) | Owner funds gas and deliberately sets `CONFIRM_MAINNET=yes`; deploy/seed, verify code/roles/receipts, submit source verification, publish actual deployment evidence | Owner only for funding/authorization/signing |
+| Public repository/reviewer access | GitHub reports PRIVATE; anonymous judges cannot inspect it | Scan current files and history, obtain approval to make public or provide accepted reviewer access; verify anonymously afterward | Owner decides visibility/access |
+| Website | Pages workflow skipped while private; no verified public judge deployment | Enable/publish site after access decision; verify all final links and bundle download without login | Owner enables Pages/publication |
+| DoraHacks Track 2 entry | Public BUIDL 51746 returned 404; dashboard state is not accessible here | Owner confirms correct track, submitted status, team, repository/site/video URLs, permissions and deadline in dashboard. Under-review status alone is not evidence of disqualification (Q5) | Owner manual submission under HANDOFF instructions |
+| Demo attendance | No verified assigned slot/attendance confirmation | Confirm organizer selection, KST/IST time, Seoul/remote arrangement and attendance requirement | Owner |
+| Demo video | Owner deferred recording | Produce a current concise video later; current historical video does not demonstrate v2 | Owner + separate video task |
+| Commercial validation | No interviews, pilot or buyer commitment established | Validate receiving-institution veto/evidence need with institutional engineers; record real findings, including rejection | Owner outreach; no unsolicited messages by agent |
+
+## Precise next owner-operated live action
+
+After the agent has pushed a green tested revision, open the existing OCI Cloud Shell session for the allowlisted VM. In the repository, run `pnpm server:update`, inspect `git rev-parse HEAD`, then `pnpm hsp:discover` once. If unreachable or allowlisting is unconfirmed, stop and report H4; do not loop or change services. Share only the sanitized discovery summary/schema files, never credentials. The next live S1 requires the owner to read the displayed payer/recipient/merchant and type both approvals personally. Do not create a replacement order after an uncertain signed/submitted payment; use reconciliation.
+
+Mainnet funding/deployment and publishing repository/site are separate explicit owner actions. No command in this directive is evidence that those actions have happened.

@@ -1,0 +1,513 @@
+/*
+ * Developers scene (template "Vocari"): a night sky glowing into a teal horizon, a dot-matrix equaliser that "talks" behind a dark
+ * silhouette rising from the floor, two small floating cards, a light headline and two buttons (cream and dark glass). The sky and
+ * the silhouette are the template's own pictures, re-coloured to the brand and self-hosted; the equaliser is a canvas (voice.ts).
+ * Dark in both themes (the scene carries data-theme="dark"). Not in a cascade layer on purpose (see cyber.css).
+ */
+.dv :where(*) {
+  line-height: inherit;
+}
+.dv {
+  --dv-ink: #fff;
+  --dv-sub: rgb(214 224 240);
+  --dv-teal: #2dd4bf;
+  --dv-floor: #080418;
+  --dv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --scene-bg: var(--dv-floor);
+  --scene-min: 680px;
+  container-type: size;
+  background: var(--dv-floor);
+  color: var(--dv-ink);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+}
+
+/* The sky: flat night above, the template's glow and horizon below. The picture's bottom 133 of 194 rows are `--dv-b` tall, so
+   the horizon line sits at about 0.594 of that above the floor (`--dv-hz`); the equaliser starts there. The floor is the dark
+   area below the picture; on a narrow layout it is `--dv-floor-h` tall and holds the cards, on a wide one it is empty. */
+.dv {
+  --dv-floor-h: 0px;
+}
+.dv-sky,
+.dv-in {
+  --dv-b: clamp(160px, 18cqw, 340px);
+  --dv-hz: calc(var(--dv-floor-h) + var(--dv-b) * 0.594);
+}
+.dv-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#141428, #141428) top / 100% calc(100% - var(--dv-floor-h)) no-repeat,
+    var(--dv-floor);
+  pointer-events: none;
+}
+.dv-horizon {
+  position: absolute;
+  left: 0;
+  bottom: var(--dv-floor-h);
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: calc(var(--dv-b) * 194 / 133);
+}
+
+.dv-in {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-top: calc(var(--tp-stack-h, 96px) + 20px);
+  pointer-events: none;
+}
+.dv-copy {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px;
+  text-align: center;
+  pointer-events: auto;
+}
+.dv-h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.25rem, 5.2cqw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.dv-h1:lang(ko) {
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.dv-ln {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  color: #fff;
+}
+.dv-ln:last-of-type {
+  color: #c4f6ea;
+}
+.dv-sub {
+  max-width: 36rem;
+  margin: 18px 0 0;
+  color: var(--dv-sub);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.dv-sub:lang(ko) {
+  word-break: keep-all;
+}
+.dv-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+.dv-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    translate 250ms var(--dv-ease),
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+}
+.dv-cta-main {
+  background: #e6fbf4;
+  color: #05121a;
+}
+.dv-cta-main:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 28px rgb(45 212 191 / 0.38);
+}
+.dv-cta-glass {
+  border: 1px solid rgb(255 255 255 / 0.26);
+  background: rgb(255 255 255 / 0.08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+}
+.dv-cta-glass:hover {
+  translate: 0 -2px;
+  background: rgb(255 255 255 / 0.16);
+}
+.dv-cta:focus-visible,
+.dv-jump a:focus-visible,
+.dv-steps button:focus-visible,
+.dv-cp:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* The stage: the equaliser rises from the horizon, the silhouette stands on the floor in front of it and the floor's colour
+   closes the bottom edge, so the seam into the page has no edge. It is a size container so the cards can adapt to its height. */
+.dv-stage {
+  position: relative;
+  min-height: 0;
+  margin-top: 26px;
+  container-type: size;
+}
+.dv-eq {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--dv-hz));
+  pointer-events: none;
+}
+.dv-eq canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dv-figure {
+  position: absolute;
+  bottom: 0;
+  left: 54%;
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  aspect-ratio: 900 / 1134;
+  translate: -52% 0;
+  pointer-events: none;
+  user-select: none;
+}
+.dv-fade {
+  position: absolute;
+  inset: auto 0 0;
+  height: 96px;
+  background: linear-gradient(to bottom, rgb(8 4 24 / 0), var(--dv-floor) 92%);
+  pointer-events: none;
+}
+
+/* The cards. */
+.dv-card {
+  position: absolute;
+  z-index: 3;
+  width: clamp(228px, 21cqw, 292px);
+  padding: 14px 16px 16px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 16px;
+  background: rgb(16 14 38 / 0.68);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    0 18px 48px rgb(0 0 0 / 0.45),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+  color: #fff;
+  text-align: left;
+  pointer-events: auto;
+}
+.dv-card-a {
+  left: 5%;
+  top: 6%;
+}
+.dv-card-b {
+  right: 5%;
+  top: 20%;
+}
+.dv-card-h {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.dv-card-b .dv-card-h {
+  justify-content: space-between;
+}
+.dv-card-t {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #fff;
+}
+.dv-card-s {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--dv-sub);
+}
+.dv-card-n {
+  margin: 10px 0 0;
+  font-size: 0.75rem;
+  color: rgb(200 212 232);
+}
+.dv-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 10px;
+  background: rgb(5 4 20 / 0.72);
+}
+.dv-field svg {
+  flex: none;
+  color: var(--dv-teal);
+}
+.dv-field code {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: #fff;
+}
+.dv-cp {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.08);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.dv-cp:hover {
+  background: rgb(45 212 191 / 0.24);
+}
+
+/* The pulse beside the second card's title follows the equaliser's level (--dv-voice, 0 to 1, set by the loop). */
+.dv-pulse {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin: 6px 6px 0 0;
+}
+.dv-pulse::before,
+.dv-pulse::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+.dv-pulse::before {
+  inset: 0;
+  background: var(--dv-teal);
+  scale: calc(0.75 + var(--dv-voice, 0.35) * 0.6);
+}
+.dv-pulse::after {
+  inset: -5px;
+  border: 1.5px solid var(--dv-teal);
+  opacity: calc(0.25 + var(--dv-voice, 0.35) * 0.75);
+  scale: calc(0.8 + var(--dv-voice, 0.35) * 0.6);
+}
+
+.dv-jump {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dv-jump a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 8px 4px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.05);
+  color: #e6edf8;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+.dv-jump a:hover {
+  border-color: rgb(45 212 191 / 0.5);
+  background: rgb(45 212 191 / 0.14);
+}
+.dv-jump svg {
+  color: var(--dv-teal);
+}
+.dv-bubble {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px 12px 12px 4px;
+  background: rgb(5 4 20 / 0.72);
+  color: #e6edf8;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.dv-bubble code {
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  color: var(--dv-teal);
+}
+.dv-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+}
+.dv-steps button {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  background: transparent;
+  color: #e6edf8;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+.dv-steps button:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.dv-steps button[aria-pressed="true"] {
+  border-color: var(--dv-teal);
+  background: var(--dv-teal);
+  color: #031311;
+}
+
+/* The entrance (about 1.6 s): the headline lines, the copy and the buttons rise first, then the silhouette and the cards. */
+@keyframes dv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes dv-stand {
+  from {
+    opacity: 0;
+    translate: -52% 7%;
+  }
+  to {
+    opacity: 1;
+    translate: -52% 0;
+  }
+}
+.dv[data-intro="play"] .dv-r {
+  animation: dv-rise 1100ms var(--dv-ease) both;
+  animation-delay: calc(120ms + var(--i, 0) * 140ms);
+}
+.dv[data-intro="play"] .dv-rise {
+  animation: dv-stand 1300ms var(--dv-ease) 200ms both;
+}
+
+/* A short stage (a laptop screen): the second card drops its section tiles and both cards sit a little higher. */
+@container (max-height: 470px) {
+  .dv-jump {
+    display: none;
+  }
+}
+@container (max-height: 360px) {
+  .dv-card-a {
+    top: 3%;
+  }
+  .dv-card-b {
+    top: 9%;
+  }
+}
+
+/* A phone, a portrait tablet or a narrow window: the horizon rises above a floor that holds the cards, which stand over the
+   silhouette's chest. The section tiles are left to the index below. Under 600 px only the quickstart card stays. */
+@media (max-aspect-ratio: 1 / 1), (max-width: 899px) {
+  .dv {
+    --scene-min: 760px;
+    --dv-floor-h: 214px;
+  }
+  .dv-sky,
+  .dv-in {
+    --dv-b: clamp(120px, 22cqw, 200px);
+  }
+  .dv-copy {
+    padding: 0 20px;
+  }
+  .dv-figure {
+    height: 84%;
+  }
+  .dv-card {
+    top: auto;
+    bottom: 14px;
+    width: min(320px, calc(50% - 18px));
+    padding: 12px 12px 14px;
+  }
+  .dv-card-a {
+    left: max(12px, calc(50% - 328px));
+  }
+  .dv-card-b {
+    right: max(12px, calc(50% - 328px));
+  }
+  .dv-jump,
+  .dv-field > svg {
+    display: none;
+  }
+  .dv-bubble {
+    margin-top: 10px;
+    font-size: 0.72rem;
+  }
+}
+@media (max-width: 599px) {
+  .dv {
+    --dv-floor-h: 176px;
+  }
+  .dv-ctas {
+    gap: 10px;
+  }
+  .dv-cta {
+    padding: 0 14px;
+  }
+  .dv-card-b {
+    display: none;
+  }
+  .dv-card-a {
+    right: auto;
+    left: 50%;
+    width: min(350px, calc(100% - 32px));
+    translate: -50% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-cta,
+  .dv-cp,
+  .dv-jump a,
+  .dv-steps button {
+    transition: none;
+  }
+}
+html[data-motion="off"] .dv-cta,
+html[data-motion="off"] .dv-cp,
+html[data-motion="off"] .dv-jump a,
+html[data-motion="off"] .dv-steps button {
+  transition: none;
+}

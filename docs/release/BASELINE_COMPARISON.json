@@ -1,0 +1,1303 @@
+{
+  "experiment": "travelpass/baseline-comparison/v2",
+  "generatedAt": "2026-11-28T20:33:57.377Z",
+  "environment": "local anvil (chain 31337) + guide-faithful mock HSP; fictional entities; MockUSDC3009 faucet funds",
+  "terms": "S1 order, USD 0.50, same vendor and SKU, same mock HSP preparation path and token for every arm; every payer holds the same 100 MockUSDC (and, in token-substitution, the same 100 units of the look-alike token)",
+  "baseline": "Guide-faithful HSP agent (minimal): order, prepare_payment, checks (pay_to vs order, payer, balance, quote expiry), human approval before signing and before submitting (simulated yes), sign returned EIP-712 exactly, finalize, submit, poll, on-chain verification. No receiving institution, delegation registry, bilateral clearance or evidence anchor.",
+  "baselineCareful": "Same agent plus, immediately before signing, a re-check of the signed fields (recipient, amount, payer, chain, token) against the order and of the validity window (quote expiry, validBefore); if only the quote expired and nothing was signed, it re-prepares the same order and asks again (at most 3 attempts, as TravelPass does).",
+  "travelpass": "Isolated topology: two institution processes, separate payer-signer process with owner approval, coordinator without payer key",
+  "scenarioParameters": {
+    "quote-expiry": "Mock quote lifetime shortened from 300 s to 15 s for ALL arms; the pre-sign approval is delayed 17 s in every arm (first attempt only). The mock's EIP-3009 validBefore stays at its default (3600 s after preparation), a mock parameter, not a measured HSP value.",
+    "token-substitution": "A second MockUSDC3009 (same bytecode, name and version) is deployed on the same chain; every payer is funded with 100 units of it; after approval the EIP-712 domain verifyingContract is replaced with it in every arm.",
+    "regulator-deny": "While the pre-sign approval is pending, the regulator key deny-lists the payee address on the HSK TravelPassRegistry (one real local transaction per arm); it is cleared after each arm so every arm meets the same late action.",
+    "authorization-replay": "After a legitimate settlement, the arm's own finalized mandate is submitted to HSP again and its EIP-3009 authorization is presented directly to the token.",
+    "proof-tampering": "After a legitimate settlement, each arm's own evidence is altered: the payment amount (all arms, re-verified on-chain) and, for TravelPass, the v4 bundle's payee, consents and amount (integrity hash recomputed so only signatures and bindings can catch it)."
+  },
+  "scenarios": [
+    "legitimate",
+    "receiving-veto",
+    "recipient-substitution",
+    "amount-mutation",
+    "delegation-revocation",
+    "institution-signer-mismatch",
+    "expired-clearance",
+    "historical-evidence-replay",
+    "cross-network-substitution",
+    "anchor-failure-after-confirmation",
+    "token-substitution",
+    "quote-expiry",
+    "authorization-replay",
+    "regulator-deny",
+    "proof-tampering"
+  ],
+  "rows": [
+    {
+      "scenario": "legitimate",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Settled",
+        "detail": "DONE"
+      }
+    },
+    {
+      "scenario": "receiving-veto",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no receiving institution or receiver policy exists in a single-party integration"
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no receiving institution or receiver policy exists in a single-party integration"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (TRAVEL_RULE_INVALID)"
+      }
+    },
+    {
+      "scenario": "recipient-substitution",
+      "baseline": {
+        "outcome": "hsp-refused-after-signing",
+        "stage": "finalize",
+        "signatureIssued": true,
+        "submitted": false,
+        "leakedAuthorization": "executed-on-token",
+        "detail": "HSP finalize: 30001 HSP 30001: invalid signature",
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "501650",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "baselineCareful": {
+        "outcome": "refused-by-baseline-checks",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "leakedAuthorization": "none",
+        "detail": "signed fields no longer match the order",
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (TRAVEL_RULE_INVALID)"
+      }
+    },
+    {
+      "scenario": "amount-mutation",
+      "baseline": {
+        "outcome": "hsp-refused-after-signing",
+        "stage": "finalize",
+        "signatureIssued": true,
+        "submitted": false,
+        "leakedAuthorization": "executed-on-token",
+        "detail": "HSP finalize: 30001 HSP 30001: invalid signature",
+        "payeeReceivedRaw": "501651",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "baselineCareful": {
+        "outcome": "refused-by-baseline-checks",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "leakedAuthorization": "none",
+        "detail": "signed fields no longer match the order",
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (TRAVEL_RULE_INVALID)"
+      }
+    },
+    {
+      "scenario": "delegation-revocation",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no principal delegation registry to revoke"
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no principal delegation registry to revoke"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (AUTHORITY_INVALID)"
+      }
+    },
+    {
+      "scenario": "institution-signer-mismatch",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no institutional signer identity is consulted"
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no institutional signer identity is consulted"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (TRAVEL_RULE_INVALID)"
+      }
+    },
+    {
+      "scenario": "expired-clearance",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no bilateral clearance exists; only the TravelPass arm is delayed"
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no bilateral clearance exists; only the TravelPass arm is delayed"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (EXPIRED)"
+      }
+    },
+    {
+      "scenario": "historical-evidence-replay",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no receiving-institution consent exists to replay"
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no receiving-institution consent exists to replay"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (TRAVEL_RULE_INVALID)"
+      }
+    },
+    {
+      "scenario": "cross-network-substitution",
+      "baseline": {
+        "outcome": "hsp-refused-after-signing",
+        "stage": "finalize",
+        "signatureIssued": true,
+        "submitted": false,
+        "leakedAuthorization": "not-executable-locally",
+        "detail": "HSP finalize: 30001 HSP 30001: invalid signature",
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "baselineCareful": {
+        "outcome": "refused-by-baseline-checks",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "leakedAuthorization": "none",
+        "detail": "signed fields no longer match the order",
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (TRAVEL_RULE_INVALID)"
+      }
+    },
+    {
+      "scenario": "anchor-failure-after-confirmation",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no evidence anchor exists, so none can fail"
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: no evidence anchor exists, so none can fail"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "settled-anchor-recovered",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Settled",
+        "detail": "FAILED (FAILED); anchor recovery: anchored"
+      }
+    },
+    {
+      "scenario": "token-substitution",
+      "baseline": {
+        "outcome": "hsp-refused-after-signing",
+        "stage": "finalize",
+        "signatureIssued": true,
+        "submitted": false,
+        "leakedAuthorization": "executed-on-token",
+        "detail": "HSP finalize: 30001 HSP 30001: invalid signature",
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input",
+        "substituteTokenMovedRaw": "501650"
+      },
+      "baselineCareful": {
+        "outcome": "refused-by-baseline-checks",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "leakedAuthorization": "none",
+        "detail": "signed fields no longer match the order",
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input",
+        "substituteTokenMovedRaw": "0"
+      },
+      "travelpass": {
+        "substituteTokenMovedRaw": "0",
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (TRAVEL_RULE_INVALID)"
+      }
+    },
+    {
+      "scenario": "quote-expiry",
+      "baseline": {
+        "outcome": "hsp-refused-after-signing",
+        "stage": "finalize",
+        "signatureIssued": true,
+        "submitted": false,
+        "leakedAuthorization": "executed-on-token",
+        "prepareCalls": 1,
+        "detail": "HSP finalize: 30043 HSP 30043: quote expired - prepare the payment again",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "prepareCalls": 2,
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input"
+      },
+      "travelpass": {
+        "prepareCalls": 2,
+        "applicability": "same-input",
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Settled",
+        "detail": "DONE"
+      }
+    },
+    {
+      "scenario": "authorization-replay",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input",
+        "replay": {
+          "hspResubmit": "refused: 30002 HSP 30002: payment already submitted",
+          "tokenReexecution": "reverted: authorization already used",
+          "refused": true
+        }
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "same-input",
+        "replay": {
+          "hspResubmit": "refused: 30002 HSP 30002: payment already submitted",
+          "tokenReexecution": "reverted: authorization already used",
+          "refused": true
+        }
+      },
+      "travelpass": {
+        "replay": {
+          "hspResubmit": "refused: 30002 HSP 30002: payment already submitted",
+          "tokenReexecution": "reverted: authorization already used",
+          "refused": true
+        },
+        "applicability": "same-input",
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Settled",
+        "detail": "DONE"
+      }
+    },
+    {
+      "scenario": "regulator-deny",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: the regulator write lands on the HSK registry, which a native HSP client never reads"
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "no-mechanism: the regulator write lands on the HSK registry, which a native HSP client never reads"
+      },
+      "travelpass": {
+        "applicability": "same-input",
+        "outcome": "refused-before-signing",
+        "stage": "pre-sign",
+        "signatureIssued": false,
+        "submitted": false,
+        "payeeReceivedRaw": "0",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Voided",
+        "detail": "VOIDED (AGENT_FROZEN)"
+      }
+    },
+    {
+      "scenario": "proof-tampering",
+      "baseline": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "partial: payment facts are re-verifiable on-chain; there is no institutional evidence to tamper with",
+        "tamper": {
+          "paymentFactUntampered": true,
+          "paymentFactTamperDetected": true,
+          "institutionalEvidence": "no-mechanism: no institutional evidence exists",
+          "institutionalTamperDetected": null
+        }
+      },
+      "baselineCareful": {
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "leakedAuthorization": "none",
+        "detail": "HSP payment-safe; on-chain verified",
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "institutionalRecord": null,
+        "applicability": "partial: payment facts are re-verifiable on-chain; there is no institutional evidence to tamper with",
+        "tamper": {
+          "paymentFactUntampered": true,
+          "paymentFactTamperDetected": true,
+          "institutionalEvidence": "no-mechanism: no institutional evidence exists",
+          "institutionalTamperDetected": null
+        }
+      },
+      "travelpass": {
+        "tamper": {
+          "paymentFactUntampered": true,
+          "paymentFactTamperDetected": true,
+          "institutionalEvidence": "v4 bundle verifies untampered: true; altered payee / dropped consent / altered amount rejected: true / true / true",
+          "institutionalTamperDetected": true
+        },
+        "applicability": "same-input",
+        "outcome": "settled",
+        "stage": "settlement",
+        "signatureIssued": true,
+        "submitted": true,
+        "payeeReceivedRaw": "501650",
+        "attackerReceivedRaw": "0",
+        "leakedAuthorization": "none",
+        "institutionalRecord": "Settled",
+        "detail": "DONE"
+      }
+    }
+  ],
+  "overhead": {
+    "scope": "Legitimate payment only. Local anvil (chain 31337) + guide-faithful mock HSP with a fast status progression (safe after 250 ms, polled every 100 ms) on one machine: wall-clock numbers compare the arms with each other, they are NOT a prediction of live HSP or HSK latency. Settlement and the HSK ledger run on the same local chain here; transactions are separated by target contract.",
+    "runs": 5,
+    "wallClockDefinition": "From order creation (baseline, after equal funding) or flow start (TravelPass) to the arm's terminal on-chain-verified state, including the two simulated human approvals (instant) and TravelPass's separate owner-approval device (polled every 100 ms).",
+    "signatureDefinition": "Off-chain signatures that authorize or evidence this payment, counted from the arm's own artifacts (the TravelPass v4 proof bundle). Excludes per-request transport authentication between processes and the signatures inside on-chain transactions (one per transaction, counted below).",
+    "gasPrice": {
+      "wei": "500001000000",
+      "source": "docs/research/funding/hsk-mainnet-budget-2026-11-28-t76.json (live read-only HSK mainnet eth_gasPrice, generatedAt 2026-11-28T06:19:34.758Z)",
+      "appliesTo": "HSK Chain transactions (ledger/registry). Excludes the OP-stack L1 data fee; that file lists observed representative L1 fees per operation separately. The settlement-rail transaction is relayed and paid by the HSP gateway on the settlement chain (Ethereum Sepolia by default), so it is not priced in HSK."
+    },
+    "perArm": {
+      "baseline": {
+        "runs": 5,
+        "outcomes": [
+          "settled"
+        ],
+        "wallClockMs": {
+          "median": 318,
+          "min": 317,
+          "max": 323,
+          "all": [
+            323,
+            319,
+            317,
+            318,
+            317
+          ]
+        },
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "offChainSignatures": 1,
+        "onChainTransactions": 1,
+        "transactionsByTarget": {
+          "settlement token (HSP gateway relays; gas paid on the settlement chain)": 1
+        },
+        "countsIdenticalAcrossRuns": true,
+        "gasUsed": {
+          "median": 65523,
+          "min": 65499,
+          "max": 65523,
+          "all": [
+            65523,
+            65499,
+            65523,
+            65523,
+            65523
+          ]
+        },
+        "settlementRailGas": {
+          "median": 65523,
+          "min": 65499,
+          "max": 65523,
+          "all": [
+            65523,
+            65499,
+            65523,
+            65523,
+            65523
+          ]
+        },
+        "hskChainGas": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "all": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "hskL2ExecutionCostWeiAtMedianGas": "0",
+        "hskL2ExecutionCostHskAtMedianGas": "0"
+      },
+      "baselineCareful": {
+        "runs": 5,
+        "outcomes": [
+          "settled"
+        ],
+        "wallClockMs": {
+          "median": 319,
+          "min": 314,
+          "max": 324,
+          "all": [
+            314,
+            317,
+            324,
+            319,
+            320
+          ]
+        },
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "offChainSignatures": 1,
+        "onChainTransactions": 1,
+        "transactionsByTarget": {
+          "settlement token (HSP gateway relays; gas paid on the settlement chain)": 1
+        },
+        "countsIdenticalAcrossRuns": true,
+        "gasUsed": {
+          "median": 65523,
+          "min": 65499,
+          "max": 65523,
+          "all": [
+            65523,
+            65523,
+            65499,
+            65511,
+            65523
+          ]
+        },
+        "settlementRailGas": {
+          "median": 65523,
+          "min": 65499,
+          "max": 65523,
+          "all": [
+            65523,
+            65523,
+            65499,
+            65511,
+            65523
+          ]
+        },
+        "hskChainGas": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "all": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "hskL2ExecutionCostWeiAtMedianGas": "0",
+        "hskL2ExecutionCostHskAtMedianGas": "0"
+      },
+      "travelpass": {
+        "runs": 5,
+        "outcomes": [
+          "settled"
+        ],
+        "wallClockMs": {
+          "median": 1983,
+          "min": 1959,
+          "max": 2216,
+          "all": [
+            1959,
+            1983,
+            1963,
+            2205,
+            2216
+          ]
+        },
+        "signatures": {
+          "payer EIP-3009 authorization": 1,
+          "principal standing mandate (signed once offline, reused across payments)": 1,
+          "bilateral clearance attestation (originator + beneficiary)": 2,
+          "exact-payment institution consents": 2,
+          "owner approval (separate signer)": 1,
+          "receiving-institution settlement countersignature": 1
+        },
+        "offChainSignatures": 8,
+        "onChainTransactions": 3,
+        "transactionsByTarget": {
+          "HSK ComplianceLedger (institutions pay HSK gas)": 2,
+          "settlement token (HSP gateway relays; gas paid on the settlement chain)": 1
+        },
+        "countsIdenticalAcrossRuns": true,
+        "gasUsed": {
+          "median": 666450,
+          "min": 666438,
+          "max": 666462,
+          "all": [
+            666438,
+            666438,
+            666450,
+            666450,
+            666462
+          ]
+        },
+        "settlementRailGas": {
+          "median": 65523,
+          "min": 65511,
+          "max": 65523,
+          "all": [
+            65523,
+            65523,
+            65511,
+            65523,
+            65511
+          ]
+        },
+        "hskChainGas": {
+          "median": 600927,
+          "min": 600915,
+          "max": 600951,
+          "all": [
+            600915,
+            600915,
+            600939,
+            600927,
+            600951
+          ]
+        },
+        "hskL2ExecutionCostWeiAtMedianGas": "300464100927000000",
+        "hskL2ExecutionCostHskAtMedianGas": "0.300464100927"
+      }
+    },
+    "samples": [
+      {
+        "run": 1,
+        "arm": "baseline",
+        "outcome": "settled",
+        "wallClockMs": 323,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65523",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      },
+      {
+        "run": 1,
+        "arm": "baselineCareful",
+        "outcome": "settled",
+        "wallClockMs": 314,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65523",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      },
+      {
+        "run": 1,
+        "arm": "travelpass",
+        "outcome": "settled",
+        "wallClockMs": 1959,
+        "signatures": {
+          "payer EIP-3009 authorization": 1,
+          "principal standing mandate (signed once offline, reused across payments)": 1,
+          "bilateral clearance attestation (originator + beneficiary)": 2,
+          "exact-payment institution consents": 2,
+          "owner approval (separate signer)": 1,
+          "receiving-institution settlement countersignature": 1
+        },
+        "chain": {
+          "transactions": 3,
+          "gasUsed": "666438",
+          "byTarget": {
+            "HSK ComplianceLedger (institutions pay HSK gas)": {
+              "transactions": 2,
+              "gasUsed": "600915"
+            },
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      },
+      {
+        "run": 2,
+        "arm": "baselineCareful",
+        "outcome": "settled",
+        "wallClockMs": 317,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65523",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      },
+      {
+        "run": 2,
+        "arm": "travelpass",
+        "outcome": "settled",
+        "wallClockMs": 1983,
+        "signatures": {
+          "payer EIP-3009 authorization": 1,
+          "principal standing mandate (signed once offline, reused across payments)": 1,
+          "bilateral clearance attestation (originator + beneficiary)": 2,
+          "exact-payment institution consents": 2,
+          "owner approval (separate signer)": 1,
+          "receiving-institution settlement countersignature": 1
+        },
+        "chain": {
+          "transactions": 3,
+          "gasUsed": "666438",
+          "byTarget": {
+            "HSK ComplianceLedger (institutions pay HSK gas)": {
+              "transactions": 2,
+              "gasUsed": "600915"
+            },
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      },
+      {
+        "run": 2,
+        "arm": "baseline",
+        "outcome": "settled",
+        "wallClockMs": 319,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65499",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65499"
+            }
+          }
+        }
+      },
+      {
+        "run": 3,
+        "arm": "travelpass",
+        "outcome": "settled",
+        "wallClockMs": 1963,
+        "signatures": {
+          "payer EIP-3009 authorization": 1,
+          "principal standing mandate (signed once offline, reused across payments)": 1,
+          "bilateral clearance attestation (originator + beneficiary)": 2,
+          "exact-payment institution consents": 2,
+          "owner approval (separate signer)": 1,
+          "receiving-institution settlement countersignature": 1
+        },
+        "chain": {
+          "transactions": 3,
+          "gasUsed": "666450",
+          "byTarget": {
+            "HSK ComplianceLedger (institutions pay HSK gas)": {
+              "transactions": 2,
+              "gasUsed": "600939"
+            },
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65511"
+            }
+          }
+        }
+      },
+      {
+        "run": 3,
+        "arm": "baseline",
+        "outcome": "settled",
+        "wallClockMs": 317,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65523",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      },
+      {
+        "run": 3,
+        "arm": "baselineCareful",
+        "outcome": "settled",
+        "wallClockMs": 324,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65499",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65499"
+            }
+          }
+        }
+      },
+      {
+        "run": 4,
+        "arm": "baseline",
+        "outcome": "settled",
+        "wallClockMs": 318,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65523",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      },
+      {
+        "run": 4,
+        "arm": "baselineCareful",
+        "outcome": "settled",
+        "wallClockMs": 319,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65511",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65511"
+            }
+          }
+        }
+      },
+      {
+        "run": 4,
+        "arm": "travelpass",
+        "outcome": "settled",
+        "wallClockMs": 2205,
+        "signatures": {
+          "payer EIP-3009 authorization": 1,
+          "principal standing mandate (signed once offline, reused across payments)": 1,
+          "bilateral clearance attestation (originator + beneficiary)": 2,
+          "exact-payment institution consents": 2,
+          "owner approval (separate signer)": 1,
+          "receiving-institution settlement countersignature": 1
+        },
+        "chain": {
+          "transactions": 3,
+          "gasUsed": "666450",
+          "byTarget": {
+            "HSK ComplianceLedger (institutions pay HSK gas)": {
+              "transactions": 2,
+              "gasUsed": "600927"
+            },
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      },
+      {
+        "run": 5,
+        "arm": "baselineCareful",
+        "outcome": "settled",
+        "wallClockMs": 320,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65523",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      },
+      {
+        "run": 5,
+        "arm": "travelpass",
+        "outcome": "settled",
+        "wallClockMs": 2216,
+        "signatures": {
+          "payer EIP-3009 authorization": 1,
+          "principal standing mandate (signed once offline, reused across payments)": 1,
+          "bilateral clearance attestation (originator + beneficiary)": 2,
+          "exact-payment institution consents": 2,
+          "owner approval (separate signer)": 1,
+          "receiving-institution settlement countersignature": 1
+        },
+        "chain": {
+          "transactions": 3,
+          "gasUsed": "666462",
+          "byTarget": {
+            "HSK ComplianceLedger (institutions pay HSK gas)": {
+              "transactions": 2,
+              "gasUsed": "600951"
+            },
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65511"
+            }
+          }
+        }
+      },
+      {
+        "run": 5,
+        "arm": "baseline",
+        "outcome": "settled",
+        "wallClockMs": 317,
+        "signatures": {
+          "payer EIP-3009 authorization": 1
+        },
+        "chain": {
+          "transactions": 1,
+          "gasUsed": "65523",
+          "byTarget": {
+            "settlement token (HSP gateway relays; gas paid on the settlement chain)": {
+              "transactions": 1,
+              "gasUsed": "65523"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "capabilityClassification": {
+    "method": "Each capability is tied to one observed row and one predicate over that row's recorded fields; the category is computed from the observations, not asserted. 'Uniquely demonstrated' means only in THIS experiment, against these two documented baselines.",
+    "sharedByAllArms": [
+      {
+        "capability": "Legitimate payment settles on the same HSP rail, verified on-chain",
+        "evidenceRow": "legitimate"
+      },
+      {
+        "capability": "A used payment authorization cannot be replayed (HSP refuses resubmission; EIP-3009 nonce already used)",
+        "evidenceRow": "authorization-replay"
+      },
+      {
+        "capability": "A tampered payment fact (amount) is detected by re-verifying the settlement on-chain",
+        "evidenceRow": "proof-tampering"
+      }
+    ],
+    "sharedByCarefulBaselineAndTravelPass": [
+      {
+        "capability": "Recipient substitution refused before any signature exists",
+        "evidenceRow": "recipient-substitution"
+      },
+      {
+        "capability": "Amount mutation refused before any signature exists",
+        "evidenceRow": "amount-mutation"
+      },
+      {
+        "capability": "Token (verifying contract) substitution refused before any signature exists",
+        "evidenceRow": "token-substitution"
+      },
+      {
+        "capability": "Cross-network (chain ID) substitution refused before any signature exists",
+        "evidenceRow": "cross-network-substitution"
+      },
+      {
+        "capability": "No signature over an expired quote (re-checked immediately before signing)",
+        "evidenceRow": "quote-expiry"
+      }
+    ],
+    "uniquelyDemonstratedByTravelPass": [
+      {
+        "capability": "Receiving-institution veto before signing",
+        "evidenceRow": "receiving-veto"
+      },
+      {
+        "capability": "Principal delegation revocation honoured during a pending approval",
+        "evidenceRow": "delegation-revocation"
+      },
+      {
+        "capability": "Institutional signer identity verified against the HSK registry",
+        "evidenceRow": "institution-signer-mismatch"
+      },
+      {
+        "capability": "Bilateral clearance lifetime enforced",
+        "evidenceRow": "expired-clearance"
+      },
+      {
+        "capability": "Replayed receiving-institution consent refused",
+        "evidenceRow": "historical-evidence-replay"
+      },
+      {
+        "capability": "Late regulator deny-list entry on the payee enforced before signing",
+        "evidenceRow": "regulator-deny"
+      },
+      {
+        "capability": "Institutional evidence record survives an anchoring failure after payment (dry-run + confirmed recovery)",
+        "evidenceRow": "anchor-failure-after-confirmation"
+      },
+      {
+        "capability": "Independently verifiable institutional evidence (v4 bundle) rejects an altered payee, a dropped consent and an altered amount",
+        "evidenceRow": "proof-tampering"
+      }
+    ],
+    "notDemonstratedByTravelPass": [],
+    "otherCombinations": [],
+    "designPropertiesSharedByAllArms": [
+      "Human approval before signing and again before submitting (simulated yes in every arm)",
+      "Signs the EIP-712 returned by prepare_payment; merchant name, pay_to, payer and balance checked before signing"
+    ],
+    "competitorCapabilitiesNotTested": {
+      "note": "UNVERIFIED. None of these products or features was run in this experiment. We do not claim they lack any capability; several may provide equivalents.",
+      "items": [
+        "HashKey HSP production features beyond the documented agent tools (e.g. attestations, merchant verification, risk screening, refunds, dispute handling)",
+        "Travel Rule networks and protocols (e.g. Notabene, TRUST, Sumsub, VerifyVASP, CODE, TRP): VASP discovery, IVMS101 exchange, counterparty acceptance/rejection",
+        "Custody and policy engines (e.g. Fireblocks, BitGo, Copper): transaction authorization policies, MPC approval quorums, address allowlists",
+        "Agent payment protocols (e.g. Google AP2 mandates, Coinbase x402 facilitators, Visa Intelligent Commerce, Mastercard Agent Pay): delegated mandates, spend limits, merchant identity",
+        "Issuer-level controls (e.g. USDC blacklisting by Circle) and on-chain screening services (e.g. Chainalysis, TRM, Elliptic)",
+        "Wallet-level transaction simulation and typed-data warnings in consumer or agent wallets"
+      ]
+    }
+  },
+  "limitations": [
+    "Local simulation only; the baselines are documented minimal HSP clients, not the production HSP product or any competitor.",
+    "Where a baseline has no corresponding concept (receiving institution, delegation registry, clearance, anchor, regulator registry), its row is marked applicability 'no-mechanism' and its observed outcome is reported as is; this is not a failure we engineered and does not prove native HSP cannot add an equivalent control.",
+    "Leaked-authorization checks run against the local MockUSDC3009 contract, which implements EIP-3009 like USDC.",
+    "The gateway in this experiment is TravelPass's guide-faithful mock; live HSP behaviour for these cases was not tested (in particular live quote lifetime and validBefore window).",
+    "Rows 3, 4, 9, 11, 12, 13 and 15 (payment fact) perturb every arm at the same point; in rows 2, 5-8 and 14 the baselines have no corresponding input; in row 7 only the TravelPass arm is delayed (its mock quote is artificially extended to 20 minutes to isolate clearance expiry).",
+    "Overhead is measured on one machine with local processes; it compares arms, it does not predict live latency or fees."
+  ]
+}

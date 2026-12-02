@@ -1,0 +1,2021 @@
+{
+  "schema": "travelpass/rpc-recheck/v1",
+  "checkedAt": "2026-12-02T04:07:17.432Z",
+  "method": "Read-only JSON-RPC from a workstation (no keys, no writes): eth_chainId, eth_blockNumber, eth_getTransactionReceipt on every listed Sepolia RPC (receipts compared across operators), eth_getBlockByNumber for the block time and header hash, eth_getLogs and eth_call (ComplianceLedger.getRecord) on HSK testnet. Expected values come from the repository's own records (deployments/*.json, docs/PROOF.md, apps/web/public/proof.json, docs/proof/hsp-receipts.json, docs/release/evidence/manifest.json, docs/release/JUDGE_GUIDE.md).",
+  "scope": "Confirms that each transaction exists, succeeded, and carries the recorded amount, parties, nonce, ledger record and contract address. It does not establish HSP gateway status, the off-chain mandate or consents, the proof-bundle check counts, which code produced a run, or the real-world identity of any party.",
+  "rpcs": {
+    "133": [
+      {
+        "url": "https://testnet.hsk.xyz",
+        "chainId": 133,
+        "head": 36498891
+      }
+    ],
+    "11155111": [
+      {
+        "url": "https://ethereum-sepolia-rpc.publicnode.com",
+        "chainId": 11155111,
+        "head": 12254501
+      },
+      {
+        "url": "https://sepolia.gateway.tenderly.co",
+        "chainId": "error fetch failed",
+        "head": null
+      },
+      {
+        "url": "https://ethereum-sepolia.gateway.tatum.io",
+        "chainId": 11155111,
+        "head": 12254501
+      },
+      {
+        "url": "https://1rpc.io/sepolia",
+        "chainId": 11155111,
+        "head": 12254501
+      }
+    ]
+  },
+  "rpcNotes": [
+    "sepolia.gateway.tenderly.co was unreachable from the checking network (TLS connection reset by a corporate proxy), so 1rpc.io/sepolia was added as a third independent Sepolia operator; it is not one of the repository's pinned defaults.",
+    "testnet.hsk.xyz refuses eth_getLogs ranges above about 5,000 blocks on some backends ('block range too large'); searches were split accordingly."
+  ],
+  "summary": {
+    "transactions": 47,
+    "found": 47,
+    "status0x1": 47,
+    "mismatches": 0,
+    "crossOperatorDisagreements": 0
+  },
+  "transactions": [
+    {
+      "group": "S1-26Nov",
+      "label": "S1 settlement (Sepolia)",
+      "chainId": 11155111,
+      "hash": "0x946fd22886836e79f6f8014a2b3bd5fd7c4dbd5a7e28a21bbed1657fd1f37f5c",
+      "status": "0x1",
+      "blockNumber": 12217391,
+      "blockHash": "0x329bc8f62a84db5022605704e8b829661c4a1f8e9c2e9b2b7322e22b93136a7d",
+      "blockTime": "2026-11-26T15:34:24.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "500051"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xf20560a5ac72723ab99921103166d2b22fdc6ed17970b3794550cfa506027a92"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "500051",
+        "from": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+        "to": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7",
+        "block": 12217391
+      },
+      "mismatches": []
+    },
+    {
+      "group": "S1-26Nov",
+      "label": "S1 clearance attest (HSK 133, old ledger)",
+      "chainId": 133,
+      "hash": "0x19326a2f43afc588446608a6b99919a40bcc0aafc3b8554b0ed855cf568ecde0",
+      "status": "0x1",
+      "blockNumber": 36260292,
+      "blockHash": "0xe03e62f3a0a157ab28f9445697d38206599330c0875b8217f55a43fa27753391",
+      "blockTime": "2026-11-26T15:34:00.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Cleared",
+          "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "block": 36260292,
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "R28-28Nov",
+      "label": "R28 settlement (Sepolia)",
+      "chainId": 11155111,
+      "hash": "0xbfa1b4f3f8ce416f26b51dc2b098d84808ec06571868a86288be3b002bd4d563",
+      "status": "0x1",
+      "blockNumber": 12230126,
+      "blockHash": "0xaad89c9f61282fbaf054f6c7a8e0c7e51b9e991ea1d870f402b198a3ee4c31b6",
+      "blockTime": "2026-11-28T12:46:36.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "500051"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x656ce7757a0c9b8d52b10fd02c148745440bfaa010edbc28b1102c90dbaccd0e"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "500051",
+        "from": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+        "to": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7",
+        "nonce": "0x656ce7757a0c9b8d52b10fd02c148745440bfaa010edbc28b1102c90dbaccd0e"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "R28-28Nov",
+      "label": "R28 clearance attest (HSK 133)",
+      "chainId": 133,
+      "hash": "0xb08e3ceff59bd1fbb3b13b4c3a3319dcf11cd2168260d8153bc9ce0c2257925b",
+      "status": "0x1",
+      "blockNumber": 36341632,
+      "blockHash": "0x878859ed37f7b2f1dbf8e034f0c327e62c0b77550f149fca10ceff03b7ae844a",
+      "blockTime": "2026-11-28T12:45:20.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0xd37f5c7148b20002e51dc9b251264073e4aca069",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Cleared",
+          "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+        "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "R28-28Nov",
+      "label": "R28 countersigned settle (HSK 133)",
+      "chainId": 133,
+      "hash": "0xe03dbe752e53fb2371364f0742372674e38e3248ffd5c016cc4bb495948f6fde",
+      "status": "0x1",
+      "blockNumber": 36341750,
+      "blockHash": "0xa713f369b4f75de4c2c51eb7d320f4fc44eb0c95ffc86ba45e6dd8d4fa26ec8b",
+      "blockTime": "2026-11-28T12:49:16.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0xd37f5c7148b20002e51dc9b251264073e4aca069",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "SettlementCountersigned",
+          "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612"
+        },
+        {
+          "event": "Settled",
+          "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+        "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "deploy-28Nov",
+      "label": "Registry deployment (current)",
+      "chainId": 133,
+      "hash": "0xc5b806f029641c9197259d4dc39f23e2576ffa586d422605ce373aba7d2ff7ed",
+      "status": "0x1",
+      "blockNumber": 36340551,
+      "blockHash": "0x24857d8cb759cb56a3e0abe77aa2174219934659f743df8128ad631465932257",
+      "blockTime": "2026-11-28T12:09:18.000Z",
+      "from": "0xc95c3d64f912b31f1c3c11c5fa69648f39bf5cbf",
+      "to": null,
+      "contractAddress": "0xf74ba092b608146f26a49d501a9dd9ed2ce91df5",
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "contractAddress": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+        "block": 36340551
+      },
+      "mismatches": []
+    },
+    {
+      "group": "deploy-28Nov",
+      "label": "Ledger deployment (current)",
+      "chainId": 133,
+      "hash": "0xb49c64d0e9727540d1cbf8fcbaddc8552f0b3c4665105d39f9237335b602c969",
+      "status": "0x1",
+      "blockNumber": 36340553,
+      "blockHash": "0x318d46211878d7032f393c9ec3122b4fdbb6d7cf82c30149b60d5eb8a9b9062f",
+      "blockTime": "2026-11-28T12:09:22.000Z",
+      "from": "0xc95c3d64f912b31f1c3c11c5fa69648f39bf5cbf",
+      "to": null,
+      "contractAddress": "0xd37f5c7148b20002e51dc9b251264073e4aca069",
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "contractAddress": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "deploy-25Nov",
+      "label": "Registry deployment (archived d9090db)",
+      "chainId": 133,
+      "hash": "0x3d8a88f1fff4d05a7f0d98f26b4034f48a9f001949952e3bbb2c019b347b64b7",
+      "status": "0x1",
+      "blockNumber": 36209303,
+      "blockHash": "0xa6929cdd0f1340b522e54cac6faa9d37412d8e2dda3ab48e94add91d5e3053d6",
+      "blockTime": "2026-11-25T11:14:22.000Z",
+      "from": "0xc95c3d64f912b31f1c3c11c5fa69648f39bf5cbf",
+      "to": null,
+      "contractAddress": "0xa4fcc817eaad6a5b3fad72ee10e92b7e41c138c9",
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "contractAddress": "0xa4fcc817EAaD6A5b3Fad72eE10e92b7e41c138c9"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "deploy-25Nov",
+      "label": "Ledger deployment (archived d9090db)",
+      "chainId": 133,
+      "hash": "0xf805c9c7687769e7a38e457b0dc7c1132a30ca9434e20f0d4919b8c2aca022f8",
+      "status": "0x1",
+      "blockNumber": 36209305,
+      "blockHash": "0xc51688ede47341a7f47adb4f8493ef60567e0b1625a554b90faea62a6a56b363",
+      "blockTime": "2026-11-25T11:14:26.000Z",
+      "from": "0xc95c3d64f912b31f1c3c11c5fa69648f39bf5cbf",
+      "to": null,
+      "contractAddress": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "contractAddress": "0x5442BB241037057Ea47B2D5f1512413857C1e53d"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S5b settlement 01a21311",
+      "chainId": 11155111,
+      "hash": "0xd0e9e1392f4e89572dc9fb1e200ec40f299bb5a23f98bd89d9630d7f8fc95bba",
+      "status": "0x1",
+      "blockNumber": 12210167,
+      "blockHash": "0xed23b04c04400784e3df573f1693d0aa8b2b266b6c7ce0005ed547ba4dbca30d",
+      "blockTime": "2026-11-25T14:38:12.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0xb476c3f33c4ed8833fe6315c653250e2a3ca6aad",
+          "raw": "300061"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x64e23e893cadd41aea066dd15ace50967aed48e22fcefc92a6e0275060517b66"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "300061",
+        "from": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+        "to": "0xB476C3f33c4ed8833Fe6315c653250e2a3ca6aAd"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S5b clearance 01a21311",
+      "chainId": 133,
+      "hash": "0x0b435260727b61e48e54833c05298f118026d9c0bde29f2a2d8ece9f5eb25f90",
+      "status": "0x1",
+      "blockNumber": 36215408,
+      "blockHash": "0x8fd1fc18b4aaa4d4c4b0cdcdb6c0a033c7e327d73c0673c073824e01277212c8",
+      "blockTime": "2026-11-25T14:37:52.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Cleared",
+          "recordId": "0x605fffb02fd9675168394ace7714f0760241563487f7f459d1d54d0f63a43342"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0x605fffb02fd9675168394ace7714f0760241563487f7f459d1d54d0f63a43342"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S5b settle 01a21311",
+      "chainId": 133,
+      "hash": "0xa874407e27422c551ad0b912adea8256eca721678ad45d27ca46da80fce3355d",
+      "status": "0x1",
+      "blockNumber": 36215494,
+      "blockHash": "0x54f0d33a34d5c24124673e53e1078e51c58406068130604333d41982af6be742",
+      "blockTime": "2026-11-25T14:40:44.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Settled",
+          "recordId": "0x605fffb02fd9675168394ace7714f0760241563487f7f459d1d54d0f63a43342"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0x605fffb02fd9675168394ace7714f0760241563487f7f459d1d54d0f63a43342"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S5b settlement 01a21311",
+      "chainId": 11155111,
+      "hash": "0xeeda3ad65cc47b3e9dad3d8b2f59add1e88c3e90e6256333d2d7550e47fa9643",
+      "status": "0x1",
+      "blockNumber": 12210069,
+      "blockHash": "0x56cef76fe63acec3d7ee324947a38749f92ffbe4936eff76c3e5327903ec6b66",
+      "blockTime": "2026-11-25T14:18:12.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0xb476c3f33c4ed8833fe6315c653250e2a3ca6aad",
+          "raw": "300061"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x3f2ba416318147cac7137f25e5c8f21708d2f3acba23464fdffcf1726ec2c183"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "300061",
+        "from": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+        "to": "0xB476C3f33c4ed8833Fe6315c653250e2a3ca6aAd"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S5b clearance 01a21311",
+      "chainId": 133,
+      "hash": "0xf55ae66a9d59b0a739726626f3878d7dce7a0d2d93fce2352cd16bc23e51fbd6",
+      "status": "0x1",
+      "blockNumber": 36214809,
+      "blockHash": "0x808de3fb502576446c17c9579a1fd4304f706897337e67bb5d82f74f5d5cb578",
+      "blockTime": "2026-11-25T14:17:54.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Cleared",
+          "recordId": "0x2c0619793f12d7aec733819f4fec5d8232829d123e7e354c1a75a740e0519bbe"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0x2c0619793f12d7aec733819f4fec5d8232829d123e7e354c1a75a740e0519bbe"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S5b settle 01a21311",
+      "chainId": 133,
+      "hash": "0xa404261dc5e7d4591de9efbbf2f0a463a52047bb45d3a4d4a9fb14fcefb0ab84",
+      "status": "0x1",
+      "blockNumber": 36214899,
+      "blockHash": "0x508376248970e2081dbc8d4f887a5a0c31ab57deb71508cf812d4ab5e2b12875",
+      "blockTime": "2026-11-25T14:20:54.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Settled",
+          "recordId": "0x2c0619793f12d7aec733819f4fec5d8232829d123e7e354c1a75a740e0519bbe"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0x2c0619793f12d7aec733819f4fec5d8232829d123e7e354c1a75a740e0519bbe"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S1 settlement 01a2130b",
+      "chainId": 11155111,
+      "hash": "0x23bc456065d87786b572f7edbc97d513c7a2e7ccc2f6f9d36969a01d9fc53188",
+      "status": "0x1",
+      "blockNumber": 12210047,
+      "blockHash": "0x89c106746d9615cc8f4d2b42b65c55c0c3cabfcb2999cb132d5e1755f61c2350",
+      "blockTime": "2026-11-25T14:13:36.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "500101"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x75b307d0f0d01429f4beb3debe9c892337ed4b72d6566ae296ba5869c0effd2f"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "500101",
+        "from": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+        "to": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S1 clearance 01a2130b",
+      "chainId": 133,
+      "hash": "0x768029299e2a20b81308a9d971ca8f88613063900cc5e24bc102e0435b6def4a",
+      "status": "0x1",
+      "blockNumber": 36214589,
+      "blockHash": "0xbfb6747b7be4cc56925d90559b8ff94579c7f326398361db0ed228e9fffeb226",
+      "blockTime": "2026-11-25T14:10:34.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Cleared",
+          "recordId": "0x980e70120591c84c95c13a7c9f78f744b33e3b4736af4d68854e02c8fa3844b2"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0x980e70120591c84c95c13a7c9f78f744b33e3b4736af4d68854e02c8fa3844b2"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S1 settle 01a2130b",
+      "chainId": 133,
+      "hash": "0x05230fea417d77b75875e41c63bfd13e2aaa810e122c2bb11661851a55362d19",
+      "status": "0x1",
+      "blockNumber": 36214762,
+      "blockHash": "0x3d4aa54d7a1f7b5f4274e1f33283b5d8204a28295b89b0bc27e09226048f9a04",
+      "blockTime": "2026-11-25T14:16:20.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Settled",
+          "recordId": "0x980e70120591c84c95c13a7c9f78f744b33e3b4736af4d68854e02c8fa3844b2"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0x980e70120591c84c95c13a7c9f78f744b33e3b4736af4d68854e02c8fa3844b2"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S5 settlement 01a21308",
+      "chainId": 11155111,
+      "hash": "0x4fbaf5ac8971ef281235643773a8547f1da3a4dbd19a02565a1f0ffc5a74dba9",
+      "status": "0x1",
+      "blockNumber": 12210019,
+      "blockHash": "0x67c8b5e4682247ecc2bd1c81231c5d2d0e7a072f24cb459c037e90c7995bfb4a",
+      "blockTime": "2026-11-25T14:08:00.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0xb476c3f33c4ed8833fe6315c653250e2a3ca6aad",
+          "raw": "2000201"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x0d9f9b510979d6d6180440c2a08e32539ae24ad1b2c37b4f7c1073297321505d"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "2000201",
+        "from": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+        "to": "0xB476C3f33c4ed8833Fe6315c653250e2a3ca6aAd"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S5 clearance 01a21308",
+      "chainId": 133,
+      "hash": "0xc2a2cf5f002fadca6f02046e6c674e4ab2aabe88ceedde242f8557c88b66263f",
+      "status": "0x1",
+      "blockNumber": 36214505,
+      "blockHash": "0x5a07d589fe20d86eebeb235c5d6d75ce150f8506f8884e611aada70f02542c28",
+      "blockTime": "2026-11-25T14:07:46.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Cleared",
+          "recordId": "0xf5f6e0f900938b065596921f3fcc93e959ae8387256486cedb81cfdfd11090cb"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0xf5f6e0f900938b065596921f3fcc93e959ae8387256486cedb81cfdfd11090cb"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S5 settle 01a21308",
+      "chainId": 133,
+      "hash": "0x06596a808809c97380f9fb34872ed1ce5194c6289b2a8e0353ce22671878f146",
+      "status": "0x1",
+      "blockNumber": 36214586,
+      "blockHash": "0x5e7a05df4f3cf088e11aaf01b0e9f6846925fcac547ffa060a19f3b82c22d7e5",
+      "blockTime": "2026-11-25T14:10:28.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Settled",
+          "recordId": "0xf5f6e0f900938b065596921f3fcc93e959ae8387256486cedb81cfdfd11090cb"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0xf5f6e0f900938b065596921f3fcc93e959ae8387256486cedb81cfdfd11090cb"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S1 settlement 01a21304",
+      "chainId": 11155111,
+      "hash": "0xbc9ef2ea831c5cfb98acdcf6aeb00f7b5cbad324b1ea22499c82a4f2354a5b78",
+      "status": "0x1",
+      "blockNumber": 12210001,
+      "blockHash": "0x086db32988b9e99b4534c648fbab63862310577560f12bc968f44f93d33eeac9",
+      "blockTime": "2026-11-25T14:04:12.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "500101"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x0191757da3593a96daac61daee057d80675decf28660f3d9d5d35f2bdc841dc0"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "500101",
+        "from": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+        "to": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S1 clearance 01a21304",
+      "chainId": 133,
+      "hash": "0x4e038ffba054e8532780e303bb6818770b49231c6202b3498d87e29195b3b5e5",
+      "status": "0x1",
+      "blockNumber": 36214375,
+      "blockHash": "0xcb67029901a570f4e99d2f865ec67256d1e4a80482f1e069112aa02d46af4408",
+      "blockTime": "2026-11-25T14:03:26.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Cleared",
+          "recordId": "0x0152b32ccda9abf8f02847c6e63e72fa2b332061d7d7e67e701f4d5c745d92ec"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0x0152b32ccda9abf8f02847c6e63e72fa2b332061d7d7e67e701f4d5c745d92ec"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S1 settle 01a21304",
+      "chainId": 133,
+      "hash": "0xfde460e2a849e32efb28bef752afa70b318e0992f037e1856f0df02db9c40785",
+      "status": "0x1",
+      "blockNumber": 36214481,
+      "blockHash": "0x29acdaa3aefbfe295f10b00e75a803417bba4163ccd08253f46bf5a0591a036c",
+      "blockTime": "2026-11-25T14:06:58.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Settled",
+          "recordId": "0x0152b32ccda9abf8f02847c6e63e72fa2b332061d7d7e67e701f4d5c745d92ec"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0x0152b32ccda9abf8f02847c6e63e72fa2b332061d7d7e67e701f4d5c745d92ec"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S1 settlement 01a212fa",
+      "chainId": 11155111,
+      "hash": "0x85e73bbb4fa6fb0dea9057f0721fdd53b55e270655b6a18da531a81481780c46",
+      "status": "0x1",
+      "blockNumber": 12209953,
+      "blockHash": "0x9e3dc172aa781027591f92729a7a0eabd710df19bdf252f96508d5a044030189",
+      "blockTime": "2026-11-25T13:54:00.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "500051"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xb3e7e4479c621601ab44ae153adc3f3bb7a7578999856a4f588b2fa085dace5b"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "500051",
+        "from": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+        "to": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S1 clearance 01a212fa",
+      "chainId": 133,
+      "hash": "0xb0dd274262b5b857af31962d814b4dc673099cb50fe88a8f31d0b9055320fff8",
+      "status": "0x1",
+      "blockNumber": 36214047,
+      "blockHash": "0xb0735936d8e51c4573d7a4c06c29b106a9ef376f386755e9e19f37858a6660f0",
+      "blockTime": "2026-11-25T13:52:30.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Cleared",
+          "recordId": "0xeba0f72e141b67f54e7f3be4910ad4e73efa8cb78a6cba93cec2c0dd4869fe15"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0xeba0f72e141b67f54e7f3be4910ad4e73efa8cb78a6cba93cec2c0dd4869fe15"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "v1-25Nov",
+      "label": "S1 settle 01a212fa",
+      "chainId": 133,
+      "hash": "0x1b4c5c5c7ebb2c0eae470e96c98f1518bb4e9cff7d1b10f946538fbd712452e4",
+      "status": "0x1",
+      "blockNumber": 36214170,
+      "blockHash": "0xce3e651d097e097d51c026b88b2808b30862ece8cbf8becb7ec3f8751b581c18",
+      "blockTime": "2026-11-25T13:56:36.000Z",
+      "from": "0x820a2e19982c2811f459343d4ee19502e3f7001b",
+      "to": "0x5442bb241037057ea47b2d5f1512413857c1e53d",
+      "contractAddress": null,
+      "usdcTransfers": [],
+      "authorizationUsed": [],
+      "ledgerEvents": [
+        {
+          "event": "Settled",
+          "recordId": "0xeba0f72e141b67f54e7f3be4910ad4e73efa8cb78a6cba93cec2c0dd4869fe15"
+        }
+      ],
+      "servedBy": [
+        "testnet.hsk.xyz"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "to_contract": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+        "recordId": "0xeba0f72e141b67f54e7f3be4910ad4e73efa8cb78a6cba93cec2c0dd4869fe15"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke b6c487f4",
+      "chainId": 11155111,
+      "hash": "0xc4c7d4aa6d84112ac1ef49515d340ccdefc91f4d2d522e4e65f6cf085e181954",
+      "status": "0x1",
+      "blockNumber": 12209061,
+      "blockHash": "0x7805a041b6d3b7be505b6b17436b219a444611aa80eabaef73c003772c64974a",
+      "blockTime": "2026-11-25T10:47:48.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10002"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xd3b9554f5b1fbd1dd8149f2c2b66a86b8a90afdacb2596bb791b6c39d959a8d6"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10002"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 7b49f3e1",
+      "chainId": 11155111,
+      "hash": "0x6e40b14b91a8d1f1a9e9032a89d993c06ad77696703eb298d4422bf08c36a3f6",
+      "status": "0x1",
+      "blockNumber": 12209350,
+      "blockHash": "0xab157249978e3930d2908355625e90a1221f89bad4a0df9fb1440a31c99cb197",
+      "blockTime": "2026-11-25T11:48:24.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x16950a6a79445903d3c8c5308612af21529ae86c9a622dfb16b2a0fc53632c12"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke ef343978",
+      "chainId": 11155111,
+      "hash": "0x7681b6ba9bfe93e43929d85feea94ca456d79ebe6d72302ddd294f596f11e9a5",
+      "status": "0x1",
+      "blockNumber": 12209365,
+      "blockHash": "0x3d9146dc36b4d37702b4087e3a7ee75acf60e62c0d0898554a85b20398861375",
+      "blockTime": "2026-11-25T11:51:24.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xdb09a6fe9bce44c7c9394817d9e240c333d2619ee48921316e8f4c5e1ba4ef81"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 9c9dd5cd",
+      "chainId": 11155111,
+      "hash": "0xd4faeb610a94216188fc54015d95eeb03bce152107b03ec5f66e40c6b7739a37",
+      "status": "0x1",
+      "blockNumber": 12209386,
+      "blockHash": "0x6bafb16613243da9babc5f0d935874917cb7555b31f6267623125aa246450f1c",
+      "blockTime": "2026-11-25T11:55:48.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x2dcb850183f532f5d087c9e22024806bfa1054363fab4c59e8f221299512d20a"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 57951fc4",
+      "chainId": 11155111,
+      "hash": "0x258e033763608c7665ac3964506d9876639278c1ad049401b4a84e60d71cdc93",
+      "status": "0x1",
+      "blockNumber": 12209401,
+      "blockHash": "0x82999ac5103157351a223a792be98e52d7f73d2e957a66505f7ad19f63a1aa7e",
+      "blockTime": "2026-11-25T11:58:48.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10002"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x704b3cd7570ad01ef2364790ce3e511713ef7b0d9689ad651c31e680a08688d3"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10002"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 2be1f926",
+      "chainId": 11155111,
+      "hash": "0x91e6807b0fadb8c23db6d9982304b1862733f8a8a570dd3502c4ef863e7c3d8a",
+      "status": "0x1",
+      "blockNumber": 12209417,
+      "blockHash": "0xa44c967df55ae3054f0eeae2736e866011c410ddcc2c649e74fb0f7b3728651a",
+      "blockTime": "2026-11-25T12:02:12.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xcd50a20ac27df6a94b3fc13902fa2a9452b5ae3f7b5ef6a401c10fe3bc7915fa"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 9f21ae5d",
+      "chainId": 11155111,
+      "hash": "0xbe384d628258fd1c6e3d2c3e298ff2c2de1d17525afb52b4139cc047909f832d",
+      "status": "0x1",
+      "blockNumber": 12209446,
+      "blockHash": "0x21a1c7865dd7e40d330797299e820efdfcf119c8de58d6513d29317ca3c2978a",
+      "blockTime": "2026-11-25T12:08:36.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x8a3c473be3153840f6c10692bf2e23e297e1121ae6e6f864267708c0dee32516"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 6e99dd21",
+      "chainId": 11155111,
+      "hash": "0xd68e590e9597c63e4e04940996306967da428462bc7fd7dad0fb3d712c84cb4b",
+      "status": "0x1",
+      "blockNumber": 12209463,
+      "blockHash": "0x21b9ab470313c15c1f03ebabe49b8a0e8e6bada3508f158008f43c1c141ee993",
+      "blockTime": "2026-11-25T12:12:24.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10002"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x863f6642a6b2741a77b6f65b76ce2185b17161304d6aa5853a45267591c6e75f"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10002"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 437256eb",
+      "chainId": 11155111,
+      "hash": "0xd6e0c297d68574a6c3b64aeded069fc675590ba049201630e984059be778cd91",
+      "status": "0x1",
+      "blockNumber": 12209479,
+      "blockHash": "0xc8e119cf42d4a82ab6ec76b09ec2ad7a6aa24f1141719cecdc1e5ef5663f5de3",
+      "blockTime": "2026-11-25T12:15:48.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10002"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xca148076eb31902d601e903b907870f3b1c9747d5230e93202150d1b09422022"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10002"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 36926f64",
+      "chainId": 11155111,
+      "hash": "0x156dea1aa4984833becde5ceb9d78f268c5b35df4ae8869e76f32311e3ed927d",
+      "status": "0x1",
+      "blockNumber": 12209495,
+      "blockHash": "0xcceaedb2608a80b2062396617d2beabfaa6e9cc0acceaf839c64bac28e0fa30e",
+      "blockTime": "2026-11-25T12:19:12.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x9e060fbfc84d706bf5a1bb5f0043bca822aaf083e93abe8dc730e245078ef86f"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 8e63d943",
+      "chainId": 11155111,
+      "hash": "0x67c4317d2d70a383b9950857949881e6ea4bb64dcd2069b6e47033528cf0b946",
+      "status": "0x1",
+      "blockNumber": 12209516,
+      "blockHash": "0x198f619b5918f5deb76d9dee0dd06b1d2a110ce07f877114a93127e95b6b2d1a",
+      "blockTime": "2026-11-25T12:23:36.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xe465da782b332ea640b4de6fbaa3243660cbb7f1f2a290b29ff3463235138438"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke f88e3edb",
+      "chainId": 11155111,
+      "hash": "0x72203c19193012b9857eaf7317a76b61a683a0b99a77cf4894fadd99776f6ccb",
+      "status": "0x1",
+      "blockNumber": 12209533,
+      "blockHash": "0xfb4344600030358d91fe9ed54619fa5a7f990720fed005a1843e5f3c54e7e222",
+      "blockTime": "2026-11-25T12:27:00.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10002"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x2dc709b285f1cf7ffd872a6bec57ab5e02f70d37ccfd9eba9eb06f68e5a0558c"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10002"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 57d0d8fd",
+      "chainId": 11155111,
+      "hash": "0x69148c097f2b2b7f75cad5ab0b1d3508cbf5eff81b7a20259ba9d199971668cb",
+      "status": "0x1",
+      "blockNumber": 12209548,
+      "blockHash": "0x96a36f258d474b0b6ed33d3f81f92d94fe64f1637827ae20356bfc2d77e3508b",
+      "blockTime": "2026-11-25T12:30:00.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xb13a73b46b6ab9e4bd0b35e04196cdb478850e9cabc7d8e5f192ddb46d5c65d2"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke d14dbf0c",
+      "chainId": 11155111,
+      "hash": "0xe08c08fae84b87b8a701ee038a7a5faa6c792cd2d47258e01b36da9c4f22c3c2",
+      "status": "0x1",
+      "blockNumber": 12209564,
+      "blockHash": "0xe23933355ef8e66b57dc12a129dc6a22034f0b08c0ab8422277671c482bfb309",
+      "blockTime": "2026-11-25T12:33:12.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x7e328cd04c50ba175b81efc0f23ababd3aa43e3bb97d8d23de4ee0e2034b40f2"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com"
+      ],
+      "receiptsAgreeAcrossOperators": null,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke 19c44451",
+      "chainId": 11155111,
+      "hash": "0x933716946a85a03d76d9931151bc59cebe91084efe7f37efed12b79896ec0a55",
+      "status": "0x1",
+      "blockNumber": 12209580,
+      "blockHash": "0x9ca8cc83982a7032a8e0e82147507b7045662394d79d99b282e8d8b1bb964044",
+      "blockTime": "2026-11-25T12:36:24.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10002"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x5f6d6df50db5fe89a0198b9bae55c7edf621089d98a1fbbc956947213365456b"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10002"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke f0371413",
+      "chainId": 11155111,
+      "hash": "0x8bf3243a6b100f2a0254a0e6f7e6bc2488b818e466aca9abc0b56b0b681493fb",
+      "status": "0x1",
+      "blockNumber": 12209601,
+      "blockHash": "0xe9fd50b02cd966c6d69c8ea219de46780a26691c911408f5ab0c00b964b674ea",
+      "blockTime": "2026-11-25T12:40:36.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xfec952510588bfd5d15c48a6d2bbd54bf5d164673a40c5c1d0a086af51600059"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke a5ffb3bf",
+      "chainId": 11155111,
+      "hash": "0x7b3ad7c61b95af62f4bdfe47f4a600cd72dee5040761199f97b1f02c4bf93ae2",
+      "status": "0x1",
+      "blockNumber": 12209620,
+      "blockHash": "0xcb7834fd7b46632925ed3396c5266e9acff84db227bce1bc77f1cb3e221a315b",
+      "blockTime": "2026-11-25T12:44:36.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xf33f264fbb811884326d768d22340bc90211928405444c4d7fbe2828325bef2b"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke efc9a9a4",
+      "chainId": 11155111,
+      "hash": "0x87eb665badbee43e70e0a01858c780eb0b91031a5e008fe68b80ba5c3efcfb9d",
+      "status": "0x1",
+      "blockNumber": 12209636,
+      "blockHash": "0xbdef3f52f830016362357f217d6184923a9ab3f7b33fe5870322310ad356c848",
+      "blockTime": "2026-11-25T12:47:48.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10002"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x83ca874cb797cf77c06e503c6f0d0ae0f1f2362ed2770b1afafd4c07003d8c78"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10002"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke a58f896b",
+      "chainId": 11155111,
+      "hash": "0xb453aa91b48be6e8b9e135ecfe6a87033a6ea24d046ed5ef5ef7c5dbe7fb44c2",
+      "status": "0x1",
+      "blockNumber": 12209686,
+      "blockHash": "0x67f4d8a4c23abf30d7d7b8ed7762523917ed73f2061b2b29736e18926b3af2df",
+      "blockTime": "2026-11-25T12:58:24.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0x0e59224e5bf53656a183fd09d2d001fe454eedf594acd973b94ee7490fef5d0d"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "ethereum-sepolia.gateway.tatum.io",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    },
+    {
+      "group": "smoke-25Nov",
+      "label": "hsp:smoke af3814e6",
+      "chainId": 11155111,
+      "hash": "0x76725275fc1c51a657cb42d97f7883353df0546a62e6dcb293f35c338e2aa17f",
+      "status": "0x1",
+      "blockNumber": 12209702,
+      "blockHash": "0x4051b5980fdcbb822018f0d9a4278b45f61993c88bd0a602de0beecc479d8e29",
+      "blockTime": "2026-11-25T13:01:36.000Z",
+      "from": "0x85afd346143690afbec392524a8bae1e9ea8f500",
+      "to": "0x1c7d4b196cb0c7b01d743fbc6116a902379c7238",
+      "contractAddress": null,
+      "usdcTransfers": [
+        {
+          "from": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "to": "0x06537a361eb6f12829a0b83dd0b5c91c0cb4bec7",
+          "raw": "10003"
+        }
+      ],
+      "authorizationUsed": [
+        {
+          "authorizer": "0xbdba12509b343f8fde3d84dcdd19ea3d49585ff5",
+          "nonce": "0xb8a085549ced627a5e8da6e1bdc57989054b899968ba7aab70cb657fa98c0e22"
+        }
+      ],
+      "ledgerEvents": [],
+      "servedBy": [
+        "ethereum-sepolia-rpc.publicnode.com",
+        "1rpc.io"
+      ],
+      "receiptsAgreeAcrossOperators": true,
+      "blockHashMatchesHeader": true,
+      "expected": {
+        "raw": "10003"
+      },
+      "mismatches": []
+    }
+  ],
+  "hskSettledEvents": [
+    {
+      "tx": "0xe03dbe752e53fb2371364f0742372674e38e3248ffd5c016cc4bb495948f6fde",
+      "block": 36341750,
+      "recordId": "0x18a6b67cef404ec0cd264a18d5052e9c1934f0db390700331984ff5efc540612",
+      "settlementTxHash": "0xbfa1b4f3f8ce416f26b51dc2b098d84808ec06571868a86288be3b002bd4d563",
+      "tokenTotalRaw": "500051"
+    },
+    {
+      "tx": "0xa874407e27422c551ad0b912adea8256eca721678ad45d27ca46da80fce3355d",
+      "block": 36215494,
+      "recordId": "0x605fffb02fd9675168394ace7714f0760241563487f7f459d1d54d0f63a43342",
+      "settlementTxHash": "0xd0e9e1392f4e89572dc9fb1e200ec40f299bb5a23f98bd89d9630d7f8fc95bba",
+      "tokenTotalRaw": "300061"
+    },
+    {
+      "tx": "0xa404261dc5e7d4591de9efbbf2f0a463a52047bb45d3a4d4a9fb14fcefb0ab84",
+      "block": 36214899,
+      "recordId": "0x2c0619793f12d7aec733819f4fec5d8232829d123e7e354c1a75a740e0519bbe",
+      "settlementTxHash": "0xeeda3ad65cc47b3e9dad3d8b2f59add1e88c3e90e6256333d2d7550e47fa9643",
+      "tokenTotalRaw": "300061"
+    },
+    {
+      "tx": "0x05230fea417d77b75875e41c63bfd13e2aaa810e122c2bb11661851a55362d19",
+      "block": 36214762,
+      "recordId": "0x980e70120591c84c95c13a7c9f78f744b33e3b4736af4d68854e02c8fa3844b2",
+      "settlementTxHash": "0x23bc456065d87786b572f7edbc97d513c7a2e7ccc2f6f9d36969a01d9fc53188",
+      "tokenTotalRaw": "500101"
+    },
+    {
+      "tx": "0x06596a808809c97380f9fb34872ed1ce5194c6289b2a8e0353ce22671878f146",
+      "block": 36214586,
+      "recordId": "0xf5f6e0f900938b065596921f3fcc93e959ae8387256486cedb81cfdfd11090cb",
+      "settlementTxHash": "0x4fbaf5ac8971ef281235643773a8547f1da3a4dbd19a02565a1f0ffc5a74dba9",
+      "tokenTotalRaw": "2000201"
+    },
+    {
+      "tx": "0xfde460e2a849e32efb28bef752afa70b318e0992f037e1856f0df02db9c40785",
+      "block": 36214481,
+      "recordId": "0x0152b32ccda9abf8f02847c6e63e72fa2b332061d7d7e67e701f4d5c745d92ec",
+      "settlementTxHash": "0xbc9ef2ea831c5cfb98acdcf6aeb00f7b5cbad324b1ea22499c82a4f2354a5b78",
+      "tokenTotalRaw": "500101"
+    },
+    {
+      "tx": "0x1b4c5c5c7ebb2c0eae470e96c98f1518bb4e9cff7d1b10f946538fbd712452e4",
+      "block": 36214170,
+      "recordId": "0xeba0f72e141b67f54e7f3be4910ad4e73efa8cb78a6cba93cec2c0dd4869fe15",
+      "settlementTxHash": "0x85e73bbb4fa6fb0dea9057f0721fdd53b55e270655b6a18da531a81481780c46",
+      "tokenTotalRaw": "500051"
+    },
+    {
+      "tx": "0xe509ae700fb8c93fdd85ec537dcbc86e4f826b7a2edb2e7a2d2d5b9061edf808",
+      "block": 36260392,
+      "recordId": "0xb4b3f59ea72b26c3959a42c221fe4aa8b23d117cccb0eadc43c44d35ba13e9b3",
+      "settlementTxHash": "0x946fd22886836e79f6f8014a2b3bd5fd7c4dbd5a7e28a21bbed1657fd1f37f5c",
+      "tokenTotalRaw": "500051"
+    }
+  ],
+  "hskLedgerEvents": [
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36214047,
+      "blockTime": "2026-11-25T13:52:30.000Z",
+      "tx": "0xb0dd274262b5b857af31962d814b4dc673099cb50fe88a8f31d0b9055320fff8",
+      "recordId": "0xeba0f72e141b67f54e7f3be4910ad4e73efa8cb78a6cba93cec2c0dd4869fe15",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Refused",
+      "block": 36214366,
+      "blockTime": "2026-11-25T14:03:08.000Z",
+      "tx": "0xa050211f34640dea534cc86243c81eeaaccc31a80c68852cd418b97f4e7e2045",
+      "recordId": "0x6900a21e389742f577b301a7e9c0560302ff9411855c0dcf3ab81957b581327b",
+      "reasonCode": "DENYLIST_BENEFICIARY",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Refused",
+      "block": 36214368,
+      "blockTime": "2026-11-25T14:03:12.000Z",
+      "tx": "0x4baf407a57cd62a8315a6ffab22cb4cdce9a7b1dc923afc0574626702d76ddd9",
+      "recordId": "0xfd73423bfd593f8cef8b7153a12e509622f39a3d6b773942e71f739bea82ed70",
+      "reasonCode": "PAYEE_MISMATCH",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Refused",
+      "block": 36214371,
+      "blockTime": "2026-11-25T14:03:18.000Z",
+      "tx": "0x3324b0c1d0c4e4273d9af869407992d5b92d7dbcd9fcb4fc1a12bb6f83501385",
+      "recordId": "0x462f1e3829db2b74707264e4b349398e6bf8f46d59cf3f15e121a7fbc010dd1f",
+      "reasonCode": "AGENT_FROZEN",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36214375,
+      "blockTime": "2026-11-25T14:03:26.000Z",
+      "tx": "0x4e038ffba054e8532780e303bb6818770b49231c6202b3498d87e29195b3b5e5",
+      "recordId": "0x0152b32ccda9abf8f02847c6e63e72fa2b332061d7d7e67e701f4d5c745d92ec",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36214505,
+      "blockTime": "2026-11-25T14:07:46.000Z",
+      "tx": "0xc2a2cf5f002fadca6f02046e6c674e4ab2aabe88ceedde242f8557c88b66263f",
+      "recordId": "0xf5f6e0f900938b065596921f3fcc93e959ae8387256486cedb81cfdfd11090cb",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36214589,
+      "blockTime": "2026-11-25T14:10:34.000Z",
+      "tx": "0x768029299e2a20b81308a9d971ca8f88613063900cc5e24bc102e0435b6def4a",
+      "recordId": "0x980e70120591c84c95c13a7c9f78f744b33e3b4736af4d68854e02c8fa3844b2",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36214809,
+      "blockTime": "2026-11-25T14:17:54.000Z",
+      "tx": "0xf55ae66a9d59b0a739726626f3878d7dce7a0d2d93fce2352cd16bc23e51fbd6",
+      "recordId": "0x2c0619793f12d7aec733819f4fec5d8232829d123e7e354c1a75a740e0519bbe",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36214902,
+      "blockTime": "2026-11-25T14:21:00.000Z",
+      "tx": "0x84d09d39135488e3a9b0ffecaa6e4026da3af8cb1bcb07e96f476269465b7803",
+      "recordId": "0x17ab511e242ec1e1b09b69162f2acb7adf60d3cca7d6f7e13262dc867f900a8d",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Voided",
+      "block": 36215353,
+      "blockTime": "2026-11-25T14:36:02.000Z",
+      "tx": "0xb64a3fb283600d365a0694307342ea56d39b9e7e4e8ffc022b9a0e24ee0dc36d",
+      "recordId": "0x17ab511e242ec1e1b09b69162f2acb7adf60d3cca7d6f7e13262dc867f900a8d",
+      "reasonCode": "EXPIRED",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36215356,
+      "blockTime": "2026-11-25T14:36:08.000Z",
+      "tx": "0xce7f238230b2caf8d956f765e6a09261a5eca033a8a01408f8c84ba353dda476",
+      "recordId": "0x746318a9f0d58302859aa6347b477561e912adb27fd4acac6b6c42be71287d24",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Voided",
+      "block": 36215405,
+      "blockTime": "2026-11-25T14:37:46.000Z",
+      "tx": "0x20263e533c5d26d6306478443dd7431297f456025a784f859f29dc23ebbec74c",
+      "recordId": "0x746318a9f0d58302859aa6347b477561e912adb27fd4acac6b6c42be71287d24",
+      "reasonCode": "USER_DECLINED",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36215408,
+      "blockTime": "2026-11-25T14:37:52.000Z",
+      "tx": "0x0b435260727b61e48e54833c05298f118026d9c0bde29f2a2d8ece9f5eb25f90",
+      "recordId": "0x605fffb02fd9675168394ace7714f0760241563487f7f459d1d54d0f63a43342",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36215899,
+      "blockTime": "2026-11-25T14:54:14.000Z",
+      "tx": "0x76cf3dcb5a723fe8c1e9f824b2dd21804a773da533a7d85e55a95ef5d7c9e216",
+      "recordId": "0x41118ea0e12c9ca1ba0753c4dc2c28feec609e8a55a912a6219fd2e1ed11a7d3",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Voided",
+      "block": 36215908,
+      "blockTime": "2026-11-25T14:54:32.000Z",
+      "tx": "0xebce4d76a3635872056b05624706c1e6d29babe590a71b45e0310356fb0d249a",
+      "recordId": "0x41118ea0e12c9ca1ba0753c4dc2c28feec609e8a55a912a6219fd2e1ed11a7d3",
+      "reasonCode": "USER_DECLINED",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Cleared",
+      "block": 36215911,
+      "blockTime": "2026-11-25T14:54:38.000Z",
+      "tx": "0xc8c6e680bcc9f4fc2c29e6813bc08c040c15a884e85c298eea38f13fc1282f56",
+      "recordId": "0x0371177f58b2a5ee2fd5f5cd600142a2816f27f23b1c4d15d55b7c7188aa9d2b",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Voided",
+      "block": 36215920,
+      "blockTime": "2026-11-25T14:54:56.000Z",
+      "tx": "0x64e3d3a6a96a55c4bf81af63a06f8da2dcdbc0b65eecd01481eb026b1ec89105",
+      "recordId": "0x0371177f58b2a5ee2fd5f5cd600142a2816f27f23b1c4d15d55b7c7188aa9d2b",
+      "reasonCode": "USER_DECLINED",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Refused",
+      "block": 36215923,
+      "blockTime": "2026-11-25T14:55:02.000Z",
+      "tx": "0x0cc9653864ca0f08cbc98455e1b5e4393e5f65b8b5966a37bedb6f599394c5bd",
+      "recordId": "0xaa9c4e3776e671c36a27e29254865ded10a1ebee4c5cd2d97294b9adb21f3ae5",
+      "reasonCode": "STRUCTURING",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0x5442BB241037057Ea47B2D5f1512413857C1e53d",
+      "event": "Refused",
+      "block": 36215926,
+      "blockTime": "2026-11-25T14:55:08.000Z",
+      "tx": "0x8965555379784022271b08389c7da44a9dbd6a09f26affe92136fc9f1fe417ec",
+      "recordId": "0x7f79388a16595f627d0cf6c2a37f1c8c3ac8695ffd07fe42a7822f7da24b2c2b",
+      "reasonCode": "STRUCTURING",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+      "event": "Cleared",
+      "block": 36480764,
+      "blockTime": "2026-12-01T18:03:04.000Z",
+      "tx": "0x04a2ae03238b0da75b6702f896824e323cd6474540d355727fcd06eb30e5942f",
+      "recordId": "0x8c6be17138ef203aaba5ec3305086c2147058ca667c40ccb2c13599c3a9b562d",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+      "event": "Voided",
+      "block": 36480904,
+      "blockTime": "2026-12-01T18:07:44.000Z",
+      "tx": "0x5d6f39aeb80e24c04b9fa8c27b5b99f563802b4085f719de1521474688ab88d8",
+      "recordId": "0x8c6be17138ef203aaba5ec3305086c2147058ca667c40ccb2c13599c3a9b562d",
+      "reasonCode": "TRAVEL_RULE_INVALID",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+      "event": "Cleared",
+      "block": 36483476,
+      "blockTime": "2026-12-01T19:33:28.000Z",
+      "tx": "0xc7f051b6d66092135896ab4f1464651d6fcd58dc69788a952efc09f945a908de",
+      "recordId": "0xa3eb98d008d024e1f3808f92b743d3ae165e5f5139d93ecfffe0ec9bc38f924d",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+      "event": "Voided",
+      "block": 36483731,
+      "blockTime": "2026-12-01T19:41:58.000Z",
+      "tx": "0x853506293d75612ee2e644c1c5da3be663b3653213f12847db72d749a7497fa9",
+      "recordId": "0xa3eb98d008d024e1f3808f92b743d3ae165e5f5139d93ecfffe0ec9bc38f924d",
+      "reasonCode": "TRAVEL_RULE_INVALID",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+      "event": "Cleared",
+      "block": 36487230,
+      "blockTime": "2026-12-01T21:38:36.000Z",
+      "tx": "0x082bdba2b0fe5b6cdf9d8ac2828d2325e1bf2d1e15fd30fb44af04638f4cce0e",
+      "recordId": "0x4b99f345370bdaf0d74206f1acac1b8d8dd4d2ce2d441492871b2152a94a8135",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+      "event": "Voided",
+      "block": 36487475,
+      "blockTime": "2026-12-01T21:46:46.000Z",
+      "tx": "0xb826fd914974ae2f919cb0fa7353e6e5629500717042f0b83ac8a4537e1c5677",
+      "recordId": "0x4b99f345370bdaf0d74206f1acac1b8d8dd4d2ce2d441492871b2152a94a8135",
+      "reasonCode": "TRAVEL_RULE_INVALID",
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+      "event": "Cleared",
+      "block": 36497373,
+      "blockTime": "2026-12-02T03:16:42.000Z",
+      "tx": "0x92e8a4162198b954f913e754d4bbcc91c8c768cc40b3d13768320ee295b06f30",
+      "recordId": "0xbf635b78399fa7c95f9bba91402b5adac8235deca5389cee945ea656a6f6ecb6",
+      "reasonCode": null,
+      "receiptStatus": "0x1"
+    },
+    {
+      "ledger": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+      "event": "Voided",
+      "block": 36497526,
+      "blockTime": "2026-12-02T03:21:48.000Z",
+      "tx": "0x3214097a467aa7fa7110b6480961c44bedec4349e317d9d26a28372cebbf4a42",
+      "recordId": "0xbf635b78399fa7c95f9bba91402b5adac8235deca5389cee945ea656a6f6ecb6",
+      "reasonCode": "EXPIRED",
+      "receiptStatus": "0x1"
+    }
+  ]
+}

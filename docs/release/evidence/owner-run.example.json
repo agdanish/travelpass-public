@@ -1,0 +1,47 @@
+{
+  "$comment": "EXAMPLE ONLY - not evidence. Copy this file outside the repository, replace every all-zero placeholder with the values printed by the real run (flow id, receipts, proof:verify output, spending audit), then run: pnpm evidence:ingest --input <your-copy.json>. kind is current-release-testnet (HSK testnet 133) or mainnet (HSK 177, needs deployments/177.json). contracts may be omitted: the registry and ledger of deployments/<chain>.json are recorded. status verified is refused unless proof.assurance is full, every check passed and the audit shows at least 1 matched and 0 unexplained debits. pnpm evidence:ingest refuses this file as it stands.",
+  "kind": "current-release-testnet",
+  "releaseCommit": "0000000",
+  "executedAt": "2026-12-01T00:00:00Z",
+  "flowId": "00000000-0000-0000-0000-000000000000",
+  "hspStatus": "payment-safe",
+  "recordId": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "transactions": [
+    {
+      "label": "HSP settlement on Sepolia",
+      "kind": "settlement",
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "chainId": 11155111
+    },
+    {
+      "label": "Bilateral clearance on HSK testnet",
+      "kind": "clearance",
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "chainId": 133
+    },
+    {
+      "label": "Countersigned settlement on HSK testnet",
+      "kind": "countersigned-settlement",
+      "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "chainId": 133
+    }
+  ],
+  "settlementAsset": {
+    "symbol": "USDC",
+    "address": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+    "chainId": 11155111,
+    "amountRaw": "0"
+  },
+  "proof": {
+    "version": "v5",
+    "assurance": "full",
+    "checksPassed": 0,
+    "checksTotal": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "spendingAudit": {
+    "matched": 0,
+    "unexplained": 0
+  },
+  "status": "verified"
+}

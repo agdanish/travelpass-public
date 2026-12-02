@@ -1,0 +1,196 @@
+{
+  "mode": "HSP QA",
+  "generatedAt": "2026-12-02T08:36:06.474Z",
+  "ledger": {
+    "chainId": 133,
+    "registry": "0xf74Ba092b608146F26a49d501a9dd9ED2Ce91Df5",
+    "address": "0xD37f5c7148B20002E51Dc9b251264073E4AcA069",
+    "observedBlock": "36506796"
+  },
+  "authority": {
+    "authority": {
+      "v": 1,
+      "mandateId": "MIRAE-PROC-2026-11",
+      "principalRef": "0x0de9d3da6d6b8a7d9a1c4d830c10d5331812abd647a8e4463bde97c536830d33",
+      "principalSigner": "0x4bFf6A10E51d47F90138D3427E9a438e9b550D41",
+      "agent": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+      "purposes": [
+        "dataset",
+        "data-feed"
+      ],
+      "maxPerPaymentUsd": "1.00",
+      "dailyBudgetUsd": "25.00",
+      "assets": [
+        {
+          "chainId": 11155111,
+          "token": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238"
+        }
+      ],
+      "allowedJurisdictions": [
+        "KR",
+        "HK"
+      ],
+      "humanPresence": "required",
+      "validFrom": "2026-11-20T00:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "ownerApprover": "0xe8EB3d5f48A31eEbC5421e6EebedB1dcb3263521"
+    },
+    "signature": "0x064c4bcfea0bc0c0b51539edaeca7cb7b51a8a17bda25e6e0c678b3b9c89c5693e8196659748612eb81da93ba4909408d1c9d7a9a151a4ffdb3690b0ebe6406d1b"
+  },
+  "stepUp": null,
+  "attestation": {
+    "recordId": "0x2ad2cd836d2788bd5567b59cb6b5134e3101f8cd8ae85221a4bf39c63d6eaab8",
+    "originatorAgent": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+    "beneficiaryAgent": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7",
+    "originatorInstitution": "0x48414e47414e472d4b5200000000000000000000000000000000000000000000",
+    "beneficiaryInstitution": "0x484152424f55522d484b00000000000000000000000000000000000000000000",
+    "settlementChainId": "11155111",
+    "asset": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+    "amountUsd6": "500000",
+    "paymentRef": "0x12c464f5721597e3086437949db7ac6e8ef6d97807f17d4232c2fbf2c4d86ecd",
+    "travelRuleHash": "0x6f6883b51fe99dce26093245e469c6b298f16a0d481357ebfa1c0f6f13b2ffa6",
+    "screeningHash": "0xaf42ec56fca1ec168a0b429bbfc86992a5ffd7ded9708f2dcb9206ad0e4590f3",
+    "authorityHash": "0x40c956f71236cce70038a175f1813d0ecb6dde173858d63f8d0a79a52edbcac6",
+    "expiresAt": "1796200769"
+  },
+  "originatorSignature": "0x52cdf55ebbe97b319c52aa5bcc347ed6c76dbd18b86c4fc733955b8c94d84d0e04a1f61d282ccdb78356e860d855f9dcdb00404df9022265360be42ac5eb38631b",
+  "beneficiarySignature": "0x10f9607730c7271dce692782c7982b38e33580e44ab023e1335cc65edd98beec2e550547dd5ef8fad9ed8e79e3d33507254a20eb044506d888034b1301ad1b111b",
+  "institutions": [
+    {
+      "id": "0x48414e47414e472d4b5200000000000000000000000000000000000000000000",
+      "signer": "0x820a2e19982c2811F459343d4Ee19502E3F7001b"
+    },
+    {
+      "id": "0x484152424f55522d484b00000000000000000000000000000000000000000000",
+      "signer": "0x0aA17e6081Ba1A254c884381797e5227a803235d"
+    }
+  ],
+  "preparation": {
+    "eip712": {
+      "domain": {
+        "chainId": "0xaa36a7",
+        "name": "USDC",
+        "verifyingContract": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+        "version": "2"
+      },
+      "types": {
+        "EIP712Domain": [
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "version",
+            "type": "string"
+          },
+          {
+            "name": "chainId",
+            "type": "uint256"
+          },
+          {
+            "name": "verifyingContract",
+            "type": "address"
+          }
+        ],
+        "TransferWithAuthorization": [
+          {
+            "name": "from",
+            "type": "address"
+          },
+          {
+            "name": "to",
+            "type": "address"
+          },
+          {
+            "name": "value",
+            "type": "uint256"
+          },
+          {
+            "name": "validAfter",
+            "type": "uint256"
+          },
+          {
+            "name": "validBefore",
+            "type": "uint256"
+          },
+          {
+            "name": "nonce",
+            "type": "bytes32"
+          }
+        ]
+      },
+      "primaryType": "TransferWithAuthorization",
+      "message": {
+        "from": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+        "nonce": "0xf9cc5de78b68a6cd80d2ed6722bf957908d7a7be66d18fca1eb0834bee7be32b",
+        "to": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7",
+        "validAfter": "0",
+        "validBefore": "1796203772",
+        "value": "500051"
+      }
+    },
+    "quoteExpiresAt": "2026-12-02T08:34:32.000Z",
+    "tokenTotalRaw": "500051",
+    "payTo": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7",
+    "payer": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+    "cartHash": "d58460c8aecd9d12667fee9beeee8fea2b0ffde1aedb17eb6fcde58f8b9aaddb",
+    "paymentPayloadHash": "0xaea8a2d210c68906905b6386d9203637a442cd2ce1dac80f3f4b220a65b8e76d",
+    "paymentMandateContentsHash": "0xa1676a158808f345d566f236c5e461bff8030511972923d56cfd36b24599faee"
+  },
+  "consents": [
+    {
+      "recordId": "0x2ad2cd836d2788bd5567b59cb6b5134e3101f8cd8ae85221a4bf39c63d6eaab8",
+      "preparationHash": "0xc4302e75a5e2f433ab6f79c0e12e28d98d461dde8b7e2bdeec915773f76e0e3c",
+      "signingDigest": "0x56899bda5b164559dd58b4d5f3f0e724511be271a371deb2b54285a72a4b1d96",
+      "authorityHash": "0x40c956f71236cce70038a175f1813d0ecb6dde173858d63f8d0a79a52edbcac6",
+      "attestationDigest": "0x260391d4ebe49ed08eec39a79065ae13fc2930d39cc6d58bdebe1bc8ee755f7d",
+      "institutionId": "0x48414e47414e472d4b5200000000000000000000000000000000000000000000",
+      "policyHash": "0x3be39dd825c56ffb490cb7205fa3d73cfffd4151341ed3e4de992e3c6fd5db98",
+      "expiresAt": "1796200308",
+      "version": 2,
+      "scopeHash": "0x1ff6e21883e940e2124c8d9b2cd71ece6040606884085f9f0bad8419f0e7fa49",
+      "signature": "0x429a89ee30e2bc85839e6a4bc8066e06128bf9a7f3923e93feb04f1ac4f1e9c24713d2e64a736f974e8b0b223a35f475f0f38bd1a14568d1a2112967172cfff11c"
+    },
+    {
+      "recordId": "0x2ad2cd836d2788bd5567b59cb6b5134e3101f8cd8ae85221a4bf39c63d6eaab8",
+      "preparationHash": "0xc4302e75a5e2f433ab6f79c0e12e28d98d461dde8b7e2bdeec915773f76e0e3c",
+      "signingDigest": "0x56899bda5b164559dd58b4d5f3f0e724511be271a371deb2b54285a72a4b1d96",
+      "authorityHash": "0x40c956f71236cce70038a175f1813d0ecb6dde173858d63f8d0a79a52edbcac6",
+      "attestationDigest": "0x260391d4ebe49ed08eec39a79065ae13fc2930d39cc6d58bdebe1bc8ee755f7d",
+      "institutionId": "0x484152424f55522d484b00000000000000000000000000000000000000000000",
+      "policyHash": "0x3209d82d85da8aeb59c8a19b0b479ac40d134feacf72fea2a405329a8cc42fc3",
+      "expiresAt": "1796200307",
+      "version": 2,
+      "scopeHash": "0x1ff6e21883e940e2124c8d9b2cd71ece6040606884085f9f0bad8419f0e7fa49",
+      "signature": "0xef148c5094e1b2601f52cdf69900ce66cbf55c6453d45217e67d244425d47efe5d1cb26320ad3ed302c683f7de76cc6cb07fd12e3cd94dc231076d0f2e4bd9141c"
+    }
+  ],
+  "settlement": {
+    "chainId": 11155111,
+    "txHash": "0x1a9b91d44f4f3bb2bb69d5b49c82328d6f7bdcda999a74a96d102dfb8418e32c"
+  },
+  "ownerApproval": {
+    "approval": {
+      "signingDigest": "0x56899bda5b164559dd58b4d5f3f0e724511be271a371deb2b54285a72a4b1d96",
+      "preparationHash": "0xc4302e75a5e2f433ab6f79c0e12e28d98d461dde8b7e2bdeec915773f76e0e3c",
+      "recordId": "0x2ad2cd836d2788bd5567b59cb6b5134e3101f8cd8ae85221a4bf39c63d6eaab8",
+      "payer": "0xBdBA12509b343F8fdE3D84DCDD19eA3d49585ff5",
+      "to": "0x06537A361eB6f12829A0B83dD0b5C91c0Cb4BEC7",
+      "value": "500051",
+      "expiresAt": "1796200526"
+    },
+    "signature": "0x586b9ecebb9678d0c9f8f2494337fa49ea2171ca8b8e4cf577630ca2384c915e323da0ec3f1ef695684c72e3be5241a40e0cf167bd621bef36165952eef788d31c"
+  },
+  "v": 4,
+  "authorityScope": {
+    "purpose": "dataset",
+    "originatorJurisdiction": "KR",
+    "beneficiaryJurisdiction": "HK"
+  },
+  "settlementCountersignature": {
+    "authorizationNonce": "0xf9cc5de78b68a6cd80d2ed6722bf957908d7a7be66d18fca1eb0834bee7be32b",
+    "approvalsHash": "0x1c424468d8ad9192f827efb2333daeb314db2d3a46011b347e66b49981277eeb",
+    "signature": "0xffec1e3e4c0d928ac5de5c4588ba9f10413dbf11c59e2fa4c646252b9033a74e30a95963a3c75c538a20bfa036c5792cfc9dd5a08472024a23ede40c2fb3f6f41c"
+  },
+  "integrityHash": "0x1b3b6596df6a5d7cfceb7cff271e33a6886c7dc877fc2e40a654b4576e33f75c"
+}
