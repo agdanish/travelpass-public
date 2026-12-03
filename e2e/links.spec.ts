@@ -20,10 +20,7 @@ const AUDIT = "docs/design/link-audit.md";
  * Links that are dead for a reason no code change fixes. The reason is checked on every run: an entry whose link answers again
  * fails the spec ("remove it"), so the list cannot rot, and the audit file prints the reason next to the status.
  */
-const KNOWN_DEAD: Record<string, string> = {
-  "https://dorahacks.io/build/51746":
-    "the BUIDL is under review and not public yet (other BUIDLs, such as /build/50874, answer 200): the owner has to publish it before the judges look",
-};
+const KNOWN_DEAD: Record<string, string> = {};
 const found: Found[] = [];
 let proof: ProofSnapshot;
 

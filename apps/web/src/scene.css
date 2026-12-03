@@ -266,6 +266,24 @@
   .tp-chip[data-kind="live"] {
     --chip-dot: var(--tp-success);
   }
+  /* "Demo Video" link: the chip's own type and hover, a play glyph in place of the status dot. */
+  .tp-chip[data-kind="video"] {
+    grid-auto-flow: column;
+    gap: 0.375rem;
+    padding-left: 0.625rem;
+    border: 1px solid var(--tp-border);
+    text-decoration: none;
+  }
+  .tp-chip[data-kind="video"]::before {
+    content: none;
+  }
+  .tp-chip[data-kind="video"][aria-current="page"] {
+    background: var(--hdr-hover);
+  }
+  .tp-chip-play {
+    color: var(--tp-primary);
+    fill: currentColor;
+  }
   .tp-chip:hover,
   .tp-chip[aria-expanded="true"] {
     background: var(--hdr-hover);

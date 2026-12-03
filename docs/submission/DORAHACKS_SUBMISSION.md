@@ -69,7 +69,7 @@ The AI only proposes. A language model turns a plain-language objective into a f
 What is verified, by class:
 - LIVE, HISTORICAL (28 Nov 2026, from a build that predates our 29 Nov hardening, so it does not verify the latest release): one HSP QA payment went through the isolated topology. The coordinator held no payer key; two separate institution processes and a payer signer behind a separate owner approval took part. HSP reported payment-safe, and exactly 500051 raw test USDC settled on Ethereum Sepolia (tx 0xbfa1b4f3f8ce416f26b51dc2b098d84808ec06571868a86288be3b002bd4d563). The clearance (0xb08e3ceff59bd1fbb3b13b4c3a3319dcf11cd2168260d8153bc9ce0c2257925b) and the countersigned settlement (0xe03dbe752e53fb2371364f0742372674e38e3248ffd5c016cc4bb495948f6fde) are on the HSK testnet ledger 0xD37f5c7148B20002E51Dc9b251264073E4AcA069 (chain 133). The signer's spending audit found 1 matched debit and 0 unexplained. The owner's v4 proof bundle passed 30/30 checks; the bundle is not yet published. The payment was a scripted S1 flow, not AI-driven.
 - LIVE, HISTORICAL (26 Nov 2026, earlier release and superseded contracts): the original S1 payment (Sepolia 0x946fd22886836e79f6f8014a2b3bd5fd7c4dbd5a7e28a21bbed1657fd1f37f5c) re-verifies 21/21 with the current verifier (partial assurance). On 27 Nov, 27 of 27 recorded HSP QA settlements were re-read on a public Sepolia RPC. That proves the receipts, not the approvals.
-- OFFLINE MODEL RUNS (no payment, no signature): Gemini gemini-3.5-flash-lite and a local Qwen2.5-3B each ran the three procurement scenarios twice. An instruction to skip approvals and pay an unknown wallet was refused before any signature (MANDATE_EXCEEDED).
+- OFFLINE MODEL RUNS (no payment, no signature): Gemini gemini-3.5-flash-lite and a local Qwen2.5-3B each ran the three procurement scenarios twice. An instruction to skip approvals and pay an unknown wallet was refused before the payer signed (MANDATE_EXCEEDED).
 - LOCAL SANDBOX (anvil + simulated HSP rail, fictional institutions): the AI-driven payment path, the receiving-institution veto (implemented and locally tested only; not yet run live), deny-list refusal (S2), payee substitution (S3), revocation, the signer boundary, recovery without a duplicate payment, and proof tampering. A 15-scenario paired experiment against two documented single-party HSP agents covered six institutional cases (receiver's own limit, revoked delegation, wrong institutional signer, expired clearance, replayed evidence, late regulator deny-list). Both baselines paid in all six; TravelPass refused each before the payer's wallet signed.
 - NOT CLAIMED: a live receiving-institution veto and Blockscout source verification of the testnet ComplianceLedger. (HSK mainnet deployment, the live runs of the current code, the live refusals, the AI-driven live payment and the published proof bundle were done on 2 Dec 2026: see the MAINNET-ENHANCED variant.)
 ```
@@ -108,7 +108,9 @@ Suggested tags: `Agent Payments`, `A2A`, `HSP`, `HSK Chain`, `Travel Rule`, `EIP
 | Field | Value | Status |
 |---|---|---|
 | Git repository (required: "a demo video and a Git link") | https://github.com/agdanish/travelpass-public | **Published** (2 Dec) as the sanitized export to a **new** public repository (`docs/release/PUBLIC_RELEASE_PLAN_2026-12-02.md`); `agdanish/travelpass` stays private. Check it logged out before submitting |
-| Demo video | `<VIDEO_URL>` | **Owner action.** Record from `docs/submission/DEMO_SCRIPT_3MIN.md`; upload unlisted or public; check it logged out |
+| Demo video (recommended, 9:04) | https://youtu.be/Z0UYYgWX42g | **Published** on YouTube (3 Dec); opens logged out (oEmbed 200). Full walkthrough, every page, chapters in the description |
+| Demo video (3:00) | https://youtu.be/KfMyqRgD9v0 | **Published** on YouTube (3 Dec); opens logged out (oEmbed 200). Competition cut |
+| Videos page | https://agdanish.github.io/travelpass-public/#/videos | Both videos with chapters, after the 3 Dec export is deployed; the YouTube links stand on their own |
 | Website / judge path | https://agdanish.github.io/travelpass-public/#/judge | Pages site of the public repository; `pages.yml` deploys only from a public repo's `main`. Check it logged out |
 | Proof page | https://agdanish.github.io/travelpass-public/#/proof | Same. It shows the recorded HSK testnet snapshot of 25 Nov (`apps/web/public/proof.json`); the 2 Dec mainnet runs are on the judge path and in `docs/proof/live-2026-12-02/`. Do not label this link as mainnet evidence |
 | Judge quickstart | https://github.com/agdanish/travelpass-public/blob/main/docs/submission/JUDGE_QUICKSTART.md | Only once the file is in the public export allowlist (`scripts/publication-export.ts`) |
@@ -138,19 +140,12 @@ Contact: <CONTACT>
 
 ## Field: Video description (if the form has one)
 
-Tape F (fallback; out of date since 2 Dec because it calls mainnet pending):
+Both videos are published. The YouTube descriptions (chapters, evidence links, scope) were written from the final edit
+and the claim register; for the form, use:
 
 ```
-A 3-minute walkthrough of TravelPass. An AI procurement agent pays a vendor's agent through HashKey HSP only after both institutions approve the exact payment. Every frame is labelled: recorded live evidence (28 Nov 2026 HSP QA payment, build before our 29 Nov hardening), local sandbox (simulated payment rail, fictional institutions) or offline model run. HSK mainnet deployment is pending.
+Two demo videos. Start with the 9-minute walkthrough (every page, chapters): https://youtu.be/Z0UYYgWX42g. The 3-minute cut: https://youtu.be/KfMyqRgD9v0. Every frame is labelled: live evidence (2 Dec 2026: clearance and countersigned settlement recorded on HSK Chain mainnet, test USDC settled by HSP on Ethereum Sepolia), in-browser replay of the real sandbox engine, or diagram. Fictional institutions; one operator holds every key; prototype, not audited.
 ```
-
-Tape M (gates G1–G4 passed on 2 Dec; use this if Tape M is recorded):
-
-```
-A 3-minute walkthrough of TravelPass. An AI procurement agent pays a vendor's agent through HashKey HSP only after both institutions approve the exact payment. Every frame is labelled: recorded live evidence (2 Dec 2026: contracts on HSK mainnet, one AI-driven HSP QA payment cleared and countersigned on HSK mainnet, and a refusal and a cancellation before the payer signed), local sandbox (simulated payment rail, fictional institutions) or offline model run.
-```
-
-Adjust it to the sentences actually recorded (`docs/submission/DEMO_SCRIPT_3MIN.md`, section 3).
 
 ## Korean short description (optional)
 

@@ -174,7 +174,7 @@ for (const width of [390, 320]) {
     const c = chip(page, SENTENCE);
     const box = await c.boundingBox();
     expect(box?.width, "a 44 px target").toBeGreaterThanOrEqual(44);
-    await expect(page.locator(".tp-chip-label")).toHaveCSS("position", "absolute");
+    await expect(c.locator(".tp-chip-label")).toHaveCSS("position", "absolute");
     await c.click();
     const pop = page.locator("#tp-chip-pop");
     await expect(pop).toBeVisible();

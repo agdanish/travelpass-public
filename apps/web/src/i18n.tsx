@@ -112,6 +112,7 @@ const S = {
   closeMenu: { en: "Close menu", ko: "메뉴 닫기" },
   faq: { en: "FAQ", ko: "자주 묻는 질문" },
   landing: { en: "Landing Page", ko: "소개 페이지" },
+  videos: { en: "Demo Video", ko: "데모 영상" },
   buidl: { en: "DoraHacks BUIDL", ko: "DoraHacks BUIDL" },
   source: { en: "Source Code", ko: "소스 코드" },
   pageOpened: { en: "Page opened:", ko: "열린 페이지:" },

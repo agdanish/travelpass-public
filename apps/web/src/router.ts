@@ -246,6 +246,12 @@ export const ROUTES: RouteDef[] = [
     pageHandle(() => import("./pages/Landing")),
     "theme",
   ),
+  // The two demo videos ("Record Wall"): reachable from the "Demo Video" pill in the header on every page.
+  route(
+    "/videos",
+    "videos",
+    pageHandle(() => import("./pages/Videos")),
+  ),
 ];
 
 export const NOT_FOUND: RouteDef = route(

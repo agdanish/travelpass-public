@@ -607,7 +607,8 @@
   }
 }
 /* the app's Korean text rhythm (line-height 1.6) is right for reading text, not for the display headline */
-html:lang(ko) h1.jg-display {
+html:lang(ko) h1.jg-display,
+html:lang(ko) h1.jg-display * {
   line-height: 1.08;
 }
 /* Hover text roll, press feedback, scroll-linked reading progress and hero drift (CSS only, compositor-only). */
@@ -698,4 +699,10 @@ html:lang(ko) h1.jg-display {
 }
 :root[data-motion="off"] :is(a, button):is(:hover, :focus-visible) .jg-roll > span {
   transform: none;
+}
+html:lang(ko) .jg-stat-n {
+  line-height: 1;
+}
+html:lang(ko) .jg-stat-l {
+  line-height: 1.3;
 }

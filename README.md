@@ -13,9 +13,11 @@ Bilateral institutional authorization for agent-to-agent payments on HashKey HSP
   <a href="https://agdanish.github.io/travelpass-public/#/judge"><b>Start the 3-minute Reviewer Path</b></a> ·
   <a href="docs/proof/live-2026-12-02/README.md"><b>HSK mainnet evidence</b></a> ·
   <a href="#verify-it-yourself"><b>Verify a proof</b></a> ·
-  <a href="https://agdanish.github.io/travelpass-public/">Interactive demo</a>
+  <a href="https://agdanish.github.io/travelpass-public/">Interactive demo</a> ·
+  <a href="https://youtu.be/Z0UYYgWX42g"><b>Demo video (9 min)</b></a> ·
+  <a href="https://youtu.be/KfMyqRgD9v0">3-minute cut</a>
 </p>
-<!-- DEMO VIDEO INTEGRATION POINT: once the video is public, add " · <a href=\"VIDEO_URL\"><b>Demo video</b></a>" to the link row above. Never add the link before the URL opens in a logged-out browser. -->
+<!-- Demo videos: both URLs answered YouTube oEmbed 200 anonymously on 3 Dec 2026. The site's #/videos page plays both with chapters. -->
 
 <p align="center"><sub>HSK Chain Horizon Hackathon Seoul 2026 · Track 2: Agent Payments &amp; A2A Settlement · <a href="https://dorahacks.io/build/51746">DoraHacks BUIDL</a></sub></p>
 

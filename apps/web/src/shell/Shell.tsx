@@ -1,4 +1,4 @@
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Play, Sun, X } from "lucide-react";
 import { type MouseEvent, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { DEMO, STATIC, useJson } from "../api";
 import { type Key, useI18n } from "../i18n";
@@ -226,6 +226,15 @@ export function Shell() {
             <TopNav items={items} current={currentPath} />
             <div className="ml-auto flex shrink-0 items-center gap-1.5">
               <ModeChip mode={mode} recorded={STATIC || DEMO} onProof={def.path === "/proof"} />
+              <a
+                href={href("/videos")}
+                className="tp-chip max-lg:hidden"
+                data-kind="video"
+                aria-current={currentPath === "/videos" ? "page" : undefined}
+              >
+                <Ic icon={Play} size={12} className="tp-chip-play" />
+                <span className="tp-chip-label">{t("videos")}</span>
+              </a>
               <button
                 type="button"
                 className="tp-hbtn size-9 max-lg:size-11"

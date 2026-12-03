@@ -72,7 +72,8 @@ test.describe("desktop bar", () => {
       expect([...shown, ...inMore].sort(), `${width}px: bar + More = every page, once`).toEqual([...ORDER].sort());
       await page.keyboard.press("Escape");
     }
-    expect(counts[1], "at 1280 px most of the journey still fits beside the mode chip").toBeGreaterThanOrEqual(6);
+    // The Demo Video pill (desktop only) sits beside the mode chip and takes one slot at 1280 px.
+    expect(counts[1], "at 1280 px most of the journey still fits beside the mode chip").toBeGreaterThanOrEqual(5);
     expect(counts, "a wider bar never shows fewer").toEqual([...counts].sort((a, b) => a - b));
   });
 
@@ -238,7 +239,9 @@ test.describe("full-screen menu", () => {
     expect(box?.width).toBe(390);
     expect(box?.height, "it fills the screen").toBe(800);
     const names = await dialog.locator("a").allTextContents();
-    expect([...names].sort(), "every page once").toEqual([...ORDER].sort());
+    // The Demo Video row leads the menu, above the three groups.
+    expect(names[0], "the Demo Video row comes first").toBe("Demo Video");
+    expect([...names.slice(1)].sort(), "every page once").toEqual([...ORDER].sort());
     for (const [g, n] of Object.entries(GROUP_SIZES)) {
       const section = dialog.locator("section", { has: page.getByRole("heading", { name: g, exact: true }) });
       await expect(section.locator("a"), `${g} has ${n} pages`).toHaveCount(n);

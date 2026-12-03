@@ -26,6 +26,7 @@ export const PAGES: { path: string; route: string; nav: boolean }[] = [
     "/legal",
   ].map((p) => ({ path: p, route: p, nav: true })),
   { path: "/landing", route: "/landing", nav: false },
+  { path: "/videos", route: "/videos", nav: false },
   { path: "/flows/:id", route: "/flows/:id", nav: false },
   { path: "/no-such-page", route: "*", nav: false },
 ];

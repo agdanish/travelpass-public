@@ -52,6 +52,15 @@ export function MobileMenu({
       className="tp-menu-full lg:hidden"
     >
       <nav aria-label={t("nav")} className="tp-menu-groups">
+        <a
+          href={href("/videos")}
+          aria-current={current === "/videos" ? "page" : undefined}
+          className="tp-menu-row"
+          onClick={() => onClose(false)}
+        >
+          {t("videos")}
+          <Ic icon={ChevronRight} size={20} className="text-fg-subtle" />
+        </a>
         {GROUPS.map((g) => {
           const here = items.filter((i) => i.group === g.id);
           const files = STANDALONE.filter((s) => s.group === g.id);
