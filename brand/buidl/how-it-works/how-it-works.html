@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TravelPass How It Works</title>
+<style>
+@font-face { font-family: "InterDisplay"; src: url("../../fonts/InterDisplay-SemiBold.otf"); font-weight: 600; }
+@font-face { font-family: "InterM"; src: url("../../fonts/Inter-Medium.otf"); font-weight: 500; }
+:root {
+  --ink: #101012; --inkSoft: #1C1C20; --paper: #FFFFFF;
+  --primary: #9F6FFD; --primaryDeep: #8248F3; --accent: #2DD4BF;
+  --muted: #9898A2; --line: #34343c; --stop: #FB7185;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--ink); }
+body { width: 1600px; font-family: "InterM", sans-serif; color: var(--paper); }
+#canvas {
+  position: relative; width: 1600px; padding: 56px 64px 48px;
+  background:
+    radial-gradient(900px 520px at 22% 0%, rgba(130,72,243,.30), transparent 70%),
+    radial-gradient(700px 420px at 100% 100%, rgba(45,212,191,.08), transparent 70%),
+    var(--ink);
+}
+header { display: flex; align-items: center; gap: 24px; margin-bottom: 40px; }
+header svg { width: 76px; height: 76px; flex: none; }
+header h1 { font-family: "InterDisplay"; font-weight: 600; font-size: 56px; letter-spacing: -0.5px; line-height: 1; }
+header p { font-size: 24px; color: var(--muted); margin-top: 10px; }
+header .right { margin-left: auto; white-space: nowrap; text-align: right; font-size: 20px; color: var(--muted); line-height: 1.5; }
+header .right b { color: var(--paper); font-weight: 500; }
+
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; position: relative; z-index: 1; }
+.card {
+  background: linear-gradient(180deg, #1f1f25, var(--inkSoft));
+  border: 1.5px solid var(--line); border-radius: 22px; padding: 26px 28px 26px;
+  display: flex; flex-direction: column;
+}
+.card .top { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.num {
+  width: 44px; height: 44px; border-radius: 12px; flex: none;
+  display: grid; place-items: center; font-family: "InterDisplay"; font-size: 24px;
+  background: linear-gradient(135deg, var(--primary), var(--primaryDeep));
+}
+.card h2 { font-family: "InterDisplay"; font-weight: 600; font-size: 31px; letter-spacing: -0.2px; }
+.who { font-size: 19px; color: var(--primary); margin: 4px 0 14px; letter-spacing: .2px; }
+.card p { font-size: 22px; line-height: 1.42; color: #e4e4ea; flex: 1; }
+.card p em { font-style: normal; color: var(--paper); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chip {
+  font-size: 18px; padding: 6px 12px; border-radius: 999px; color: #d6d6de;
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+}
+.chip.t { color: var(--accent); border-color: rgba(45,212,191,.45); background: rgba(45,212,191,.08); }
+
+.card.signer { border-color: rgba(45,212,191,.55); }
+.card.signer .num { background: var(--accent); color: var(--ink); }
+.card.signer .who { color: var(--accent); }
+
+/* refusal gate */
+.gate {
+  position: relative; z-index: 1; margin: 44px 0;
+  border: 2px dashed rgba(251,113,133,.65); border-radius: 22px;
+  background: rgba(251,113,133,.07);
+  display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 28px; align-items: center;
+  padding: 24px 30px;
+}
+.gate .lead { display: flex; gap: 18px; align-items: center; }
+.gate .lead svg { width: 54px; height: 54px; flex: none; }
+.gate h3 { font-family: "InterDisplay"; font-weight: 600; font-size: 28px; color: var(--stop); line-height: 1.15; }
+.gate .sub { font-size: 20px; color: var(--stop); margin-top: 4px; }
+.gate .lead p { font-size: 20px; color: #e4e4ea; margin-top: 4px; line-height: 1.35; }
+.case { background: rgba(16,16,18,.75); border: 1px solid rgba(251,113,133,.35); border-radius: 16px; padding: 14px 18px; }
+.case .k { font-size: 18px; color: var(--muted); }
+.case .v { font-size: 21px; margin-top: 2px; line-height: 1.35; }
+.case code { font-family: "InterM", monospace; color: var(--stop); font-size: 19px; }
+
+footer {
+  margin-top: 40px; display: flex; gap: 22px; align-items: stretch;
+}
+.rail { flex: 1; border-radius: 18px; padding: 18px 22px; border: 1px solid var(--line); background: rgba(28,28,32,.7); display: flex; gap: 16px; align-items: center; }
+.dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.rail .k { font-family: "InterDisplay"; font-size: 22px; }
+.rail .v { font-size: 19px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+#wires { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="canvas">
+  <svg id="wires"></svg>
+
+  <header>
+    <svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1024" y2="1024" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9F6FFD"/><stop offset="1" stop-color="#8248F3"/></linearGradient></defs><path d="M 224 0 H 800 A 224 224 0 0 1 1024 224 V 448 A 64 64 0 0 0 1024 576 V 800 A 224 224 0 0 1 800 1024 H 224 A 224 224 0 0 1 0 800 V 576 A 64 64 0 0 0 0 448 V 224 A 224 224 0 0 1 224 0 Z" fill="url(#g)"/><path id="markpaths"/></svg>
+    <div>
+      <h1>How it works</h1>
+      <p>Track 2 flow · both institutions clear one HSP agent payment before the payer signs</p>
+    </div>
+    <div class="right"><b>TravelPass</b><br>Agent Payments &amp; A2A Settlement</div>
+  </header>
+
+  <section class="row" id="row1">
+    <article class="card" id="c1">
+      <div class="top"><div class="num">1</div><h2>AI proposes</h2></div>
+      <div class="who">Procurement agent · deterministic ranker</div>
+      <p>The agent turns a plain-language objective into <em>six bounded request fields</em>. It never sees a payee address and cannot sign, pay or approve. The ranker picks a registered, screened vendor.</p>
+      <div class="chips"><span class="chip">Gemini (live run)</span><span class="chip">no keys, no addresses</span></div>
+    </article>
+    <article class="card" id="c2">
+      <div class="top"><div class="num">2</div><h2>Agents agree</h2></div>
+      <div class="who">Buyer agent ↔ vendor agent</div>
+      <p>The two agents agree terms agent-to-agent. The <em>vendor's agent creates the order</em> on HSP.</p>
+      <div class="chips"><span class="chip">A2A v1.0</span><span class="chip">HSP create_order</span></div>
+    </article>
+    <article class="card" id="c3">
+      <div class="top"><div class="num">3</div><h2>Institutions authorize</h2></div>
+      <div class="who">Paying + receiving institutions</div>
+      <p>The principal's mandate bounds the agent. Both institutions exchange Travel Rule data, screen, <em>co-sign a clearance on HSK Chain</em>, and each consents to the exact HSP payment: payee, amount, token, chain, nonce.</p>
+      <div class="chips"><span class="chip">EIP-712 mandate</span><span class="chip">IVMS101</span><span class="chip">HSP prepare_payment</span></div>
+    </article>
+  </section>
+
+  <section class="gate" id="gate">
+    <div class="lead">
+      <svg viewBox="0 0 54 54" aria-hidden="true"><path d="M27 3 L49 12 V27 C49 40 39 48 27 51 C15 48 5 40 5 27 V12 Z" fill="rgba(251,113,133,.15)" stroke="#FB7185" stroke-width="3" stroke-linejoin="round"/><path d="M19 19 L35 35 M35 19 L19 35" stroke="#FB7185" stroke-width="4" stroke-linecap="round"/></svg>
+      <div>
+        <h3>Refusal gate</h3><div class="sub">Steps 1 to 3 finish before the payer signs</div>
+        <p>No clearance and consents, no signature: nothing moves.</p>
+      </div>
+    </div>
+    <div class="case"><div class="k">S2 · deny-listed payee</div><div class="v">Refused by the paying institution <code>DENYLIST_BENEFICIARY</code>, refusal recorded on HSK mainnet</div></div>
+    <div class="case"><div class="k">S3 · manipulated payee</div><div class="v">Cancelled by the coordinator <code>PAYEE_MISMATCH</code>, payer never signed</div></div>
+  </section>
+
+  <section class="row" id="row2">
+    <article class="card signer" id="c4">
+      <div class="top"><div class="num">4</div><h2>Wallet signs</h2></div>
+      <div class="who">Separate payer-signer process</div>
+      <p>The only process that loads the payer key. It verifies both consents, the on-chain clearance and the <em>owner's approval of that exact payment</em>, then signs HSP's authorization. One per clearance record.</p>
+      <div class="chips"><span class="chip t">EIP-712</span><span class="chip t">EIP-3009</span><span class="chip">human approval 1 of 2</span></div>
+    </article>
+    <article class="card" id="c5">
+      <div class="top"><div class="num">5</div><h2>HSP settles</h2></div>
+      <div class="who">HSP Agentic Payment MCP</div>
+      <p>Finalize, submit and query the payment after the owner's second typed approval. On the live runs <em>HSP settled test USDC on Ethereum Sepolia</em> (QA environment).</p>
+      <div class="chips"><span class="chip">x402 v2</span><span class="chip">AP2 mandates</span><span class="chip">human approval 2 of 2</span></div>
+    </article>
+    <article class="card" id="c6">
+      <div class="top"><div class="num">6</div><h2>TravelPass proves</h2></div>
+      <div class="who">Verifier · receiving institution</div>
+      <p>The receipt is re-read over public RPCs, the receiving institution <em>countersigns the settlement on HSK</em>, and a portable proof bundle verifies offline and against both chains.</p>
+      <div class="chips"><span class="chip t">31/31 checks, full assurance</span></div>
+    </article>
+  </section>
+
+  <footer>
+    <div class="rail"><span class="dot" style="background:#9F6FFD"></span><div><div class="k">HSK Chain mainnet</div><div class="v">Records clearance, countersigned settlement and refusals</div></div></div>
+    <div class="rail"><span class="dot" style="background:#2DD4BF"></span><div><div class="k">HSP on Ethereum Sepolia</div><div class="v">Moves the money (test USDC, QA environment)</div></div></div>
+    <div class="rail"><span class="dot" style="background:#9898A2"></span><div><div class="k">Linked, not atomic</div><div class="v">Signed records and checks tie the two chains together</div></div></div>
+  </footer>
+</div>
+
+<script>
+// Brand mark: reuse the white check + teal arrow geometry from the master SVG.
+fetch("../../logo/travelpass-mark.svg").then(r => r.text()).then(t => {
+  const doc = new DOMParser().parseFromString(t, "image/svg+xml");
+  const paths = [...doc.querySelectorAll("g > path")].slice(1);
+  const host = document.querySelector("header svg");
+  document.getElementById("markpaths").remove();
+  paths.forEach(p => host.appendChild(document.importNode(p, true)));
+}).catch(() => {}).finally(draw);
+
+function draw() {
+  const svg = document.getElementById("wires");
+  const base = document.getElementById("canvas").getBoundingClientRect();
+  const R = id => { const b = document.getElementById(id).getBoundingClientRect(); return { l: b.left - base.left, r: b.right - base.left, t: b.top - base.top, b: b.bottom - base.top, cx: (b.left + b.right) / 2 - base.left, cy: (b.top + b.bottom) / 2 - base.top }; };
+  const ns = "http://www.w3.org/2000/svg";
+  svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#9F6FFD"/></marker><marker id="ahT" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2DD4BF"/></marker></defs>`;
+  const line = (d, color, m) => { const p = document.createElementNS(ns, "path"); p.setAttribute("d", d); p.setAttribute("fill", "none"); p.setAttribute("stroke", color); p.setAttribute("stroke-width", "4"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round"); p.setAttribute("marker-end", `url(#${m})`); svg.appendChild(p); };
+  const h = (a, b, color, m) => { const A = R(a), B = R(b); const y = Math.min(A.cy, B.cy); line(`M ${A.r + 6} ${y} L ${B.l - 8} ${y}`, color, m); };
+  h("c1", "c2", "#9F6FFD", "ah"); h("c2", "c3", "#9F6FFD", "ah");
+  h("c4", "c5", "#2DD4BF", "ahT"); h("c5", "c6", "#2DD4BF", "ahT");
+  // 3 -> through the gate -> 4 (elbow: down from card 3, left along the canvas edge band, down into card 4)
+  const c3 = R("c3"), c4 = R("c4"), g = R("gate");
+  const x3 = c3.r + 30, x4 = c4.l - 30;
+  line(`M ${c3.r + 4} ${c3.cy} H ${x3} V ${g.cy} `, "#9F6FFD", "x");
+  line(`M ${x4} ${g.cy} V ${c4.cy} H ${c4.l - 8}`, "#2DD4BF", "ahT");
+  // pass markers where the flow meets the gate
+  [[x3, g.cy], [x4, g.cy]].forEach(([x, y]) => { const c = document.createElementNS(ns, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 8); c.setAttribute("fill", "#FB7185"); svg.appendChild(c); });
+  document.body.dataset.ready = "1";
+}
+</script>
+</body>
+</html>

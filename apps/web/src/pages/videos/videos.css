@@ -732,6 +732,11 @@
 .rw[data-narrow] .rw-player {
   width: auto;
 }
+/* On a narrow wall the sleeve's corner overlaps the player card: taps pass through it, so "Previous chapter" stays
+   reachable (Browse, Escape and the shelf still put the record back). The drawing is unchanged. */
+.rw[data-narrow] .rw-sleeve {
+  pointer-events: none;
+}
 
 /* Reduced motion and ?motion=off: every transition and the unfold are instant */
 .rw[data-motion="off"]
